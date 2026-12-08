@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="TrilitLabs — WireLink DMX (USB-C to isolated DMX, available for sale soon), wired and wireless DMX controllers, Art-Net controllers, isolated DMX splitters, the WaveLink DMX app, stage fixtures and 3D printed lamps. A pscretn brand.">
+<meta name="description" content="TrilitLabs — WaveLink DMX 2.0 (Wi-Fi and USB-C to isolated DMX, on sale at ₹5,000), wired and wireless DMX controllers, Art-Net controllers, isolated DMX splitters, the WaveLink DMX app, stage fixtures and 3D printed lamps. A pscretn brand.">
 <meta name="theme-color" content="#050608">
 <title>TrilitLabs</title>
 <link rel="icon" href="images/trilitlabs_logo.webp" type="image/x-icon">
 
 <meta property="og:title" content="TrilitLabs">
-<meta property="og:description" content="WireLink DMX will soon be available for sale: phone in, isolated DMX out. Plus wired and wireless DMX controllers, Art-Net, isolated splitters, and the WaveLink DMX app.">
+<meta property="og:description" content="WaveLink DMX 2.0 is on sale at ₹5,000 (was ₹9,000): Wi-Fi or USB-C in, isolated DMX out. Plus wired and wireless DMX controllers, Art-Net, isolated splitters, and the WaveLink DMX app.">
 <meta property="og:type" content="website">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,8 +101,9 @@
     padding: calc(5rem + env(safe-area-inset-top)) var(--gut) calc(2rem + env(safe-area-inset-bottom));
     background: rgba(5,6,8,.95); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; overflow-y: auto; overscroll-behavior: contain;
+    pointer-events: none;   /* while it fades out it must not catch taps meant for the page */
   }
-  .drawer.open { opacity: 1; visibility: visible; }
+  .drawer.open { opacity: 1; visibility: visible; pointer-events: auto; }
   /* auto margins centre the list when it fits and keep every link reachable when it doesn't
      (justify-content: center pushed the first links above the top, out of scroll reach) */
   .drawer a:first-child { margin-top: auto; }
@@ -121,6 +122,8 @@
   .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 7rem 0 2rem; }
   .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
   .kicker b { color: var(--white); font-weight: 700; }
+  /* small phones: tighter tracking so "Designed & made in Angamaly, Kerala" stays on screen */
+  @media (max-width: 25rem) { .kicker { font-size: .66rem; letter-spacing: .12em; } }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber); animation: blink 2s ease-in-out infinite; }
   @keyframes blink { 50% { opacity: .3; } }
 
@@ -268,42 +271,46 @@
   .stats span { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
   @media (max-width: 40rem) { .stats { grid-template-columns: 1fr 1fr; row-gap: 1.2rem; } }
 
-  /* ---------- WireLink ---------- */
+  /* ---------- WaveLink DMX 2.0 ---------- */
   .soon { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1rem; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); }
 
-  /* the reel is 9:16, so it sits beside the two square close-ups stacked
-     on top of each other, sized so both columns end at the same height */
-  .wl-visual { display: grid; grid-template-columns: 1fr .89fr; gap: 1rem; align-items: start; }
-  .wl-pair { display: grid; gap: 1rem; }
+  /* the 9:16 reel beside three close-ups stacked on top of each other, sized
+     so both columns end at about the same height; the top view under both */
+  .d2-gal { display: grid; gap: 1rem; }
+  .d2-row { display: grid; grid-template-columns: 1fr .5fr; gap: 1rem; align-items: start; }
+  .d2-thumbs { display: grid; gap: 1rem; }
+  .d2-thumbs .cover figcaption { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; padding: .6rem .75rem; }
   @media (max-width: 40rem) {
-    .wl-visual { grid-template-columns: 1fr; }
-    .wl-pair { grid-template-columns: 1fr 1fr; }
+    .d2-row { grid-template-columns: 1fr; }
+    .d2-thumbs { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+    .d2-thumbs .cover figcaption { font-size: .56rem; letter-spacing: .08em; padding: .5rem .55rem; }
+    .d2-sound { right: .55rem; bottom: .55rem; }
   }
-  .wl-pair .cover figcaption { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
-  .wl-reel video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
-  .wl-sound {
+  .d2-reel video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
+  .d2-sound {
     position: absolute; right: .7rem; bottom: .7rem; z-index: 1;
     font: 700 .62rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
     color: var(--white); background: rgba(5,6,8,.6); backdrop-filter: blur(6px);
     border: 1px solid var(--line-2); border-radius: 99px; padding: .45rem .75rem; cursor: pointer;
   }
-  .wl-sound:hover, .wl-sound[aria-pressed="true"] { border-color: var(--amber); }
+  .d2-sound:hover, .d2-sound[aria-pressed="true"] { border-color: var(--amber); }
 
   .wl-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .8rem; margin: 1.6rem 0 0; }
   .wl-price span { font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
   .wl-price b { font-family: var(--mono); font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 700; color: var(--amber); letter-spacing: -.02em; }
-  .wl-price small { font-size: .78rem; color: var(--muted); }
+  .wl-price s { font-family: var(--mono); font-size: 1.15rem; color: var(--muted); }
+  .wl-price small { font-size: .78rem; font-weight: 700; color: var(--mint); }
 
-  .wl-3d {
-    position: relative; margin: clamp(2rem, 5vw, 3.5rem) 0 0; height: clamp(18rem, 44vw, 34rem);
+  .d2-3d {
+    position: relative; margin: clamp(2rem, 5vw, 3.5rem) 0 0; height: clamp(20rem, 46vw, 36rem);
     border: 1px solid var(--line); border-radius: clamp(14px, 2vw, 24px); overflow: hidden;
     background: radial-gradient(60% 70% at 50% 45%, #1A2230, #07090C 75%);
   }
-  .wl-3d canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
-  .wl-3d canvas:active { cursor: grabbing; }
-  .wl-3d-tag { position: absolute; top: .9rem; left: .9rem; font-size: .62rem; font-weight: 800; letter-spacing: .16em; color: var(--bg); background: var(--mint); border-radius: 99px; padding: .3rem .7rem; }
-  .wl-3d figcaption { position: absolute; left: 0; right: 0; bottom: .9rem; text-align: center; pointer-events: none; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  @media (max-width: 40rem) { .wl-3d { height: auto; aspect-ratio: 1 / 1; } }
+  .d2-3d canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  .d2-3d canvas:active { cursor: grabbing; }
+  .d2-3d-tag { position: absolute; top: .9rem; left: .9rem; font-size: .62rem; font-weight: 800; letter-spacing: .16em; color: var(--bg); background: var(--mint); border-radius: 99px; padding: .3rem .7rem; }
+  .d2-3d figcaption { position: absolute; left: 0; right: 0; bottom: .9rem; text-align: center; pointer-events: none; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 40rem) { .d2-3d { height: auto; aspect-ratio: 1 / 1; } }
 
   .wl-path {
     display: grid; grid-template-columns: 1fr auto 1.2fr auto 1fr; align-items: center;
@@ -526,7 +533,7 @@
     <span>TRILITLABS.<small>A pscretn brand</small></span>
   </a>
   <div class="menu">
-    <a href="#wirelink">WireLink</a>
+    <a href="#dmx2">WaveLink 2.0</a>
     <a href="#apps">Software</a>
     <a href="#resolume">Plugins</a>
     <a href="#build">Hardware</a>
@@ -539,7 +546,7 @@
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </nav>
 <div class="drawer" id="drawer">
-  <a href="#wirelink"><small>I</small>WireLink DMX</a>
+  <a href="#dmx2"><small>I</small>WaveLink DMX 2.0</a>
   <a href="#apps"><small>Apps</small>Software</a>
   <a href="#app"><small>II</small>WaveLink App</a>
   <a href="#software"><small>III</small>LightShow</a>
@@ -564,8 +571,8 @@
     <h1 class="mega">TRILITLABS<span>.</span></h1>
     <div class="hero-foot">
       <div>
-        <p><b>DMX control, built here.</b> Wired, wireless and USB-C DMX controllers, Art-Net, isolated splitters, and the WaveLink DMX app — designed and made in-house. Plus the fixtures and lamps to run on them.</p>
-        <a class="announce" href="#wirelink"><b>New</b> WireLink DMX, soon available for sale <span aria-hidden="true">&rarr;</span></a>
+        <p><b>DMX control, built here.</b> Wi-Fi and USB-C DMX controllers, Art-Net, isolated splitters, and the WaveLink DMX app — designed and made in-house. Plus the fixtures and lamps to run on them.</p>
+        <a class="announce" href="#dmx2"><b>On sale</b> WaveLink DMX 2.0, now &#8377;5,000 <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="hero-act">
         <a class="btn btn-hot" href="#app">Get the WaveLink app</a>
@@ -578,7 +585,7 @@
       <div class="index-l" id="index-l">
         <div>
           <ol>
-            <li><a href="#wirelink"><small>I</small>WireLink DMX</a></li>
+            <li><a href="#dmx2"><small>I</small>WaveLink DMX 2.0</a></li>
             <li><a href="#apps"><small>Apps</small>All software</a></li>
             <li><a href="#app"><small>II</small>WaveLink DMX app</a></li>
             <li><a href="#software"><small>III</small>LightShow software</a></li>
@@ -598,80 +605,89 @@
   </div>
 </header>
 
-<!-- I · WireLink -->
-<section class="pillar" id="wirelink" style="--c:var(--amber)">
+<!-- I · WaveLink DMX 2.0 -->
+<section class="pillar" id="dmx2" style="--c:var(--amber)">
   <div class="wrap">
     <div class="p-head rv">
       <span class="num">I / VI</span>
-      <h2>WireLink DMX</h2>
-      <ul class="tags"><li>USB-C</li><li>Isolated</li><li>On sale soon</li></ul>
+      <h2>WaveLink DMX 2.0</h2>
+      <ul class="tags"><li>Wi-Fi</li><li>USB-C</li><li>Art-Net</li><li>On sale</li></ul>
     </div>
 
     <div class="split">
       <div class="body rv">
-        <span class="soon"><i class="dot"></i> Available for sale soon</span>
-        <p class="lede">Phone in. DMX out. A USB-C to DMX512 interface for the WaveLink DMX app, with an isolated output that keeps your phone and tablet safe.</p>
-        <h3>Plug in. Run the show.</h3>
-        <p>One USB-C cable from your Android phone or tablet, one XLR cable to the rig. The WaveLink DMX app sees WireLink straight away, with nothing to pair and no Wi-Fi to set up.</p>
+        <span class="soon"><i class="dot"></i> On sale now</span>
+        <p class="lede">Wi-Fi, USB-C or Art-Net in. DMX out. A DMX controller for the WaveLink DMX app, with an isolated output that keeps your phone and tablet safe.</p>
+        <h3>Wireless or wired. Your call.</h3>
+        <p>Join its Wi-Fi from your Android phone or tablet and run the rig from anywhere in the room. Or plug in one USB-C cable and the WaveLink DMX app finds it straight away, with nothing to pair and no network to set up. Both drive the same DMX output.</p>
         <ul class="feat">
-          <li>USB-C, straight from your Android phone or tablet</li>
-          <li>Galvanically isolated DMX output: no ground loops, no surges back to your device</li>
-          <li>ESD and surge protection on the USB and DMX lines</li>
-          <li>A full DMX512 universe, all 512 channels</li>
-          <li>3-pin XLR DMX output</li>
-          <li>Powered by your phone: no adapter, no battery</li>
-          <li>Works with the WaveLink DMX app on Google Play</li>
+          <li>Wi-Fi and USB-C: control it either way from the WaveLink DMX app</li>
+          <li>Art-Net, so QLC+ and other lighting software and consoles can drive it too</li>
+          <li>Isolated DMX output that keeps your phone and tablet safe</li>
+          <li>External antenna for a stronger Wi-Fi link</li>
+          <li>A full DMX512 universe</li>
         </ul>
-        <p class="wl-price"><span>Launch price</span> <b>&#8377;X,XXX</b> <small>Revealed at launch</small></p>
+        <p class="wl-price"><span>Price</span> <b>&#8377;5,000</b> <s>&#8377;9,000</s> <small>You save &#8377;4,000</small></p>
         <div class="cta">
-          <a class="btn btn-hot" href="mailto:pscretn@gmail.com?subject=WireLink%20DMX%20%E2%80%94%20notify%20me">Notify me when it&rsquo;s on sale</a>
+          <a class="btn btn-hot" href="https://wa.me/917356131568?text=Hi%20TrilitLabs%2C%20I%27d%20like%20to%20buy%20WaveLink%20DMX%202.0%20%28%E2%82%B95%2C000%29." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>
+            <span>Buy on WhatsApp</span>
+          </a>
           <a class="btn" href="#app">Get the WaveLink app</a>
         </div>
       </div>
 
-      <div class="wl-visual rv">
-        <figure class="cover wl-reel">
-          <span class="tag">On sale soon</span>
-          <video id="wl-video" muted loop playsinline preload="none" width="720" height="1280"
-                 poster="videos/wirelink/wirelink_dmx_coming_soon.webp"
-                 aria-label="WireLink DMX teaser: the enclosure opens to show the board, then USB-C in, galvanic isolation, the XLR output and built-in protection">
-            <source src="videos/wirelink/wirelink_dmx_coming_soon.webm" type="video/webm">
-            <source src="videos/wirelink/wirelink_dmx_coming_soon.mp4" type="video/mp4">
-          </video>
-          <button class="wl-sound" id="wl-sound" type="button" aria-pressed="false">Sound on</button>
-        </figure>
-        <div class="wl-pair">
-          <figure class="cover">
-            <img src="images/wirelink_dmx_usb.webp" alt="The USB-C input end of WireLink DMX" width="640" height="640" loading="lazy" decoding="async">
-            <figcaption>USB-C in</figcaption>
+      <div class="d2-gal rv">
+        <div class="d2-row">
+          <figure class="cover d2-reel">
+            <span class="tag">On sale</span>
+            <video id="d2-video" muted loop playsinline preload="none" width="720" height="1280"
+                   poster="videos/wavelink2/wavelink_dmx2_reel.webp"
+                   aria-label="WaveLink DMX 2.0 reel: the new design, two ways to connect over USB-C and Wi-Fi, Art-Net software driving real lights, and the external antenna for range">
+              <source src="videos/wavelink2/wavelink_dmx2_reel.mp4" type="video/mp4">
+            </video>
+            <button class="d2-sound" id="d2-sound" type="button" aria-pressed="false">Sound on</button>
           </figure>
-          <figure class="cover">
-            <img src="images/wirelink_dmx_xlr.webp" alt="The DMX output end of WireLink DMX: a 3-pin XLR socket on an orange faceplate" width="640" height="640" loading="lazy" decoding="async">
-            <figcaption>DMX out</figcaption>
-          </figure>
+          <div class="d2-thumbs">
+            <figure class="cover">
+              <img src="images/wavelink_dmx2_usb.webp" alt="The antenna and USB-C end of WaveLink DMX 2.0" width="640" height="640" loading="lazy" decoding="async">
+              <figcaption>Antenna + USB-C</figcaption>
+            </figure>
+            <figure class="cover">
+              <img src="images/wavelink_dmx2_xlr.webp" alt="The DMX output end of WaveLink DMX 2.0: a 3-pin XLR socket" width="640" height="640" loading="lazy" decoding="async">
+              <figcaption>DMX out</figcaption>
+            </figure>
+            <figure class="cover">
+              <img src="images/wavelink_dmx2_side.webp" alt="The side of WaveLink DMX 2.0" width="640" height="640" loading="lazy" decoding="async">
+              <figcaption>Side</figcaption>
+            </figure>
+          </div>
         </div>
+        <figure class="cover">
+          <img src="images/wavelink_dmx2_top.webp" alt="WaveLink DMX 2.0 from above: a blue case with the TrilitLabs logo and a black screw-on antenna" width="1200" height="800" loading="lazy" decoding="async">
+        </figure>
       </div>
     </div>
 
-    <figure class="wl-3d rv" id="wl-3d">
-      <canvas id="wl-3d-canvas" aria-label="Interactive 3D model of the WireLink DMX enclosure. Drag to turn it."></canvas>
-      <span class="wl-3d-tag">3D</span>
-      <figcaption>Drag to turn it · 86 × 34 × 35 mm</figcaption>
+    <figure class="d2-3d rv" id="d2-3d">
+      <canvas id="d2-3d-canvas" aria-label="Interactive 3D model of WaveLink DMX 2.0. Drag to turn it."></canvas>
+      <span class="d2-3d-tag">3D</span>
+      <figcaption>Drag to turn it</figcaption>
     </figure>
 
-    <div class="wl-path rv" role="img" aria-label="Phone or tablet connects over USB-C to WireLink DMX, which has an isolation barrier inside, then DMX512 to the lighting rig">
+    <div class="wl-path rv" role="img" aria-label="Phone or tablet connects over Wi-Fi or USB-C to WaveLink DMX 2.0, which has an isolation barrier inside, then DMX512 to the lighting rig">
       <div class="wl-node"><b>Phone or tablet</b><small>WaveLink DMX app</small></div>
-      <span class="wl-wire"><i></i><em>USB-C</em></span>
-      <div class="wl-node me"><b>WireLink DMX</b><span class="bar">Isolated</span></div>
+      <span class="wl-wire"><i></i><em>Wi-Fi or USB-C</em></span>
+      <div class="wl-node me"><b>WaveLink DMX 2.0</b><span class="bar">Isolated</span></div>
       <span class="wl-wire dmx"><i></i><em>DMX512</em></span>
       <div class="wl-node"><b>Your rig</b><small>Moving heads, PARs, lasers</small></div>
     </div>
 
     <div class="stats rv">
-      <div><b>USB-C</b><span>Phone in</span></div>
+      <div><b>Wi-Fi</b><span>Or USB-C</span></div>
       <div><b>DMX512</b><span>512 channels out</span></div>
-      <div><b>Isolated</b><span>DMX output</span></div>
-      <div><b>XLR-3</b><span>DMX socket</span></div>
+      <div><b>Art-Net</b><span>QLC+ and more</span></div>
+      <div><b>&#8377;5,000</b><span>Was &#8377;9,000</span></div>
     </div>
   </div>
 </section>
@@ -776,7 +792,7 @@
           <span>On Google Play<b>A professional DMX lighting controller, in your pocket.</b></span>
         </div>
         <p class="lede">Run the rig from your phone.</p>
-        <p>Pair with our wireless controller, or plug in <a class="inl" href="#wirelink">WireLink DMX</a> over USB-C, and take command of the whole rig — no console, no laptop.</p>
+        <p>Connect to <a class="inl" href="#dmx2">WaveLink DMX 2.0</a> over Wi-Fi or USB-C, and take command of the whole rig — no console, no laptop.</p>
         <ul class="feat">
           <li>Control moving heads, PARs and lasers</li>
           <li>Live faders and scene recall</li>
@@ -1433,7 +1449,7 @@
       <article class="card rv" style="--c:var(--mint)">
         <span class="n">IV.b</span>
         <h3>Wireless DMX Controller</h3>
-        <p>2.4 GHz control for moving heads, PARs and lasers, driven from the WaveLink app.</p>
+        <p>2.4 GHz control for moving heads, PARs and lasers, driven from the WaveLink app. <a class="inl" href="#dmx2">WaveLink DMX 2.0</a> is on sale now.</p>
         <ul>
           <li>Long-range transmission</li>
           <li>Low-latency signal</li>
@@ -1654,8 +1670,26 @@
     document.body.style.overflow = open ? 'hidden' : '';
   }
   burger.addEventListener('click', function () { setMenu(!drawer.classList.contains('open')); });
-  drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  /* a link in the menu closes it first, then scrolls, so the page is unlocked
+     before it moves (some phones ignore the jump while scrolling is locked) */
+  drawer.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var target = href.charAt(0) === '#' && href.length > 1 ? document.getElementById(href.slice(1)) : null;
+    setMenu(false);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (history.pushState) history.pushState(null, '', href);
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  /* never leave the page locked: close the menu when the screen turns or widens
+     past the phone layout, and when the page comes back from the back button */
+  var wideMq = window.matchMedia('(min-width: 70.01rem)');
+  var onWide = function () { if (wideMq.matches) setMenu(false); };
+  if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else wideMq.addListener(onWide);
+  window.addEventListener('pageshow', function () { setMenu(false); });
 
   /* the pillar index under the hero */
   var it = document.getElementById('index-t'), il = document.getElementById('index-l');
@@ -1668,7 +1702,7 @@
 
   /* light up the menu item for the section in view; LightShow counts as Apps */
   var links = Array.prototype.slice.call(document.querySelectorAll('.menu a[href^="#"]'));
-  var owner = { wirelink: 'wirelink', app: 'app', software: 'app', generator: 'generator', resolume: 'resolume', showcontrol: 'apps', build: 'build', supply: 'supply', proof: 'proof' };
+  var owner = { dmx2: 'dmx2', app: 'app', software: 'app', generator: 'generator', resolume: 'resolume', showcontrol: 'apps', build: 'build', supply: 'supply', proof: 'proof' };
   var spy = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -1691,10 +1725,10 @@
     obs.observe(el);
   });
 
-  /* the WireLink reel plays muted while any of it is on screen; with reduced
-     motion it waits for the visitor to press play */
-  var reel = document.getElementById('wl-video');
-  var sound = document.getElementById('wl-sound');
+  /* the WaveLink DMX 2.0 reel plays muted while any of it is on screen; with
+     reduced motion it waits for the visitor to press play */
+  var reel = document.getElementById('d2-video');
+  var sound = document.getElementById('d2-sound');
   if (reduce) {
     reel.controls = true;
     sound.hidden = true;
@@ -1851,12 +1885,12 @@
   }
 </script>
 <script type="module">
-  /* WireLink DMX in 3D. The shell is the real enclosure exported from the
-     CadQuery model (base, lid and faceplate in their assembled positions);
-     the XLR socket, USB-C receptacle and LEDs are simple stand-ins. Nothing
+  /* WaveLink DMX 2.0 in 3D. The case is the real enclosure from the CadQuery
+     model (base, lid and both end caps in their assembled positions); the XLR
+     socket, USB-C receptacle, antenna and LEDs are simple stand-ins. Nothing
      loads until the viewer is about to scroll into view. */
-  const box = document.getElementById('wl-3d');
-  const canvas = document.getElementById('wl-3d-canvas');
+  const box = document.getElementById('d2-3d');
+  const canvas = document.getElementById('d2-3d-canvas');
   if (box && canvas) {
     const io = new IntersectionObserver((es) => {
       if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
@@ -1881,35 +1915,36 @@
     scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 
     const camera = new THREE.PerspectiveCamera(30, 2, 1, 2000);
-    camera.position.set(150, 95, 170);
+    camera.position.set(-150, 80, 175);
 
     const key = new THREE.DirectionalLight(0xffffff, 1.6);
-    key.position.set(80, 160, 90);
+    key.position.set(-80, 170, 110);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
-    Object.assign(key.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90 });
+    Object.assign(key.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110 });
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xF5AA1F, 0.7);
-    rim.position.set(-140, 5, -120);
+    const rim = new THREE.DirectionalLight(0xF5AA1F, 0.6);
+    rim.position.set(140, 10, -120);
     scene.add(rim);
 
-    /* CAD is z-up in mm; turn it y-up and centre it on the origin */
+    /* CAD is z-up in mm; turn it y-up and centre the box and antenna on the origin */
     const rig = new THREE.Group();
     rig.rotation.x = -Math.PI / 2;
-    rig.position.set(-41.4, -12.3, 15);
+    rig.position.set(-34, -33, 15);
     scene.add(rig);
 
-    const shell = new THREE.MeshPhysicalMaterial({ color: 0x2A2D31, roughness: 0.62, metalness: 0.05, clearcoat: 0.15, clearcoatRoughness: 0.7, vertexColors: true });
-    const orange = new THREE.MeshPhysicalMaterial({ color: 0xE5891B, roughness: 0.45, clearcoat: 0.4 });
-    const black = new THREE.MeshStandardMaterial({ color: 0x0E0F11, roughness: 0.7 });
+    const white = new THREE.MeshPhysicalMaterial({ color: 0xE9ECEF, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.5 });
+    const blue = new THREE.MeshPhysicalMaterial({ color: 0x1D5FE8, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.5, vertexColors: true });
+    const black = new THREE.MeshStandardMaterial({ color: 0x0E0F11, roughness: 0.6 });
     const steel = new THREE.MeshStandardMaterial({ color: 0xB9BEC4, roughness: 0.3, metalness: 1 });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xD4A445, roughness: 0.28, metalness: 1 });
+    const hole = new THREE.MeshBasicMaterial({ color: 0x000000 });
 
     const loader = new STLLoader();
-    const load = (name) => loader.loadAsync('models/wirelink_' + name + '.stl');
-    const [base, lid, face] = await Promise.all([load('base'), load('lid'), load('face')]);
+    const load = (name) => loader.loadAsync('models/wavelink2_' + name + '.stl');
+    const [base, lid, usbCap, xlrCap] = await Promise.all([load('base_sma'), load('lid'), load('usb_cap_sma'), load('xlr_cap_clip')]);
 
-    /* the lettering is engraved 0.5-0.6 mm into the roof; colour those
-       floors pale so it reads like laser etching */
+    /* the logo is cut 0.6 mm into the roof; shade those floors dark like the real one */
     function etch(geo) {
       const pos = geo.attributes.position, nrm = geo.attributes.normal;
       const col = new Float32Array(pos.count * 3);
@@ -1919,7 +1954,7 @@
           const z = pos.getZ(i + k);
           if (z < 28.9 || z > 29.15 || nrm.getZ(i + k) < 0.9) etched = false;
         }
-        const c = etched ? 2.6 : 1;
+        const c = etched ? 0.08 : 1;
         for (let k = 0; k < 3; k++) col.set([c, c, c], (i + k) * 3);
       }
       geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -1927,41 +1962,62 @@
     }
     const plain = (geo) => { geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(1), 3)); return geo; };
 
-    const add = (mesh) => { mesh.castShadow = mesh.receiveShadow = true; rig.add(mesh); return mesh; };
-    add(new THREE.Mesh(plain(base), shell));
-    add(new THREE.Mesh(etch(lid), shell));
-    add(new THREE.Mesh(face, orange));
+    const add = (mesh, parent) => { mesh.castShadow = mesh.receiveShadow = true; (parent || rig).add(mesh); return mesh; };
+    add(new THREE.Mesh(base, white));
+    add(new THREE.Mesh(etch(lid), blue));
+    add(new THREE.Mesh(plain(usbCap), blue));
+    add(new THREE.Mesh(plain(xlrCap), blue));
 
     /* along-x cylinder helper (CAD axes) */
-    const rodX = (r, len, mat, x, y, z) => {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 48), mat);
+    const rodX = (r, len, mat, x, y, z, seg) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg || 48), mat);
       m.rotation.z = Math.PI / 2; m.position.set(x, y, z); return add(m);
     };
-    /* XLR: socket body, the three pin holes and the four screws */
-    rodX(11.1, 6, black, 81.9, 15, 13.4);
-    const hole = new THREE.MeshBasicMaterial({ color: 0x000000 });
-    [[0, 4.2], [-3.9, -2.4], [3.9, -2.4]].forEach(([dy, dz]) => rodX(1.1, 0.4, hole, 84.95, 15 + dy, 13.4 + dz));
-    rodX(1.5, 0.3, hole, 84.95, 15, 13.4 + 8.2);
-    [-9.9, 9.9].forEach((dy) => [-9.9, 9.9].forEach((dz) => rodX(1.9, 0.8, black, 84.5, 15 + dy, 13.4 + dz)));
+
+    /* XLR end: socket body, pin holes and the latch */
+    rodX(11.1, 6, black, 81.1, 15, 14.1);
+    [[4.2, 0], [-2.4, -3.9], [-2.4, 3.9]].forEach(([dz, dy]) => rodX(1.1, 0.4, hole, 84.1, 15 + dy, 14.1 + dz));
+    const latch = new THREE.Mesh(new THREE.BoxGeometry(0.8, 7, 4.5), gold);
+    latch.position.set(84.0, 15, 14.1 + 12.2); add(latch);
 
     /* USB-C receptacle in its opening */
     const usb = new THREE.Mesh(new THREE.BoxGeometry(2.5, 8.9, 3.2), steel);
-    usb.position.set(0.4, 15, 3.23); add(usb);
+    usb.position.set(-1.1, 15, 3.23); add(usb);
     const usbIn = new THREE.Mesh(new THREE.BoxGeometry(0.4, 7.6, 1.9), hole);
-    usbIn.position.set(-0.85, 15, 3.23); add(usbIn);
+    usbIn.position.set(-2.4, 15, 3.23); add(usbIn);
+
+    /* antenna: gold SMA jack, a black hinge, and the whip standing up */
+    rodX(3.1, 4, gold, -5.1, 15, 16);
+    rodX(4.0, 1.6, gold, -4.0, 15, 16, 6);
+    rodX(4.3, 9, black, -11.6, 15, 16);
+    const whip = new THREE.Group();
+    whip.position.set(-16.1, 15, 16);
+    rig.add(whip);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 5.2, 58, 40), black);
+    stem.rotation.x = Math.PI / 2; stem.position.set(0, 0, 31); add(stem, whip);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(4.6, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), black);
+    tip.rotation.x = Math.PI / 2; tip.position.set(0, 0, 60); add(tip, whip);
+
+    /* flat-head screws in the countersinks on both long sides */
+    [22, 50].forEach((x) => [-2.15, 32.15].forEach((y) => {
+      const head = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 0.6, 32), steel);
+      head.position.set(x, y, 18.5); add(head);
+      const slot = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.7, 4.6), hole);
+      slot.position.set(x, y, 18.5); slot.rotation.y = Math.PI / 4; add(slot);
+    }));
 
     /* PWR and STAT LEDs, domes flush with the roof */
     const led = (x, color) => {
       const mat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 2.2, roughness: 0.2 });
       const m = new THREE.Mesh(new THREE.SphereGeometry(1.5, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat);
-      m.rotation.x = Math.PI / 2; m.position.set(x, 26, 29.0); rig.add(m);
+      m.rotation.x = Math.PI / 2; m.position.set(x, 26, 29.6); rig.add(m);
       return mat;
     };
     led(2.87, 0xFF3B30);
     const stat = led(7.87, 0x34E36B);
 
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.ShadowMaterial({ opacity: 0.35 }));
-    floor.rotation.x = -Math.PI / 2; floor.position.y = -17.4; floor.receiveShadow = true;
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -38; floor.receiveShadow = true;
     scene.add(floor);
 
     const controls = new OrbitControls(camera, canvas);
@@ -1979,8 +2035,8 @@
       if (!w || !h) return;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      /* pull back on tall, narrow screens so the box always fits */
-      const dist = camera.aspect < 1.2 ? 300 : 240;
+      /* pull back on tall, narrow screens so the whole unit always fits */
+      const dist = camera.aspect < 1.2 ? 330 : 235;
       camera.position.setLength(dist);
       camera.updateProjectionMatrix();
     }
