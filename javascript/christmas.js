@@ -38,12 +38,12 @@
     'body:has(.drawer.open) .xmas-hi { opacity: 0; pointer-events: none; }',
     '.xmas-hi .tree { flex: none; width: 1.9rem; height: 1.9rem; }',
     '.xmas-hi p { margin: 0; }',
-    '.xmas-hi a { color: #FFD36B; font-weight: 600; text-decoration: none; white-space: nowrap; }',
+    '.xmas-hi a { color: #3DDC84; font-weight: 600; text-decoration: none; }',
     '.xmas-hi a:hover { text-decoration: underline; }',
     '.xmas-hi button { flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.16);',
     '  background: rgba(255,255,255,.06); color: #C9D0D8; font-size: 1rem; line-height: 1; cursor: pointer; }',
     '.xmas-hi button:hover { color: #fff; border-color: rgba(255,255,255,.4); }',
-    '.xmas-hi .when { display: block; margin-bottom: .1rem; font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #FF6B6B; }',
+    '.xmas-hi .when { display: block; margin-bottom: .1rem; font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #FF4D4D; }',
     /* a little snow settled on top of the card */
     '.xmas-hi .cap { position: absolute; left: 12px; top: -7px; width: calc(100% - 24px); height: 12px; pointer-events: none; }',
 
@@ -72,11 +72,25 @@
 
     /* phones: smaller tree and sleigh, and the greeting leaves room for the tree */
     '@media (max-width: 40rem) {',
-    '  .xmas-tree { width: 62px; height: 84px; right: 8px; }',
+    '  .xmas-tree { width: 52px; height: 71px; right: 6px; }',
+    '  .xmas-hi .tree { display: none; }',
     '  .xmas-sleigh { width: 190px; height: 57px; top: calc(70px + env(safe-area-inset-top)); }',
-    '  .xmas-hi { max-width: calc(100vw - 32px - 64px); }',
+    '  .xmas-hi { max-width: calc(100vw - 32px - 52px); }',
     '}',
     'body:has(.drawer.open) .xmas-tree, body:has(.drawer.open) .xmas-sleigh { opacity: 0; }',
+
+    /* the music button, just above the tree */
+    '.xmas-music { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(132px + env(safe-area-inset-bottom)); z-index: 9991;',
+    '  display: inline-flex; align-items: center; gap: .45rem; height: 2.5rem; padding: 0 .95rem 0 .75rem; border-radius: 99px; cursor: pointer;',
+    '  font: 600 .8rem/1 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; color: #F4F6F8;',
+    '  background: rgba(12, 16, 20, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);',
+    '  border: 1px solid rgba(255,255,255,.16); box-shadow: 0 12px 30px -14px rgba(0,0,0,.8); }',
+    '.xmas-music:hover { border-color: rgba(61,220,132,.6); }',
+    '.xmas-music svg { width: 1.1rem; height: 1.1rem; }',
+    '.xmas-music[aria-pressed="true"] { border-color: #3DDC84; box-shadow: 0 0 22px -6px rgba(61,220,132,.7); }',
+    '.xmas-music[aria-pressed="true"] svg { animation: xmas-bob .6s ease-in-out infinite; }',
+    '@media (max-width: 40rem) { .xmas-music { bottom: calc(80px + env(safe-area-inset-bottom)); right: 10px; padding: 0; width: 2.5rem; justify-content: center; } .xmas-music span { display: none; } }',
+    'body:has(.drawer.open) .xmas-music { opacity: 0; pointer-events: none; }',
 
     '@media (prefers-reduced-motion: reduce) { .xmas-hi { transition: none; } .xmas-lights .bulb, .xmas-tree .bulb, .xmas-tree .star { animation: none; } }'
   ].join('\n');
@@ -93,9 +107,9 @@
       '<svg class="tree" viewBox="0 0 32 32" aria-hidden="true">' +
       '<path d="M16 3 9 13h4l-6 8h5l-6 7h20l-6-7h5l-6-8h4z" fill="#1FA35C"/>' +
       '<rect x="14" y="28" width="4" height="3" rx="1" fill="#8B5A2B"/>' +
-      '<path d="m16 .8 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#FFD36B"/>' +
-      '<circle cx="13" cy="15" r="1.3" fill="#F03035"/><circle cx="19.5" cy="19" r="1.3" fill="#FFD36B"/>' +
-      '<circle cx="12" cy="24" r="1.3" fill="#1A82E2"/><circle cx="20" cy="25" r="1.3" fill="#F03035"/></svg>' +
+      '<path d="m16 .8 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#F4F8FB"/>' +
+      '<circle cx="13" cy="15" r="1.3" fill="#F03035"/><circle cx="19.5" cy="19" r="1.3" fill="#F4F8FB"/>' +
+      '<circle cx="12" cy="24" r="1.3" fill="#F4F8FB"/><circle cx="20" cy="25" r="1.3" fill="#F03035"/></svg>' +
       '<p></p><button type="button" aria-label="Close the Christmas greeting">&times;</button>' +
       '<svg class="cap" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">' +
       '<path d="M0 8C6 2 14 1 22 4s14 1 22-1 16 3 26 3 14-5 24-4 14 5 24 4 14-4 22-3 14 4 22 3 10-3 18-1 10 3 16 2v7H0z" fill="#F4F8FB"/></svg>';
@@ -143,7 +157,7 @@
   lights.setAttribute('class', 'xmas-lights');
   lights.setAttribute('aria-hidden', 'true');
   document.body.appendChild(lights);
-  var COLORS = ['#FF4D4D', '#FFD36B', '#34D27B', '#4DA3FF', '#FF8FD1'];
+  var COLORS = ['#FF3B3B', '#2FD46B', '#F4F8FB'];  /* red, green, white */
   function drawLights() {
     var w = window.innerWidth, span = w < 640 ? 64 : 88, sag = 9, html = '';
     lights.setAttribute('viewBox', '0 0 ' + w + ' 22');
@@ -180,23 +194,23 @@
     '<path d="M44 50 6 98h76z" fill="#17773F"/>' +
     '<path d="M21 46q4-3 8 0t8 0 8 0 8 0 8 0 6 0M14 70q5-3 10 0t10 0 10 0 10 0 10 0 10 0M6 98q6-3 12 0t12 0 13 0 13 0 13 0 13 0" fill="none" stroke="#EAF3F7" stroke-width="2.4" stroke-linecap="round"/>' +
     /* a gold garland */
-    '<path d="M27 40q17 8 33-2M19 62q25 11 50-3M12 88q32 13 64-4" fill="none" stroke="#F2C14E" stroke-width="1.4" opacity=".9"/>' +
+    '<path d="M27 40q17 8 33-2M19 62q25 11 50-3M12 88q32 13 64-4" fill="none" stroke="#F4F8FB" stroke-width="1.4" opacity=".75"/>' +
     '<rect x="38" y="98" width="12" height="11" rx="1.5" fill="#7A4A24"/>' +
     /* baubles */
-    '<circle class="bulb" cx="34" cy="38" r="2.6" fill="#FF4D4D"/>' +
-    '<circle class="bulb" cx="53" cy="42" r="2.4" fill="#4DA3FF" style="animation-delay:-.6s"/>' +
-    '<circle class="bulb" cx="27" cy="60" r="2.8" fill="#FFD36B" style="animation-delay:-1.1s"/>' +
-    '<circle class="bulb" cx="47" cy="63" r="2.6" fill="#FF8FD1" style="animation-delay:-.3s"/>' +
-    '<circle class="bulb" cx="62" cy="58" r="2.4" fill="#FF4D4D" style="animation-delay:-1.4s"/>' +
-    '<circle class="bulb" cx="20" cy="85" r="2.8" fill="#4DA3FF" style="animation-delay:-.9s"/>' +
-    '<circle class="bulb" cx="40" cy="88" r="2.8" fill="#FF4D4D" style="animation-delay:-1.6s"/>' +
-    '<circle class="bulb" cx="60" cy="84" r="2.8" fill="#FFD36B" style="animation-delay:-.2s"/>' +
-    '<circle class="bulb" cx="72" cy="92" r="2.4" fill="#34D27B" style="animation-delay:-1.2s"/>' +
+    '<circle class="bulb" cx="34" cy="38" r="2.6" fill="#FF3B3B"/>' +
+    '<circle class="bulb" cx="53" cy="42" r="2.4" fill="#F4F8FB" style="animation-delay:-.6s"/>' +
+    '<circle class="bulb" cx="27" cy="60" r="2.8" fill="#F4F8FB" style="animation-delay:-1.1s"/>' +
+    '<circle class="bulb" cx="47" cy="63" r="2.6" fill="#FF3B3B" style="animation-delay:-.3s"/>' +
+    '<circle class="bulb" cx="62" cy="58" r="2.4" fill="#F4F8FB" style="animation-delay:-1.4s"/>' +
+    '<circle class="bulb" cx="20" cy="85" r="2.8" fill="#FF3B3B" style="animation-delay:-.9s"/>' +
+    '<circle class="bulb" cx="40" cy="88" r="2.8" fill="#F4F8FB" style="animation-delay:-1.6s"/>' +
+    '<circle class="bulb" cx="60" cy="84" r="2.8" fill="#FF3B3B" style="animation-delay:-.2s"/>' +
+    '<circle class="bulb" cx="72" cy="92" r="2.4" fill="#F4F8FB" style="animation-delay:-1.2s"/>' +
     /* the star */
-    '<path class="star" d="m44 2 3.3 6.8 7.5 1-5.5 5.2 1.4 7.4L44 18.8l-6.7 3.6 1.4-7.4-5.5-5.2 7.5-1z" fill="#FFD36B" stroke="#FFF2C4" stroke-width=".8"/>' +
+    '<path class="star" d="m44 2 3.3 6.8 7.5 1-5.5 5.2 1.4 7.4L44 18.8l-6.7 3.6 1.4-7.4-5.5-5.2 7.5-1z" fill="#FFFFFF" stroke="#FFD9D9" stroke-width=".8"/>' +
     /* gifts */
-    '<rect x="8" y="102" width="22" height="16" rx="2" fill="#E5343C"/><rect x="17" y="102" width="4" height="16" fill="#FFD36B"/><rect x="8" y="108" width="22" height="4" fill="#FFD36B"/>' +
-    '<rect x="58" y="105" width="20" height="13" rx="2" fill="#2F7DE1"/><rect x="66" y="105" width="4" height="13" fill="#F4F8FB"/><rect x="58" y="109.5" width="20" height="3.5" fill="#F4F8FB"/>' +
+    '<rect x="8" y="102" width="22" height="16" rx="2" fill="#E5343C"/><rect x="17" y="102" width="4" height="16" fill="#F4F8FB"/><rect x="8" y="108" width="22" height="4" fill="#F4F8FB"/>' +
+    '<rect x="58" y="105" width="20" height="13" rx="2" fill="#1FA35C"/><rect x="66" y="105" width="4" height="13" fill="#F4F8FB"/><rect x="58" y="109.5" width="20" height="3.5" fill="#F4F8FB"/>' +
     '</svg>';
   document.body.appendChild(tree);
 
@@ -228,18 +242,18 @@
   sleigh.innerHTML =
     '<svg viewBox="-30 0 330 84">' +
     /* a trail of gold sparkles behind the sleigh */
-    '<circle class="spark" cx="-22" cy="60" r="1.6" fill="#FFD36B"/>' +
-    '<circle class="spark" cx="-10" cy="52" r="1.2" fill="#FFF2C4" style="animation-delay:-.3s"/>' +
-    '<circle class="spark" cx="-16" cy="44" r="1" fill="#FFD36B" style="animation-delay:-.5s"/>' +
-    '<circle class="spark" cx="-4" cy="64" r="1.3" fill="#FFF2C4" style="animation-delay:-.15s"/>' +
+    '<circle class="spark" cx="-22" cy="60" r="1.6" fill="#F4F8FB"/>' +
+    '<circle class="spark" cx="-10" cy="52" r="1.2" fill="#FF3B3B" style="animation-delay:-.3s"/>' +
+    '<circle class="spark" cx="-16" cy="44" r="1" fill="#F4F8FB" style="animation-delay:-.5s"/>' +
+    '<circle class="spark" cx="-4" cy="64" r="1.3" fill="#2FD46B" style="animation-delay:-.15s"/>' +
     /* reins from Santa to the reindeer */
-    '<path d="M70 40Q115 26 140 46T246 38" fill="none" stroke="#F2C14E" stroke-width="1.2"/>' +
+    '<path d="M70 40Q115 26 140 46T246 38" fill="none" stroke="#F4F8FB" stroke-width="1.2" opacity=".85"/>' +
     /* the sack of presents */
-    '<path d="M8 50q-6-16 6-24 4-4 8 0 12 8 6 24z" fill="#2E7D46"/><path d="M12 27q2 4 8 0" stroke="#F2C14E" stroke-width="2" fill="none"/>' +
-    '<rect x="16" y="20" width="9" height="8" rx="1.5" fill="#4DA3FF" transform="rotate(-12 20 24)"/>' +
+    '<path d="M8 50q-6-16 6-24 4-4 8 0 12 8 6 24z" fill="#2E7D46"/><path d="M12 27q2 4 8 0" stroke="#F4F8FB" stroke-width="2" fill="none"/>' +
+    '<rect x="16" y="20" width="9" height="8" rx="1.5" fill="#FF3B3B" transform="rotate(-12 20 24)"/>' +
     /* Santa */
     '<ellipse cx="56" cy="40" rx="12" ry="12" fill="#E5343C"/>' +
-    '<rect x="44" y="40" width="24" height="4" fill="#2A1A10"/><rect x="54" y="40" width="5" height="4" fill="#F2C14E"/>' +
+    '<rect x="44" y="40" width="24" height="4" fill="#2A1A10"/><rect x="54" y="40" width="5" height="4" fill="#F4F8FB"/>' +
     '<path d="M64 36q8-2 10-8" stroke="#E5343C" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="74" cy="28" r="2.6" fill="#2A1A10"/>' +
     '<circle cx="58" cy="22" r="6.5" fill="#F2C9A0"/>' +
     '<path d="M51 24q7 13 14 0-3 4-7 4t-7-4z" fill="#F4F8FB"/>' +
@@ -247,9 +261,9 @@
     '<circle cx="47" cy="16" r="2.6" fill="#F4F8FB"/><rect x="50" y="17" width="17" height="3.6" rx="1.8" fill="#F4F8FB"/>' +
     /* the sleigh */
     '<path d="M4 46h76q10 0 12 10l1 6H14q-12 0-10-16z" fill="#C8202B"/>' +
-    '<path d="M4 46h76q10 0 12 10" fill="none" stroke="#F2C14E" stroke-width="2"/>' +
-    '<path d="M16 62v8M78 62v8" stroke="#F2C14E" stroke-width="2"/>' +
-    '<path d="M2 72h86q12 0 12-10 0-5-5-5" fill="none" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<path d="M4 46h76q10 0 12 10" fill="none" stroke="#F4F8FB" stroke-width="2"/>' +
+    '<path d="M16 62v8M78 62v8" stroke="#F4F8FB" stroke-width="2"/>' +
+    '<path d="M2 72h86q12 0 12-10 0-5-5-5" fill="none" stroke="#F4F8FB" stroke-width="2.6" stroke-linecap="round"/>' +
     reindeer(140, 52, false) + reindeer(192, 46, false) + reindeer(244, 40, true) +
     '</svg>';
   document.body.appendChild(sleigh);
@@ -268,6 +282,171 @@
     run.onfinish = function () { setTimeout(fly, GAP); };
   }
   setTimeout(fly, delay + 2500);
+
+  /* ---------- Christmas music ----------
+     Two public-domain carols, Jingle Bells and We Wish You a Merry Christmas,
+     played by a small music-box synth in the browser: no audio file, nothing to
+     license. Browsers only allow sound after the visitor does something, so it
+     starts from the button. If they turned it on, the next page carries on at
+     their first tap, click or key press. */
+  var MKEY = 'xmas-music-on';
+  var music = document.createElement('button');
+  music.type = 'button';
+  music.className = 'xmas-music';
+  music.setAttribute('aria-pressed', 'false');
+  music.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#FF3B3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="#FF3B3B"/><circle cx="18" cy="16" r="3" fill="#FF3B3B"/></svg><span>Music</span>';
+  music.setAttribute('aria-label', 'Play Christmas music');
+  document.body.appendChild(music);
+
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null, master = null, verb = null, playing = false, songTimer = 0, songIndex = 0;
+
+  function hz(name) {                       /* "F#5" -> frequency */
+    var mm = /^([A-G])(#?)(\d)$/.exec(name);
+    var semi = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[mm[1]] + (mm[2] ? 1 : 0);
+    return 440 * Math.pow(2, ((+mm[3] + 1) * 12 + semi - 69) / 12);
+  }
+  /* melody and bass as [note, beats]; '-' is a rest */
+  var SONGS = [
+    { bpm: 132, jingle: true,
+      melody: 'E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,E5 1,D5 1,D5 1,E5 1,D5 2,G5 2,' +
+              'E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,G5 1,G5 1,F5 1,D5 1,C5 4',
+      bass: 'C3 4,C3 4,C3 4,C3 4,F3 4,C3 4,D3 4,G3 4,C3 4,C3 4,C3 4,C3 4,F3 4,C3 4,G3 4,C3 4' },
+    { bpm: 150, jingle: false,
+      melody: 'D5 1,G5 1,G5 .5,A5 .5,G5 .5,F#5 .5,E5 1,E5 1,E5 1,A5 1,A5 .5,B5 .5,A5 .5,G5 .5,F#5 1,D5 1,D5 1,B5 1,B5 .5,C6 .5,B5 .5,A5 .5,G5 1,E5 1,D5 .5,D5 .5,E5 1,A5 1,F#5 1,G5 2,' +
+              'D5 1,G5 1,G5 1,G5 1,F#5 2,F#5 1,G5 1,F#5 1,E5 1,D5 2,A5 1,B5 1,A5 1,G5 1,D6 1,D5 1,D5 .5,D5 .5,E5 1,A5 1,F#5 1,G5 3',
+      bass: '- 1,G3 3,C3 3,A3 3,D3 3,B3 3,E3 3,C3 2,D3 1,G3 3,G3 3,D3 3,A3 3,D3 3,G3 3,B3 3,C3 2,D3 1,G3 3' }
+  ];
+  function parse(s) { return s.split(',').map(function (x) { var p = x.trim().split(' '); return [p[0], +p[1]]; }); }
+
+  function setup() {
+    actx = new AC();
+    master = actx.createGain();
+    master.gain.value = 0.16;
+    /* a little room: a short, generated reverb */
+    verb = actx.createConvolver();
+    var len = Math.round(actx.sampleRate * 1.8), ir = actx.createBuffer(2, len, actx.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var data = ir.getChannelData(ch);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    }
+    verb.buffer = ir;
+    var wet = actx.createGain(); wet.gain.value = 0.32;
+    master.connect(actx.destination);
+    master.connect(verb); verb.connect(wet); wet.connect(actx.destination);
+  }
+  function bell(f, t, vol, len) {           /* a music-box note: a few sine partials, fast attack, long ring */
+    [[1, 1], [2.01, 0.28], [3.98, 0.07]].forEach(function (pt) {
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f * pt[0];
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol * pt[1], t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len / pt[0]);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + len + 0.05);
+    });
+  }
+  function bassNote(f, t, len) {
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.32, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(len, 1.4));
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + len + 0.05);
+  }
+  var noise = null;
+  function jingle(t) {                      /* a soft sleigh-bell shake */
+    if (!noise) {
+      noise = actx.createBuffer(1, Math.round(actx.sampleRate * 0.25), actx.sampleRate);
+      var nd = noise.getChannelData(0);
+      for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    }
+    var s = actx.createBufferSource(), bp = actx.createBiquadFilter(), g = actx.createGain();
+    s.buffer = noise; bp.type = 'bandpass'; bp.frequency.value = 7500; bp.Q.value = 1.2;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.22, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    s.connect(bp); bp.connect(g); g.connect(master);
+    s.start(t); s.stop(t + 0.25);
+  }
+  function playSong() {
+    if (!playing) return;
+    var song = SONGS[songIndex % SONGS.length], beat = 60 / song.bpm;
+    var t0 = actx.currentTime + 0.15, t = t0, total = 0;
+    parse(song.melody).forEach(function (n) {
+      if (n[0] !== '-') bell(hz(n[0]), t, 0.5, Math.max(1.2, n[1] * beat * 1.6));
+      t += n[1] * beat;
+    });
+    total = t - t0;
+    t = t0;
+    parse(song.bass).forEach(function (n) {
+      if (n[0] !== '-') bassNote(hz(n[0]), t, n[1] * beat);
+      t += n[1] * beat;
+    });
+    if (song.jingle) for (var b = 0; b < total / beat; b++) jingle(t0 + b * beat);
+    songIndex++;
+    songTimer = setTimeout(playSong, (total + 1.5) * 1000);   /* a short breath, then the next carol */
+  }
+  function start() {
+    if (!AC) return;
+    if (!actx) setup();
+    if (actx.state === 'suspended') actx.resume();
+    if (playing) return;
+    playing = true;
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.setValueAtTime(0.16, actx.currentTime);
+    playSong();
+    music.setAttribute('aria-pressed', 'true');
+    music.setAttribute('aria-label', 'Pause Christmas music');
+    music.querySelector('span').textContent = 'Pause';
+  }
+  function stop(remember) {
+    if (playing && actx) {
+      playing = false;
+      clearTimeout(songTimer);
+      /* fade out, then cut every note already scheduled */
+      master.gain.setTargetAtTime(0, actx.currentTime, 0.08);
+      var old = master;
+      setTimeout(function () { old.disconnect(); }, 400);
+      master = actx.createGain();
+      master.gain.value = 0.16;
+      master.connect(actx.destination); master.connect(verb);
+    }
+    playing = false;
+    music.setAttribute('aria-pressed', 'false');
+    music.setAttribute('aria-label', 'Play Christmas music');
+    music.querySelector('span').textContent = 'Music';
+    if (remember) { try { localStorage.setItem(MKEY, '0'); } catch (e) {} }
+  }
+  music.addEventListener('click', function () {
+    if (playing) { stop(true); return; }
+    start();
+    try { localStorage.setItem(MKEY, '1'); } catch (e) {}
+  });
+  /* they had it on: carry on at their first gesture on this page */
+  var wasOn = false;
+  try { wasOn = localStorage.getItem(MKEY) === '1'; } catch (e) {}
+  if (wasOn) {
+    var resume = function (e) {
+      if (e && e.target && e.target.closest && e.target.closest('.xmas-music')) return;   /* the button handles itself */
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.removeEventListener(ev, resume, true); });
+      start();
+    };
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, resume, true); });
+  }
+  /* step aside when a video or sound with audio starts (e.g. a reel's Sound on) */
+  function mediaSound(e) {
+    var el = e.target;
+    if (playing && el && (el.tagName === 'VIDEO' || el.tagName === 'AUDIO') && !el.muted && el.volume > 0 && !el.paused) stop(false);
+  }
+  document.addEventListener('play', mediaSound, true);
+  document.addEventListener('volumechange', mediaSound, true);
+  document.addEventListener('visibilitychange', function () {
+    if (!actx) return;
+    if (document.hidden) actx.suspend(); else if (playing) actx.resume();
+  });
 
   /* ---------- the snow ---------- */
   if (reduce) return;
