@@ -1561,9 +1561,10 @@
       var h = Math.max(2, (wave * 0.55 + kick * 0.45) * H * 0.42);
 
       var g = ctx.createLinearGradient(0, H, 0, H - h);
-      g.addColorStop(0, 'rgba(139,92,255,0.00)');
-      g.addColorStop(0.45, 'rgba(139,92,255,0.30)');
-      g.addColorStop(1, 'rgba(255,46,154,0.55)');
+      var xm = document.documentElement.classList.contains('xmas-theme');  /* Christmas colours, see christmas.js */
+      g.addColorStop(0, xm ? 'rgba(31,183,90,0.00)' : 'rgba(139,92,255,0.00)');
+      g.addColorStop(0.45, xm ? 'rgba(31,183,90,0.30)' : 'rgba(139,92,255,0.30)');
+      g.addColorStop(1, xm ? 'rgba(229,52,60,0.55)' : 'rgba(255,46,154,0.55)');
 
       ctx.fillStyle = g;
       ctx.fillRect(b.x, H - h, b.w, h);

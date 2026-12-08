@@ -96,6 +96,71 @@
   ].join('\n');
   document.head.appendChild(css);
 
+  /* ---------- the season's colours ----------
+     For the season each page swaps its own accent colours for red, green and
+     white. Every page keeps its colours in CSS variables, so this only changes
+     those variables plus the few places where a colour is typed in directly.
+     A colour that fills a box under white text gets green or red, never white. */
+  var R = '#E5343C', G = '#1FB75A', W = '#F4F8FB';
+  var page = /dj_pscretn/.test(location.pathname) ? 'dj' : /trilitlabs/.test(location.pathname) ? 'tl' : 'home';
+  document.documentElement.classList.add('xmas-theme', 'xmas-' + page);
+  var theme = document.createElement('style');
+  theme.textContent = ({
+    home: [
+      'html.xmas-home { --red: ' + R + '; --green: ' + G + '; --blue: ' + W + '; --hot: ' + R + ';',
+      '  --rgb: linear-gradient(90deg, ' + R + ' 0 33.34%, ' + G + ' 33.34% 66.67%, ' + W + ' 66.67% 100%); }',
+      /* the big coloured word in the hero gets its colours letter by letter */
+      '.xmas-home .grad [style*="rgb(240, 48, 53)"] { color: ' + R + ' !important; }',
+      '.xmas-home .grad [style*="rgb(0, 208, 128)"] { color: ' + G + ' !important; }',
+      '.xmas-home .grad [style*="rgb(26, 130, 226)"] { color: ' + W + ' !important; }',
+      '.xmas-home .aurora i:nth-child(1) { background: ' + R + '; }',
+      '.xmas-home .aurora i:nth-child(2) { background: ' + G + '; }',
+      '.xmas-home .aurora i:nth-child(3) { background: #0E7A3A; }',
+      '.xmas-home .panel .badge { background: rgba(255,255,255,.14); }',
+      '.xmas-home .sgrid .prod:nth-child(2), .xmas-home .ccard[style*="#00A866"] { --c: ' + G + ' !important; }',
+      /* the "Visit us" card fills with the third colour, now white, when hovered, so its text turns dark */
+      '.xmas-home .ccard[style*="--blue"]:hover { color: #0B0B0B; }'
+    ],
+    tl: [
+      'html.xmas-tl { --amber: ' + R + '; --mint: ' + G + '; --blue: ' + W + ';',
+      '  --tri: linear-gradient(90deg, ' + R + ', ' + W + ' 50%, ' + G + '); }',
+      'html.xmas-tl .r20 { --accent: ' + R + '; --accent2: #FF6B70; --mint: ' + G + '; --blue: ' + W + '; }',
+      '.xmas-tl .mega { background-image: linear-gradient(100deg, ' + R + ' 5%, #FF8A8E 28%, ' + W + ' 52%, ' + G + ' 80%); }',
+      /* the moving silk background is drawn in orange, teal and blue; turning its hue moves those to red and green */
+      '.xmas-tl #silk { filter: hue-rotate(-38deg); }',
+      '.xmas-tl .silk-fallback { background: radial-gradient(60rem 30rem at 80% 10%, rgba(229,52,60,.16), transparent 60%),',
+      '  radial-gradient(50rem 28rem at 10% 60%, rgba(31,183,90,.12), transparent 60%), var(--bg); }',
+      '.xmas-tl .next { box-shadow: 0 10px 30px -12px rgba(31,183,90,.7); }',
+      '.xmas-tl .announce { border-color: rgba(229,52,60,.45); background: rgba(229,52,60,.08); }',
+      '.xmas-tl .announce:hover { background: rgba(229,52,60,.16); border-color: ' + R + '; }',
+      '.xmas-tl .index-l a:hover, .xmas-tl .row-i:hover { border-color: rgba(229,52,60,.5); }',
+      '.xmas-tl .index-l a:hover { background: rgba(229,52,60,.06); }',
+      '.xmas-tl .body p.d2-note { border-color: rgba(229,52,60,.35); background: rgba(229,52,60,.06); }',
+      '.xmas-tl .wl-node.me { border-color: rgba(229,52,60,.55); }',
+      '.xmas-tl .wl-node.me .bar::before, .xmas-tl .wl-node.me .bar::after { border-top-color: rgba(229,52,60,.7); }'
+    ],
+    dj: [
+      /* a deeper green here, because the buttons carry white text on it */
+      'html.xmas-dj { --violet: #179E4E; --pink: ' + R + '; --cyan: ' + W + '; }',
+      '.xmas-dj .hero-glow { background: radial-gradient(ellipse at 35% 40%, rgba(31,183,90,.26), transparent 58%),',
+      '  radial-gradient(ellipse at 68% 55%, rgba(229,52,60,.22), transparent 60%); }',
+      '.xmas-dj .laser { background: linear-gradient(to bottom, rgba(31,183,90,.2), transparent 62%); }',
+      '.xmas-dj .laser.b { background: linear-gradient(to bottom, rgba(229,52,60,.18), transparent 62%); }',
+      '.xmas-dj .laser.c { background: linear-gradient(to bottom, rgba(244,248,251,.12), transparent 58%); }',
+      '.xmas-dj .card::before, .xmas-dj .deck::before { background-image: linear-gradient(115deg, transparent 35%, rgba(31,183,90,.14) 50%, transparent 65%); }',
+      '.xmas-dj .btn:hover, .xmas-dj .crow:hover { background: rgba(31,183,90,.12); }',
+      '.xmas-dj .btn-hot:hover { background: linear-gradient(100deg, var(--pink), var(--violet)); }',
+      '.xmas-dj .btn-hot { box-shadow: 0 6px 30px -8px rgba(229,52,60,.6); }',
+      '.xmas-dj .jog-centre { box-shadow: 0 0 26px -4px rgba(229,52,60,.7); }',
+      '.xmas-dj .jog-rim { box-shadow: 0 20px 60px -20px rgba(31,183,90,.5), inset 0 0 0 1px #3A3A50; }',
+      '.xmas-dj .jog.locked .jog-rim { box-shadow: 0 20px 70px -18px rgba(244,248,251,.6), inset 0 0 0 1px var(--cyan); }',
+      '.xmas-dj .card:hover, .xmas-dj .gig:hover { border-color: rgba(31,183,90,.5); }',
+      '.xmas-dj .gig.next { background: linear-gradient(100deg, rgba(31,183,90,.16), rgba(229,52,60,.06) 60%, var(--raised)); border-color: rgba(31,183,90,.5); }',
+      '.xmas-dj .book { background: linear-gradient(160deg, rgba(31,183,90,.14), rgba(229,52,60,.08) 55%, transparent); }'
+    ]
+  })[page].join('\n');
+  document.head.appendChild(theme);
+
   /* ---------- the greeting ---------- */
   var closed = false;
   try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
