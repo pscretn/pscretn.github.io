@@ -366,6 +366,7 @@
 
   var AC = window.AudioContext || window.webkitAudioContext;
   var actx = null, master = null, verb = null, playing = false, songTimer = 0, songIndex = 0;
+  var onMusic = null;                       /* set by the DJ page's bell keyboard, so the two never play over each other */
 
   function hz(name) {                       /* "F#5" -> frequency */
     var mm = /^([A-G])(#?)(\d)$/.exec(name);
@@ -454,12 +455,21 @@
     songIndex++;
     songTimer = setTimeout(playSong, (total + 1.5) * 1000);   /* a short breath, then the next carol */
   }
+  function cutAll() {                       /* fade out, then cut every note already scheduled */
+    master.gain.setTargetAtTime(0, actx.currentTime, 0.08);
+    var old = master;
+    setTimeout(function () { old.disconnect(); }, 400);
+    master = actx.createGain();
+    master.gain.value = 0.16;
+    master.connect(actx.destination); master.connect(verb);
+  }
   function start() {
     if (!AC) return;
     if (!actx) setup();
     if (actx.state === 'suspended') actx.resume();
     if (playing) return;
     playing = true;
+    if (onMusic) onMusic();
     master.gain.cancelScheduledValues(actx.currentTime);
     master.gain.setValueAtTime(0.16, actx.currentTime);
     playSong();
@@ -471,13 +481,7 @@
     if (playing && actx) {
       playing = false;
       clearTimeout(songTimer);
-      /* fade out, then cut every note already scheduled */
-      master.gain.setTargetAtTime(0, actx.currentTime, 0.08);
-      var old = master;
-      setTimeout(function () { old.disconnect(); }, 400);
-      master = actx.createGain();
-      master.gain.value = 0.16;
-      master.connect(actx.destination); master.connect(verb);
+      cutAll();
     }
     playing = false;
     music.setAttribute('aria-pressed', 'false');
@@ -495,7 +499,8 @@
   try { wasOn = localStorage.getItem(MKEY) === '1'; } catch (e) {}
   if (wasOn) {
     var resume = function (e) {
-      if (e && e.target && e.target.closest && e.target.closest('.xmas-music')) return;   /* the button handles itself */
+      if (e && e.target && e.target.closest && e.target.closest('.xmas-music, .xk-sec')) return;   /* the button handles itself; so does the bell keyboard */
+      if (e && e.type === 'keydown' && keysLive && KEYMAP[(e.key || '').toLowerCase()]) return;  /* a key played on the bell keyboard */
       ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.removeEventListener(ev, resume, true); });
       start();
     };
@@ -512,6 +517,274 @@
     if (!actx) return;
     if (document.hidden) actx.suspend(); else if (playing) actx.resume();
   });
+
+  /* ---------- the jingle bell keyboard (DJ page only) ----------
+     A small keyboard from C to E an octave up, played with the same music-box
+     bells as the music button. Tap or click the keys, or use the computer
+     keyboard while the section is on screen. Play performs a carol and lights
+     each key as it sounds; Learn it lights the next key and waits for you. */
+  var KEYMAP = {}, keysLive = false;
+  if (page === 'dj' && AC) (function () {
+    var WHITE = ['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', 'C6', 'D6', 'E6'];
+    var WKEYS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';'];
+    var BLACK = [['C#5', 0, 'w'], ['D#5', 1, 'e'], ['F#5', 3, 't'], ['G#5', 4, 'y'], ['A#5', 5, 'u'], ['C#6', 7, 'o'], ['D#6', 8, 'p']];  /* [note, sits after white key n, computer key] */
+    var NAMES = ['Jingle Bells', 'We Wish You a Merry Christmas'];
+    var BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1.6 1.6 0 0 1 1.6 1.6v.5A6 6 0 0 1 18 11v4l2 2.2V18H4v-.8L6 15v-4a6 6 0 0 1 4.4-5.9v-.5A1.6 1.6 0 0 1 12 3z" fill="#F4F8FB"/>' +
+      '<path d="M9.6 19.2a2.4 2.4 0 0 0 4.8 0z" fill="#F4F8FB"/><path d="M5.5 13.5h13" stroke="#E5343C" stroke-width="2.2"/></svg>';
+
+    var st = document.createElement('style');
+    st.textContent = [
+      '.xk-sec { position: relative; overflow: hidden;',
+      '  background: radial-gradient(42rem 22rem at 12% 0%, rgba(229,52,60,.13), transparent 70%), radial-gradient(42rem 22rem at 88% 100%, rgba(31,183,90,.13), transparent 70%); }',
+      '.xk-panel { margin-top: 2.5rem; padding: clamp(.9rem, 3vw, 1.75rem); border: 1px solid rgba(255,255,255,.09); border-radius: 22px;',
+      '  background: linear-gradient(180deg, #13131D, #0B0B12); box-shadow: 0 30px 80px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06); }',
+      '.xk-bar { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }',
+      '.xk-songs, .xk-actions { display: flex; flex-wrap: wrap; gap: .5rem; }',
+      '.xk-sec button { font-family: inherit; -webkit-tap-highlight-color: transparent; }',
+      '.xk-chip { padding: .55rem .95rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.14); background: transparent; color: var(--muted, #8A88A0);',
+      '  font-size: .82rem; font-weight: 600; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }',
+      '.xk-chip:hover { color: #fff; }',
+      '.xk-chip[aria-pressed="true"] { color: #fff; border-color: #1FB75A; background: rgba(31,183,90,.14); }',
+      '.xk-btn { display: inline-flex; align-items: center; gap: .45rem; height: 2.5rem; padding: 0 1.15rem; border-radius: 99px; border: 0; cursor: pointer;',
+      '  font-size: .88rem; font-weight: 700; color: #fff; background: linear-gradient(100deg, #179E4E, #E5343C); box-shadow: 0 8px 26px -10px rgba(229,52,60,.7); }',
+      '.xk-btn.alt { background: transparent; border: 1px solid rgba(255,255,255,.2); box-shadow: none; }',
+      '.xk-btn.alt[aria-pressed="true"] { border-color: #1FB75A; background: rgba(31,183,90,.16); }',
+      '.xk-bells { display: inline-flex; align-items: center; gap: .45rem; height: 2.5rem; padding: 0 .85rem; border-radius: 99px; cursor: pointer;',
+      '  border: 1px solid rgba(229,52,60,.45); background: rgba(229,52,60,.1); color: #fff; font-size: .85rem; font-weight: 600; }',
+      '.xk-bells svg { width: 1.15rem; height: 1.15rem; transform-origin: 50% 10%; }',
+      '.xk-bells.shake svg { animation: xk-shake .4s ease-in-out; }',
+      '@keyframes xk-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-22deg); } 60% { transform: rotate(18deg); } 85% { transform: rotate(-8deg); } }',
+      '.xk-sec kbd { font: 600 .66rem/1 var(--mono, ui-monospace, monospace); padding: .2rem .35rem; border-radius: 5px; border: 1px solid rgba(255,255,255,.2); color: var(--muted, #8A88A0); }',
+      '.xk-guide { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; min-height: 2.6rem; margin: 1.1rem 0 1rem; font-size: .9rem; color: var(--muted, #8A88A0); }',
+      '.xk-guide b { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .35rem; border-radius: 8px; background: rgba(255,255,255,.06);',
+      '  color: #F4F8FB; font: 700 .82rem/1 var(--mono, ui-monospace, monospace); transition: transform .15s; }',
+      '.xk-guide b.now { background: #1FB75A; color: #04170B; transform: scale(1.12); }',
+      '.xk-guide .count { margin-left: auto; font-size: .78rem; }',
+      '.xk-guide .yay { color: #fff; font-weight: 700; }',
+      '.xk-keys { position: relative; display: flex; gap: 4px; height: clamp(150px, 22vw, 230px); user-select: none; -webkit-user-select: none; touch-action: pan-y; }',
+      '.xk-w { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .3rem; padding: 0 0 .8rem;',
+      '  border: 0; border-radius: 0 0 10px 10px; cursor: pointer; color: #5B6470; font-size: .8rem; font-weight: 700;',
+      '  background: linear-gradient(180deg, #DDE3E8, #FFFFFF 22%, #F3F6F9); box-shadow: inset 0 -7px 0 #C6CFD7, 0 8px 16px -8px rgba(0,0,0,.7);',
+      '  transition: transform .08s, background .12s, box-shadow .12s, color .12s; }',
+      '.xk-w kbd { color: #8B95A1; border-color: #CBD3DB; }',
+      '.xk-w.on { color: #fff; transform: translateY(3px); background: linear-gradient(180deg, #FF7A7F, #E5343C); box-shadow: inset 0 -3px 0 #A3232A, 0 0 30px -4px rgba(229,52,60,.85); }',
+      '.xk-w.on kbd { color: #fff; border-color: rgba(255,255,255,.6); }',
+      '.xk-b { position: absolute; top: 0; z-index: 2; width: 6.2%; height: 60%; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 .6rem;',
+      '  border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: linear-gradient(180deg, #2C2C3A, #0E0E14);',
+      '  box-shadow: inset 0 -6px 0 #000, 0 8px 12px -5px rgba(0,0,0,.85); transition: transform .08s, background .12s, box-shadow .12s; }',
+      '.xk-b kbd { border-color: rgba(255,255,255,.14); }',
+      '.xk-b.on { transform: translateY(2px); background: linear-gradient(180deg, #3CDB82, #179E4E); box-shadow: inset 0 -3px 0 #0C5E2D, 0 0 26px -4px rgba(31,183,90,.95); }',
+      '.xk-b.on kbd { color: #fff; }',
+      /* the key to play next in Learn it */
+      '.xk-w.next, .xk-b.next { animation: xk-pulse 1s ease-in-out infinite; }',
+      '.xk-w.next { background: linear-gradient(180deg, #CFF3DD, #FFFFFF 40%); }',
+      '.xk-b.next { background: linear-gradient(180deg, #1C6B3C, #0E0E14); }',
+      '@keyframes xk-pulse { 0%, 100% { box-shadow: inset 0 -7px 0 #C6CFD7, 0 0 0 0 rgba(31,183,90,.0); } 50% { box-shadow: inset 0 -7px 0 #C6CFD7, 0 0 0 4px rgba(31,183,90,.9); } }',
+      '.xk-fx { position: absolute; z-index: 3; bottom: 64%; font: 700 1.5rem/1 "Segoe UI Symbol", ui-sans-serif, sans-serif; pointer-events: none; transform: translateX(-50%); animation: xk-float 1s ease-out forwards; }',
+      '@keyframes xk-float { from { opacity: 1; transform: translate(-50%, 0) scale(.8); } to { opacity: 0; transform: translate(-50%, -110px) scale(1.25) rotate(14deg); } }',
+      '.xk-tip { margin: 1rem 0 0; font-size: .8rem; color: var(--muted, #8A88A0); }',
+      '.xk-tip .touch { display: none; }',
+      '@media (hover: none) { .xk-sec kbd, .xk-tip .desk { display: none; } .xk-tip .touch { display: inline; } }',
+      '@media (max-width: 40rem) {',
+      '  .xk-keys { gap: 2px; height: 160px; }',
+      '  .xk-w { border-radius: 0 0 6px 6px; font-size: .7rem; padding-bottom: .55rem; }',
+      '  .xk-b { width: 7.4%; }',
+      '  .xk-sec kbd { display: none; }',
+      '  .xk-chip { font-size: .76rem; padding: .5rem .8rem; }',
+      '  .xk-bar { flex-direction: column; align-items: stretch; }',
+      '  .xk-guide b { min-width: 1.7rem; height: 1.7rem; }',
+      '  .xk-guide b:nth-of-type(n+9) { display: none; }',
+      '}',
+      '@media (prefers-reduced-motion: reduce) { .xk-w.next, .xk-b.next { animation: none; box-shadow: 0 0 0 3px #1FB75A; } }'
+    ].join('\n');
+    document.head.appendChild(st);
+
+    var sec = document.createElement('section');
+    sec.id = 'jingle';
+    sec.className = 'xk-sec';
+    sec.setAttribute('aria-labelledby', 'xk-h');
+    var keysHTML = WHITE.map(function (n, i) {
+      return '<button type="button" class="xk-w" data-note="' + n + '" aria-label="' + n.charAt(0) + '"><span>' + n.charAt(0) + '</span><kbd>' + WKEYS[i].toUpperCase() + '</kbd></button>';
+    }).join('') + BLACK.map(function (b) {
+      return '<button type="button" class="xk-b" data-note="' + b[0] + '" aria-label="' + b[0].slice(0, 2) + '" style="left: calc(' + (b[1] + 1) * 10 + '% - 3.4%)"><kbd>' + b[2].toUpperCase() + '</kbd></button>';
+    }).join('');
+    sec.innerHTML =
+      '<div class="wrap">' +
+      '  <p class="eyebrow">Christmas special</p>' +
+      '  <h2 id="xk-h">Jingle bell keyboard.</h2>' +
+      '  <p class="lede">Tap the keys and play a carol. Press Play to hear it, or Learn it and follow the glowing keys.</p>' +
+      '  <div class="xk-panel">' +
+      '    <div class="xk-bar">' +
+      '      <div class="xk-songs" role="group" aria-label="Carol">' +
+      '        <button type="button" class="xk-chip" data-song="0" aria-pressed="true">' + NAMES[0] + '</button>' +
+      '        <button type="button" class="xk-chip" data-song="1" aria-pressed="false">' + NAMES[1] + '</button>' +
+      '      </div>' +
+      '      <div class="xk-actions">' +
+      '        <button type="button" class="xk-btn xk-play" aria-pressed="false">&#9654; Play</button>' +
+      '        <button type="button" class="xk-btn alt xk-learn" aria-pressed="false">Learn it</button>' +
+      '        <button type="button" class="xk-bells" aria-label="Shake the sleigh bells">' + BELL + '<span>Bells</span><kbd>B</kbd></button>' +
+      '      </div>' +
+      '    </div>' +
+      '    <div class="xk-guide" aria-live="polite"></div>' +
+      '    <div class="xk-keys" role="group" aria-label="Keyboard">' + keysHTML + '</div>' +
+      '    <p class="xk-tip"><span class="desk">Or use your computer keyboard: A S D F G H J K L ; for the white keys, W E T Y U O P for the black ones, B for the bells.</span>' +
+      '<span class="touch">Slide a finger along the keys for a glissando.</span></p>' +
+      '  </div>' +
+      '</div>';
+    var after = document.getElementById('deck') || document.getElementById('gigs');
+    if (after && after.parentNode) after.parentNode.insertBefore(sec, after.nextSibling); else document.body.appendChild(sec);
+
+    var keysEl = sec.querySelector('.xk-keys'), guide = sec.querySelector('.xk-guide');
+    var playBtn = sec.querySelector('.xk-play'), learnBtn = sec.querySelector('.xk-learn'), bellsBtn = sec.querySelector('.xk-bells');
+    var keyFor = {};
+    [].forEach.call(sec.querySelectorAll('[data-note]'), function (k) { keyFor[k.getAttribute('data-note')] = k; });
+    WHITE.forEach(function (n, i) { KEYMAP[WKEYS[i]] = n; });
+    BLACK.forEach(function (b) { KEYMAP[b[2]] = b[0]; });
+    KEYMAP.b = 'bells';
+
+    var song = 0, tuneOn = false, tuneTimers = [], learning = false, seq = [], at = 0;
+
+    function audio() {
+      if (!actx) setup();
+      if (actx.state === 'suspended') actx.resume();
+      if (playing) stop(false);             /* the background carols make way */
+    }
+    function flash(note, ms) {
+      var k = keyFor[note]; if (!k) return;
+      k.classList.add('on');
+      clearTimeout(k._t);
+      k._t = setTimeout(function () { k.classList.remove('on'); }, ms || 200);
+    }
+    var fxN = 0;
+    function sparkle(note) {
+      if (reduce) return;
+      var k = keyFor[note]; if (!k) return;
+      var fx = document.createElement('span');
+      fx.className = 'xk-fx';
+      fx.textContent = ['♪', '❄', '♫', '★'][fxN++ % 4] + '︎';   /* FE0E: draw as text, not as an emoji */
+      fx.style.color = ['#E5343C', '#F4F8FB', '#1FB75A'][fxN % 3];
+      fx.style.left = (k.offsetLeft + k.offsetWidth / 2) + 'px';
+      keysEl.appendChild(fx);
+      fx.addEventListener('animationend', function () { fx.remove(); });
+    }
+    function shakeBells() {
+      audio();
+      var t = actx.currentTime;
+      jingle(t); jingle(t + 0.07); jingle(t + 0.15);
+      bellsBtn.classList.remove('shake'); void bellsBtn.offsetWidth; bellsBtn.classList.add('shake');
+    }
+
+    function press(note) {
+      if (note === 'bells') { shakeBells(); return; }
+      audio();
+      bell(hz(note), actx.currentTime, 0.6, 1.8);
+      flash(note); sparkle(note);
+      if (learning) {
+        if (note === seq[at]) {
+          at++;
+          if (at >= seq.length) { learning = false; at = 0; jingle(actx.currentTime + 0.1); jingle(actx.currentTime + 0.25); learnBtn.setAttribute('aria-pressed', 'false'); showLearn(true); }
+          else showLearn();
+        }
+      }
+    }
+
+    function melody() { return parse(SONGS[song].melody).filter(function (n) { return n[0] !== '-'; }); }
+    function idle() { guide.innerHTML = '<span>Pick a carol, then press Play to hear it or Learn it to play along.</span>'; }
+    function showLearn(done) {
+      [].forEach.call(sec.querySelectorAll('.next'), function (k) { k.classList.remove('next'); });
+      if (done) { guide.innerHTML = '<span class="yay">Well played! That was ' + NAMES[song] + '.</span>'; setTimeout(function () { if (!learning && !tuneOn) idle(); }, 4000); return; }
+      if (!learning) { idle(); return; }
+      var next = keyFor[seq[at]]; if (next) next.classList.add('next');
+      var html = '';
+      for (var i = at; i < Math.min(seq.length, at + 10); i++) html += '<b class="' + (i === at ? 'now' : '') + '">' + seq[i].replace(/\d/, '') + '</b>';
+      guide.innerHTML = html + '<span class="count">' + (at + 1) + ' / ' + seq.length + '</span>';
+    }
+    function learn(on) {
+      if (on) stopTune();
+      learning = on; at = 0; seq = melody().map(function (n) { return n[0]; });
+      learnBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showLearn();
+    }
+
+    function stopTune() {
+      if (!tuneOn) return;
+      tuneOn = false;
+      tuneTimers.forEach(clearTimeout); tuneTimers = [];
+      if (actx) cutAll();
+      playBtn.innerHTML = '&#9654; Play'; playBtn.setAttribute('aria-pressed', 'false');
+      if (!learning) idle();
+    }
+    function playTune() {
+      learn(false);
+      audio();
+      tuneOn = true;
+      playBtn.innerHTML = '&#9632; Stop'; playBtn.setAttribute('aria-pressed', 'true');
+      guide.innerHTML = '<span>Playing ' + NAMES[song] + '…</span>';
+      var sg = SONGS[song], beat = 60 / sg.bpm, t0 = actx.currentTime + 0.12, t = t0, now = actx.currentTime;
+      parse(sg.melody).forEach(function (n) {
+        if (n[0] !== '-') {
+          var note = n[0], len = n[1] * beat;
+          bell(hz(note), t, 0.5, Math.max(1.2, len * 1.6));
+          tuneTimers.push(setTimeout(function () { flash(note, Math.max(140, len * 850)); sparkle(note); }, (t - now) * 1000));
+        }
+        t += n[1] * beat;
+      });
+      var total = t - t0; t = t0;
+      parse(sg.bass).forEach(function (n) { if (n[0] !== '-') bassNote(hz(n[0]), t, n[1] * beat); t += n[1] * beat; });
+      if (sg.jingle) for (var b = 0; b < total / beat; b++) jingle(t0 + b * beat);
+      tuneTimers.push(setTimeout(function () { tuneOn = false; stopTune(); playBtn.innerHTML = '&#9654; Play'; playBtn.setAttribute('aria-pressed', 'false'); idle(); }, (total + 1.2) * 1000));
+    }
+    onMusic = function () { stopTune(); if (learning) learn(false); };
+
+    /* pointer: press, and slide along the keys for a glissando */
+    var down = false, lastKey = null;
+    function keyAt(x, y) { var el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('[data-note]') : null; }
+    keysEl.addEventListener('pointerdown', function (e) {
+      var k = e.target.closest('[data-note]'); if (!k) return;
+      down = true; lastKey = k;
+      press(k.getAttribute('data-note'));
+    });
+    keysEl.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var k = keyAt(e.clientX, e.clientY);
+      if (k && k !== lastKey && keysEl.contains(k)) { lastKey = k; press(k.getAttribute('data-note')); }
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { window.addEventListener(ev, function () { down = false; lastKey = null; }); });
+    keysEl.addEventListener('pointerleave', function () { lastKey = null; });
+    /* a key focused and pressed with Enter or Space (a click with no pointer) */
+    keysEl.addEventListener('click', function (e) {
+      var k = e.target.closest('[data-note]');
+      if (k && e.detail === 0) press(k.getAttribute('data-note'));
+    });
+
+    /* the computer keyboard, while the section is on screen */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { keysLive = en[0].isIntersecting; }, { threshold: 0.25 }).observe(keysEl);
+    }
+    window.addEventListener('keydown', function (e) {
+      if (!keysLive || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      var note = KEYMAP[(e.key || '').toLowerCase()];
+      if (!note) return;
+      e.preventDefault();
+      press(note);
+    });
+
+    playBtn.addEventListener('click', function () { if (tuneOn) stopTune(); else playTune(); });
+    learnBtn.addEventListener('click', function () { learn(!learning); });
+    bellsBtn.addEventListener('click', shakeBells);
+    [].forEach.call(sec.querySelectorAll('.xk-chip'), function (c) {
+      c.addEventListener('click', function () {
+        song = +c.getAttribute('data-song');
+        [].forEach.call(sec.querySelectorAll('.xk-chip'), function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+        var was = learning;
+        stopTune();
+        if (was) learn(true); else idle();
+      });
+    });
+    idle();
+  })();
 
   /* ---------- the snow ---------- */
   if (reduce) return;
