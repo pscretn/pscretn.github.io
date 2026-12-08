@@ -119,7 +119,13 @@
       '.xmas-home .panel .badge { background: rgba(255,255,255,.14); }',
       '.xmas-home .sgrid .prod:nth-child(2), .xmas-home .ccard[style*="#00A866"] { --c: ' + G + ' !important; }',
       /* the "Visit us" card fills with the third colour, now white, when hovered, so its text turns dark */
-      '.xmas-home .ccard[style*="--blue"]:hover { color: #0B0B0B; }'
+      '.xmas-home .ccard[style*="--blue"]:hover { color: #0B0B0B; }',
+      /* the white buttons turn red */
+      '.xmas-home .btn-w, .xmas-home .btn-w:hover { background: ' + R + '; color: #fff; }',
+      '.xmas-home .call { background: ' + R + '; color: #fff; }',
+      '.xmas-home .call:hover { background: ' + G + '; }',
+      '.xmas-home .nav-pill a:hover { background: rgba(229,52,60,.22); }',
+      '.xmas-home .f-links a:hover { color: #3DDC84; }'
     ],
     tl: [
       'html.xmas-tl { --amber: ' + R + '; --mint: ' + G + '; --blue: ' + W + ';',
@@ -137,7 +143,9 @@
       '.xmas-tl .index-l a:hover { background: rgba(229,52,60,.06); }',
       '.xmas-tl .body p.d2-note { border-color: rgba(229,52,60,.35); background: rgba(229,52,60,.06); }',
       '.xmas-tl .wl-node.me { border-color: rgba(229,52,60,.55); }',
-      '.xmas-tl .wl-node.me .bar::before, .xmas-tl .wl-node.me .bar::after { border-top-color: rgba(229,52,60,.7); }'
+      '.xmas-tl .wl-node.me .bar::before, .xmas-tl .wl-node.me .bar::after { border-top-color: rgba(229,52,60,.7); }',
+      '.xmas-tl .btn-hot { background: ' + R + '; color: #fff; }',
+      '.xmas-tl .menu a:hover, .xmas-tl .menu a.on { background: rgba(229,52,60,.2); }'
     ],
     dj: [
       /* a deeper green here, because the buttons carry white text on it */
@@ -156,10 +164,27 @@
       '.xmas-dj .jog.locked .jog-rim { box-shadow: 0 20px 70px -18px rgba(244,248,251,.6), inset 0 0 0 1px var(--cyan); }',
       '.xmas-dj .card:hover, .xmas-dj .gig:hover { border-color: rgba(31,183,90,.5); }',
       '.xmas-dj .gig.next { background: linear-gradient(100deg, rgba(31,183,90,.16), rgba(229,52,60,.06) 60%, var(--raised)); border-color: rgba(31,183,90,.5); }',
-      '.xmas-dj .book { background: linear-gradient(160deg, rgba(31,183,90,.14), rgba(229,52,60,.08) 55%, transparent); }'
+      '.xmas-dj .book { background: linear-gradient(160deg, rgba(31,183,90,.14), rgba(229,52,60,.08) 55%, transparent); }',
+      '.xmas-dj .hero-name .dj { color: ' + R + '; }',
+      '.xmas-dj .nav-links a:hover { color: #3DDC84; }'
     ]
-  })[page].join('\n');
+  })[page].concat([
+    /* on every page: a red and green scrollbar, a candy-cane stripe on top of the footer,
+       and a soft red glow in the top corner and a green one in the bottom corner */
+    'html.xmas-theme { scrollbar-color: ' + R + ' #0B0B0F; }',
+    'html.xmas-theme::-webkit-scrollbar { width: 11px; background: #0B0B0F; }',
+    'html.xmas-theme::-webkit-scrollbar-thumb { border-radius: 99px; border: 2px solid #0B0B0F; background: linear-gradient(' + R + ', ' + G + '); }',
+    'html.xmas-theme footer { border-top: 5px solid transparent;',
+    '  border-image: repeating-linear-gradient(90deg, ' + R + ' 0 18px, ' + W + ' 18px 36px, ' + G + ' 36px 54px, ' + W + ' 54px 72px) 1; }',
+    '.xmas-edge { position: fixed; inset: 0; z-index: 9987; pointer-events: none; mix-blend-mode: screen;',
+    '  background: radial-gradient(70vmax 45vmax at 0% 0%, rgba(229,52,60,.11), transparent 62%),',
+    '  radial-gradient(70vmax 45vmax at 100% 100%, rgba(31,183,90,.11), transparent 62%); }'
+  ]).join('\n');
   document.head.appendChild(theme);
+  var edge = document.createElement('div');
+  edge.className = 'xmas-edge';
+  edge.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(edge);
 
   /* ---------- the greeting ---------- */
   var closed = false;
