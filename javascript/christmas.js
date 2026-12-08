@@ -97,41 +97,42 @@
   document.head.appendChild(css);
 
   /* ---------- the season's colours ----------
-     For the season each page swaps its own accent colours for red, green and
-     white. Every page keeps its colours in CSS variables, so this only changes
+     For the season each page swaps its own accent colours for red, green,
+     white, an icy blue and gold. Every page keeps its colours in CSS variables, so this only changes
      those variables plus the few places where a colour is typed in directly.
-     A colour that fills a box under white text gets green or red, never white. */
-  var R = '#E5343C', G = '#1FB75A', W = '#F4F8FB';
+     A colour that fills a box under white text gets green, red or blue, never white. */
+  var R = '#E5343C', G = '#1FB75A', W = '#F4F8FB', B = '#3AA8F0', Y = '#F5C542';   /* red, green, white, an icy blue and gold */
   var page = /dj_pscretn/.test(location.pathname) ? 'dj' : /trilitlabs/.test(location.pathname) ? 'tl' : 'home';
   document.documentElement.classList.add('xmas-theme', 'xmas-' + page);
   var theme = document.createElement('style');
   theme.textContent = ({
     home: [
-      'html.xmas-home { --red: ' + R + '; --green: ' + G + '; --blue: ' + W + '; --hot: ' + R + ';',
-      '  --rgb: linear-gradient(90deg, ' + R + ' 0 33.34%, ' + G + ' 33.34% 66.67%, ' + W + ' 66.67% 100%); }',
+      'html.xmas-home { --red: ' + R + '; --green: ' + G + '; --blue: ' + B + '; --hot: ' + R + ';',
+      '  --rgb: linear-gradient(90deg, ' + R + ' 0 33.34%, ' + G + ' 33.34% 66.67%, ' + B + ' 66.67% 100%); }',
       /* the big coloured word in the hero gets its colours letter by letter */
       '.xmas-home .grad [style*="rgb(240, 48, 53)"] { color: ' + R + ' !important; }',
       '.xmas-home .grad [style*="rgb(0, 208, 128)"] { color: ' + G + ' !important; }',
-      '.xmas-home .grad [style*="rgb(26, 130, 226)"] { color: ' + W + ' !important; }',
+      '.xmas-home .grad [style*="rgb(26, 130, 226)"] { color: ' + B + ' !important; }',
       '.xmas-home .aurora i:nth-child(1) { background: ' + R + '; }',
       '.xmas-home .aurora i:nth-child(2) { background: ' + G + '; }',
-      '.xmas-home .aurora i:nth-child(3) { background: #0E7A3A; }',
+      '.xmas-home .aurora i:nth-child(3) { background: ' + B + '; }',
       '.xmas-home .panel .badge { background: rgba(255,255,255,.14); }',
+      '.xmas-home .eyebrow { color: ' + Y + '; }',
       '.xmas-home .sgrid .prod:nth-child(2), .xmas-home .ccard[style*="#00A866"] { --c: ' + G + ' !important; }',
-      /* the "Visit us" card fills with the third colour, now white, when hovered, so its text turns dark */
-      '.xmas-home .ccard[style*="--blue"]:hover { color: #0B0B0B; }',
       /* the white buttons turn red */
       '.xmas-home .btn-w, .xmas-home .btn-w:hover { background: ' + R + '; color: #fff; }',
-      '.xmas-home .call { background: ' + R + '; color: #fff; }',
+      /* no fade on these: this script runs after the page has drawn, and a fade from white would hide the white text for a moment */
+      '.xmas-home .call { background: ' + R + '; color: #fff; transition: none; }',
       '.xmas-home .call:hover { background: ' + G + '; }',
       '.xmas-home .nav-pill a:hover { background: rgba(229,52,60,.22); }',
       '.xmas-home .f-links a:hover { color: #3DDC84; }'
     ],
     tl: [
-      'html.xmas-tl { --amber: ' + R + '; --mint: ' + G + '; --blue: ' + W + ';',
-      '  --tri: linear-gradient(90deg, ' + R + ', ' + W + ' 50%, ' + G + '); }',
-      'html.xmas-tl .r20 { --accent: ' + R + '; --accent2: #FF6B70; --mint: ' + G + '; --blue: ' + W + '; }',
-      '.xmas-tl .mega { background-image: linear-gradient(100deg, ' + R + ' 5%, #FF8A8E 28%, ' + W + ' 52%, ' + G + ' 80%); }',
+      'html.xmas-tl { --amber: ' + R + '; --mint: ' + G + '; --blue: ' + B + ';',
+      '  --tri: linear-gradient(90deg, ' + R + ', ' + W + ' 33%, ' + B + ' 66%, ' + G + '); }',
+      'html.xmas-tl .r20 { --accent: ' + R + '; --accent2: #FF6B70; --mint: ' + G + '; --blue: ' + B + '; }',
+      '.xmas-tl .mega { background-image: linear-gradient(100deg, ' + R + ' 5%, ' + Y + ' 25%, ' + W + ' 44%, ' + B + ' 66%, ' + G + ' 88%); }',
+      '.xmas-tl .wl-price b { color: ' + Y + '; }',
       /* the moving silk background is drawn in orange, teal and blue; turning its hue moves those to red and green */
       '.xmas-tl #silk { filter: hue-rotate(-38deg); }',
       '.xmas-tl .silk-fallback { background: radial-gradient(60rem 30rem at 80% 10%, rgba(229,52,60,.16), transparent 60%),',
@@ -144,40 +145,42 @@
       '.xmas-tl .body p.d2-note { border-color: rgba(229,52,60,.35); background: rgba(229,52,60,.06); }',
       '.xmas-tl .wl-node.me { border-color: rgba(229,52,60,.55); }',
       '.xmas-tl .wl-node.me .bar::before, .xmas-tl .wl-node.me .bar::after { border-top-color: rgba(229,52,60,.7); }',
-      '.xmas-tl .btn-hot { background: ' + R + '; color: #fff; }',
+      '.xmas-tl .btn-hot { background: ' + R + '; color: #fff; transition: transform .3s; }',
       '.xmas-tl .menu a:hover, .xmas-tl .menu a.on { background: rgba(229,52,60,.2); }'
     ],
     dj: [
       /* a deeper green here, because the buttons carry white text on it */
-      'html.xmas-dj { --violet: #179E4E; --pink: ' + R + '; --cyan: ' + W + '; }',
+      'html.xmas-dj { --violet: #179E4E; --pink: ' + R + '; --cyan: ' + B + '; }',
       '.xmas-dj .hero-glow { background: radial-gradient(ellipse at 35% 40%, rgba(31,183,90,.26), transparent 58%),',
       '  radial-gradient(ellipse at 68% 55%, rgba(229,52,60,.22), transparent 60%); }',
       '.xmas-dj .laser { background: linear-gradient(to bottom, rgba(31,183,90,.2), transparent 62%); }',
       '.xmas-dj .laser.b { background: linear-gradient(to bottom, rgba(229,52,60,.18), transparent 62%); }',
-      '.xmas-dj .laser.c { background: linear-gradient(to bottom, rgba(244,248,251,.12), transparent 58%); }',
+      '.xmas-dj .laser.c { background: linear-gradient(to bottom, rgba(58,168,240,.14), transparent 58%); }',
       '.xmas-dj .card::before, .xmas-dj .deck::before { background-image: linear-gradient(115deg, transparent 35%, rgba(31,183,90,.14) 50%, transparent 65%); }',
       '.xmas-dj .btn:hover, .xmas-dj .crow:hover { background: rgba(31,183,90,.12); }',
       '.xmas-dj .btn-hot:hover { background: linear-gradient(100deg, var(--pink), var(--violet)); }',
       '.xmas-dj .btn-hot { box-shadow: 0 6px 30px -8px rgba(229,52,60,.6); }',
       '.xmas-dj .jog-centre { box-shadow: 0 0 26px -4px rgba(229,52,60,.7); }',
       '.xmas-dj .jog-rim { box-shadow: 0 20px 60px -20px rgba(31,183,90,.5), inset 0 0 0 1px #3A3A50; }',
-      '.xmas-dj .jog.locked .jog-rim { box-shadow: 0 20px 70px -18px rgba(244,248,251,.6), inset 0 0 0 1px var(--cyan); }',
+      '.xmas-dj .jog.locked .jog-rim { box-shadow: 0 20px 70px -18px rgba(58,168,240,.75), inset 0 0 0 1px var(--cyan); }',
       '.xmas-dj .card:hover, .xmas-dj .gig:hover { border-color: rgba(31,183,90,.5); }',
       '.xmas-dj .gig.next { background: linear-gradient(100deg, rgba(31,183,90,.16), rgba(229,52,60,.06) 60%, var(--raised)); border-color: rgba(31,183,90,.5); }',
       '.xmas-dj .book { background: linear-gradient(160deg, rgba(31,183,90,.14), rgba(229,52,60,.08) 55%, transparent); }',
-      '.xmas-dj .hero-name .dj { color: ' + R + '; }',
+      '.xmas-dj .hero-name .dj { color: ' + Y + '; }',
+      '.xmas-dj .hero-name .word { background-image: linear-gradient(100deg, #fff 8%, ' + Y + ' 32%, ' + G + ' 54%, ' + R + ' 76%, ' + B + '); }',
       '.xmas-dj .nav-links a:hover { color: #3DDC84; }'
     ]
   })[page].concat([
     /* on every page: a red and green scrollbar, a candy-cane stripe on top of the footer,
-       and a soft red glow in the top corner and a green one in the bottom corner */
+       and soft red, blue and green glows in the corners */
     'html.xmas-theme { scrollbar-color: ' + R + ' #0B0B0F; }',
     'html.xmas-theme::-webkit-scrollbar { width: 11px; background: #0B0B0F; }',
     'html.xmas-theme::-webkit-scrollbar-thumb { border-radius: 99px; border: 2px solid #0B0B0F; background: linear-gradient(' + R + ', ' + G + '); }',
     'html.xmas-theme footer { border-top: 5px solid transparent;',
-    '  border-image: repeating-linear-gradient(90deg, ' + R + ' 0 18px, ' + W + ' 18px 36px, ' + G + ' 36px 54px, ' + W + ' 54px 72px) 1; }',
+    '  border-image: repeating-linear-gradient(90deg, ' + R + ' 0 18px, ' + W + ' 18px 36px, ' + G + ' 36px 54px, ' + W + ' 54px 72px, ' + B + ' 72px 90px, ' + W + ' 90px 108px, ' + Y + ' 108px 126px, ' + W + ' 126px 144px) 1; }',
     '.xmas-edge { position: fixed; inset: 0; z-index: 9987; pointer-events: none; mix-blend-mode: screen;',
     '  background: radial-gradient(70vmax 45vmax at 0% 0%, rgba(229,52,60,.11), transparent 62%),',
+    '  radial-gradient(55vmax 35vmax at 100% 0%, rgba(58,168,240,.08), transparent 60%),',
     '  radial-gradient(70vmax 45vmax at 100% 100%, rgba(31,183,90,.11), transparent 62%); }'
   ]).join('\n');
   document.head.appendChild(theme);
@@ -247,7 +250,7 @@
   lights.setAttribute('class', 'xmas-lights');
   lights.setAttribute('aria-hidden', 'true');
   document.body.appendChild(lights);
-  var COLORS = ['#FF3B3B', '#2FD46B', '#F4F8FB'];  /* red, green, white */
+  var COLORS = ['#FF3B3B', '#2FD46B', '#FFD24D', '#F4F8FB', '#4DB5FF'];  /* red, green, gold, white, blue */
   function drawLights() {
     var w = window.innerWidth, span = w < 640 ? 64 : 88, sag = 9, html = '';
     lights.setAttribute('viewBox', '0 0 ' + w + ' 22');
@@ -297,7 +300,7 @@
     '<circle class="bulb" cx="60" cy="84" r="2.8" fill="#FF3B3B" style="animation-delay:-.2s"/>' +
     '<circle class="bulb" cx="72" cy="92" r="2.4" fill="#F4F8FB" style="animation-delay:-1.2s"/>' +
     /* the star */
-    '<path class="star" d="m44 2 3.3 6.8 7.5 1-5.5 5.2 1.4 7.4L44 18.8l-6.7 3.6 1.4-7.4-5.5-5.2 7.5-1z" fill="#FFFFFF" stroke="#FFD9D9" stroke-width=".8"/>' +
+    '<path class="star" d="m44 2 3.3 6.8 7.5 1-5.5 5.2 1.4 7.4L44 18.8l-6.7 3.6 1.4-7.4-5.5-5.2 7.5-1z" fill="#FFD24D" stroke="#FFF1B8" stroke-width=".8"/>' +
     /* gifts */
     '<rect x="8" y="102" width="22" height="16" rx="2" fill="#E5343C"/><rect x="17" y="102" width="4" height="16" fill="#F4F8FB"/><rect x="8" y="108" width="22" height="4" fill="#F4F8FB"/>' +
     '<rect x="58" y="105" width="20" height="13" rx="2" fill="#1FA35C"/><rect x="66" y="105" width="4" height="13" fill="#F4F8FB"/><rect x="58" y="109.5" width="20" height="3.5" fill="#F4F8FB"/>' +
@@ -687,7 +690,7 @@
       var fx = document.createElement('span');
       fx.className = 'xk-fx';
       fx.textContent = ['♪', '❄', '♫', '★'][fxN++ % 4] + '︎';   /* FE0E: draw as text, not as an emoji */
-      fx.style.color = ['#E5343C', '#F4F8FB', '#1FB75A'][fxN % 3];
+      fx.style.color = ['#E5343C', '#F5C542', '#1FB75A', '#F4F8FB', '#3AA8F0'][fxN % 5];
       fx.style.left = (k.offsetLeft + k.offsetWidth / 2) + 'px';
       keysEl.appendChild(fx);
       fx.addEventListener('animationend', function () { fx.remove(); });
