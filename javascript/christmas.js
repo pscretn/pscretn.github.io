@@ -255,16 +255,19 @@
   document.body.appendChild(sleigh);
   /* one run across the screen, rising a little in the middle; it waits while
      the tab is hidden, and never runs for visitors who turn off animations */
+  var GAP = 4000;   /* pause between one run ending and the next starting */
   function fly() {
-    if (reduce || document.hidden || !sleigh.animate) return;
+    if (reduce || !sleigh.animate) return;
+    if (document.hidden) { setTimeout(fly, GAP); return; }
     var w = window.innerWidth, sw = sleigh.offsetWidth;
-    sleigh.animate([
+    var run = sleigh.animate([
       { transform: 'translate(' + (-sw - 40) + 'px, 24px)' },
       { transform: 'translate(' + Math.round(w / 2 - sw / 2) + 'px, -8px)' },
       { transform: 'translate(' + (w + 40) + 'px, 18px)' }
     ], { duration: Math.max(7000, w * 8), easing: 'linear' });
+    run.onfinish = function () { setTimeout(fly, GAP); };
   }
-  setTimeout(function () { fly(); setInterval(fly, 30000); }, delay + 2500);
+  setTimeout(fly, delay + 2500);
 
   /* ---------- the snow ---------- */
   if (reduce) return;
