@@ -274,15 +274,17 @@
   /* ---------- WaveLink DMX 2.0 ---------- */
   .soon { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1rem; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); }
 
-  /* the 9:16 reel beside three close-ups stacked on top of each other, sized
-     so both columns end at about the same height; the top view under both */
+  /* the 9:16 reel beside the two end close-ups stacked on top of each other,
+     sized so both columns end at about the same height; the top view under
+     both, and the wide side view under the buy buttons */
   .d2-gal { display: grid; gap: 1rem; }
-  .d2-row { display: grid; grid-template-columns: 1fr .5fr; gap: 1rem; align-items: start; }
+  .d2-row { display: grid; grid-template-columns: 1fr .75fr; gap: 1rem; align-items: start; }
   .d2-thumbs { display: grid; gap: 1rem; }
-  .d2-thumbs .cover figcaption { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; padding: .6rem .75rem; }
+  .d2-thumbs .cover figcaption, .d2-side figcaption { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; padding: .6rem .75rem; }
+  .d2-side { margin-top: 2rem; }
   @media (max-width: 40rem) {
     .d2-row { grid-template-columns: 1fr; }
-    .d2-thumbs { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+    .d2-thumbs { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
     .d2-thumbs .cover figcaption { font-size: .56rem; letter-spacing: .08em; padding: .5rem .55rem; }
     .d2-sound { right: .55rem; bottom: .55rem; }
   }
@@ -638,6 +640,10 @@
           </a>
           <a class="btn" href="#app">Get the WaveLink app</a>
         </div>
+        <figure class="cover d2-side">
+          <img src="images/wavelink_dmx2_side.webp" alt="The side of WaveLink DMX 2.0" width="1200" height="462" loading="lazy" decoding="async">
+          <figcaption>Side</figcaption>
+        </figure>
       </div>
 
       <div class="d2-gal rv">
@@ -659,10 +665,6 @@
             <figure class="cover">
               <img src="images/wavelink_dmx2_xlr.webp" alt="The DMX output end of WaveLink DMX 2.0: a 3-pin XLR socket" width="640" height="640" loading="lazy" decoding="async">
               <figcaption>DMX out</figcaption>
-            </figure>
-            <figure class="cover">
-              <img src="images/wavelink_dmx2_side.webp" alt="The side of WaveLink DMX 2.0" width="640" height="640" loading="lazy" decoding="async">
-              <figcaption>Side</figcaption>
             </figure>
           </div>
         </div>
