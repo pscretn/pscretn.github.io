@@ -57,15 +57,14 @@
       ]
     },
     wavelink: {
-      title: 'Order WaveLink DMX 2.0',
-      intro: 'Pre-release, ₹5,000. Or pre-order with ₹2,000 now and the remaining ₹3,000 before it ships. We message you on WhatsApp to confirm and take payment.',
-      subject: 'WaveLink DMX 2.0 order',
-      lead: "Hi TrilitLabs, I'd like the WaveLink DMX 2.0 pre-release.",
+      title: 'Pre-order WaveLink DMX 2.0',
+      intro: 'Out of stock right now, back soon. Until then we’re taking pre-orders: ₹2,000 now and the remaining ₹3,000 before it ships (₹5,000 in all). We message you on WhatsApp to confirm and take payment.',
+      subject: 'WaveLink DMX 2.0 pre-order',
+      lead: "Hi TrilitLabs, I'd like to pre-order WaveLink DMX 2.0.",
       follow: { url: 'https://www.instagram.com/trilitlabs/', text: 'Just looking for details? Follow TrilitLabs on Instagram' },
       fields: [
         { id: 'name', label: 'Your name', type: 'text', required: true, auto: 'name' },
         PHONE,
-        { id: 'pay', label: 'Payment', type: 'choice', required: true, options: ['Buy now, ₹5,000', 'Pre-order with ₹2,000 (₹3,000 before shipping)'] },
         { id: 'qty', label: 'How many', type: 'number', required: true, min: 1, max: 50, value: '1' },
         { id: 'use', label: 'What will you run it with', hint: 'Pick all that apply', type: 'multi', required: true,
           options: ['WaveLink DMX app', 'WaveLink DMX LightShow', 'QLC+', 'Other lighting software', 'Art-Net', 'Not sure yet'] },
