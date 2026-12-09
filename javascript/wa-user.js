@@ -1,10 +1,11 @@
-/* WhatsApp by username, so no phone number ever appears on the site.
+/* WhatsApp buttons that open a chat without the phone number appearing on the site.
 
-   A WhatsApp link can't open a chat by username, so instead of a wa.me link
-   the button copies the message and tells the visitor where to send it:
      <a href="#" data-wa="pscretn" data-wa-text="Hi, I'd like to ...">WhatsApp</a>
-   Without data-wa-text it copies "@pscretn". A page can also call
-   window.waUser('message') itself, e.g. after filling in an order form.
+   A page can also call window.waUser('message') itself, e.g. after an order form.
+
+   The number is kept here as scrambled digits and the wa.me link is only put
+   together at the moment of the tap, so it isn't in the page's text or HTML and
+   number-collecting bots don't find it. (WhatsApp itself shows it once the chat opens.)
 
    CHAT: a link from WhatsApp that opens a chat without showing the number:
    Settings > QR code > Share (https://wa.me/qr/...), or in WhatsApp Business,
@@ -14,6 +15,8 @@
 (function () {
   var USER = 'pscretn';
   var CHAT = '';
+  var D = [8, 6, 5, 1, 3, 1, 6, 5, 3, 7, 1, 9];   /* backwards */
+  function number() { return D.slice().reverse().join(''); }
 
   var css = document.createElement('style');
   css.textContent = [
@@ -73,6 +76,10 @@
       if (message) copy(message, function (ok) {
         show('<b>Opening WhatsApp…</b>' + (ok ? 'Your message is copied: paste it into the chat.' : 'Say hello and tell us what you need.'));
       });
+      return;
+    }
+    if (D.length) {
+      window.open('https://wa.me/' + number() + (message ? '?text=' + encodeURIComponent(message) : ''), '_blank', 'noopener');
       return;
     }
     copy(message || at, function (ok) {
