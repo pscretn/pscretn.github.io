@@ -12,13 +12,17 @@
    email app with the request addressed to the inbox instead.
    A page can also send its own request: window.sendRequest(subject, text, callback). */
 (function () {
-  var KEY = '';
+  var KEY = 'db3cbc33-2955-47fd-b170-b0fb5766409e';   /* Web3Forms access keys are meant to be public; it only lets the site send to the inbox */
   var INBOX = 'pscretn@gmail.com';
 
   /* ---------- sending ---------- */
+  /* the request as an email, for when sending from the page isn't possible */
+  window.mailRequest = function (subject, text) {
+    return 'mailto:' + INBOX + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+  };
   window.sendRequest = function (subject, text, done) {
     if (!KEY) {
-      location.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      location.href = window.mailRequest(subject, text);
       done('mail');
       return;
     }
@@ -282,7 +286,8 @@
       if (!modal) return;
       if (how === 'failed') {
         go.disabled = false; go.querySelector('span').textContent = 'Send request';
-        go.insertAdjacentHTML('afterend', '<p class="wa-fail" role="alert">That didn’t go through. Please check your connection and try again.</p>');
+        go.insertAdjacentHTML('afterend', '<p class="wa-fail" role="alert">That didn’t go through. Please try again, or <a href="' +
+          esc(window.mailRequest(subject, message)) + '" style="color:#fff">email it to us instead</a>.</p>');
         return;
       }
       modal.querySelector('.wa-body').innerHTML = '<div class="wa-ok" role="status"><div class="tick" aria-hidden="true">✓</div>' +

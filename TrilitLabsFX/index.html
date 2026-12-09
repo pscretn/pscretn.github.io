@@ -499,8 +499,12 @@
     copied.textContent = 'Sending\u2026';
     window.sendRequest('TrilitLabs FX order: ' + nameIn.value, orderText(), function (how) {
       sendBtn.disabled = false;
-      copied.textContent = how === 'failed' ? 'That didn\u2019t go through. Please check your connection and try again.'
-        : how === 'mail' ? 'Your email app has opened with the order: press send there, and we\u2019ll message you on WhatsApp.'
+      if (how === 'failed') {
+        copied.innerHTML = 'That didn\u2019t go through. Please try again, or <a href="#">email the order to us instead</a>.';
+        copied.querySelector('a').href = window.mailRequest('TrilitLabs FX order: ' + nameIn.value, orderText());
+        return;
+      }
+      copied.textContent = how === 'mail' ? 'Your email app has opened with the order: press send there, and we\u2019ll message you on WhatsApp.'
         : 'Order sent. We\u2019ll message you on WhatsApp at ' + phoneIn.value.trim() + ' soon.';
     });
   });
