@@ -4,9 +4,16 @@
    the button copies the message and tells the visitor where to send it:
      <a href="#" data-wa="pscretn" data-wa-text="Hi, I'd like to ...">WhatsApp</a>
    Without data-wa-text it copies "@pscretn". A page can also call
-   window.waUser('message') itself, e.g. after filling in an order form. */
+   window.waUser('message') itself, e.g. after filling in an order form.
+
+   CHAT: a link from WhatsApp that opens a chat without showing the number:
+   Settings > QR code > Share (https://wa.me/qr/...), or in WhatsApp Business,
+   Business tools > Short link (https://wa.me/message/...). When it is set, the
+   buttons open the chat and copy the message so it can be pasted in. Leave it
+   empty and they only copy, with the @username instructions. */
 (function () {
   var USER = 'pscretn';
+  var CHAT = '';
 
   var css = document.createElement('style');
   css.textContent = [
@@ -61,6 +68,13 @@
 
   window.waUser = function (message) {
     var at = '@' + USER;
+    if (CHAT) {
+      window.open(CHAT, '_blank', 'noopener');   /* straight away, while the click still counts, or it gets blocked */
+      if (message) copy(message, function (ok) {
+        show('<b>Opening WhatsApp…</b>' + (ok ? 'Your message is copied: paste it into the chat.' : 'Say hello and tell us what you need.'));
+      });
+      return;
+    }
     copy(message || at, function (ok) {
       if (message) {
         show('<b>WhatsApp ' + at + '</b>' + (ok ? 'Your message is copied. ' : '') +
