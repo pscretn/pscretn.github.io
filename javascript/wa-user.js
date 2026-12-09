@@ -56,22 +56,32 @@
         { id: 'notes', label: 'Anything else', type: 'textarea', placeholder: 'Timings, music you like, what the venue has…' }
       ]
     },
-    wavelink: {
-      title: 'Pre-order WaveLink DMX 2.0',
-      intro: 'Out of stock right now, back soon. Until then we’re taking pre-orders: ₹2,000 now and the remaining ₹3,000 before it ships (₹5,000 in all). We message you on WhatsApp to confirm and take payment.',
-      subject: 'WaveLink DMX 2.0 pre-order',
-      lead: "Hi TrilitLabs, I'd like to pre-order WaveLink DMX 2.0.",
-      follow: { url: 'https://www.instagram.com/trilitlabs/', text: 'Just looking for details? Follow TrilitLabs on Instagram' },
-      fields: [
-        { id: 'name', label: 'Your name', type: 'text', required: true, auto: 'name' },
-        PHONE,
-        { id: 'qty', label: 'How many', type: 'number', required: true, min: 1, max: 50, value: '1' },
-        { id: 'use', label: 'What will you run it with', hint: 'Pick all that apply', type: 'multi', required: true,
-          options: ['WaveLink DMX app', 'WaveLink DMX LightShow', 'QLC+', 'Other lighting software', 'Art-Net', 'Not sure yet'] },
-        { id: 'pin', label: 'Delivery PIN code', type: 'pin', required: true, fills: 'place' },
-        { id: 'place', label: 'Town or area', type: 'text', required: true, auto: 'address-level2', placeholder: 'Fills in from the PIN code', list: true },
-        { id: 'notes', label: 'Anything else', type: 'textarea', placeholder: 'Your fixtures, your setup, questions…' }
-      ]
+    /* WaveLink DMX 2.0: the form follows the stock number in javascript/stock.js */
+    wavelink: function () {
+      var n = window.STOCK_WL2 || 0, pre = 'Pre-order with ₹2,000 (₹3,000 before shipping)';
+      return {
+        title: n ? 'Order WaveLink DMX 2.0' : 'Pre-order WaveLink DMX 2.0',
+        intro: n ? 'In stock: ' + n + ' left. Pre-release, ₹5,000. Or pre-order with ₹2,000 now and the remaining ₹3,000 before it ships. We message you on WhatsApp to confirm and take payment.'
+                 : 'Out of stock right now, back soon. Until then we’re taking pre-orders: ₹2,000 now and the remaining ₹3,000 before it ships (₹5,000 in all). We message you on WhatsApp to confirm and take payment.',
+        subject: n ? 'WaveLink DMX 2.0 order' : 'WaveLink DMX 2.0 pre-order',
+        lead: n ? "Hi TrilitLabs, I'd like the WaveLink DMX 2.0 pre-release." : "Hi TrilitLabs, I'd like to pre-order WaveLink DMX 2.0.",
+        follow: { url: 'https://www.instagram.com/trilitlabs/', text: 'Just looking for details? Follow TrilitLabs on Instagram' },
+        /* buying now can't be more than what's in stock */
+        check: function (val) {
+          if (n && val('pay') !== pre && +val('qty') > n) return { field: 'qty', msg: 'Only ' + n + ' in stock right now. Order ' + n + ', or choose pre-order for more.' };
+        },
+        fields: [
+          { id: 'name', label: 'Your name', type: 'text', required: true, auto: 'name' },
+          PHONE
+        ].concat(n ? [{ id: 'pay', label: 'Payment', type: 'choice', required: true, options: ['Buy now, ₹5,000', pre] }] : []).concat([
+          { id: 'qty', label: 'How many', type: 'number', required: true, min: 1, max: 50, value: '1' },
+          { id: 'use', label: 'What will you run it with', hint: 'Pick all that apply', type: 'multi', required: true,
+            options: ['WaveLink DMX app', 'WaveLink DMX LightShow', 'QLC+', 'Other lighting software', 'Art-Net', 'Not sure yet'] },
+          { id: 'pin', label: 'Delivery PIN code', type: 'pin', required: true, fills: 'place' },
+          { id: 'place', label: 'Town or area', type: 'text', required: true, auto: 'address-level2', placeholder: 'Fills in from the PIN code', list: true },
+          { id: 'notes', label: 'Anything else', type: 'textarea', placeholder: 'Your fixtures, your setup, questions…' }
+        ])
+      };
     },
     showcontrol: {
       title: 'Show Control',
@@ -187,7 +197,7 @@
       esc(cfg.follow.text) + ' →</a>' : '';
   }
   function openForm(key, from) {
-    var cfg = FORMS[key];
+    var cfg = typeof FORMS[key] === 'function' ? FORMS[key]() : FORMS[key];   /* a form can be built fresh each time, e.g. from the stock count */
     lastFocus = from;
     var html = '<div class="wa-card" role="dialog" aria-modal="true" aria-labelledby="wa-t">' +
       '<button type="button" class="wa-x" aria-label="Close">&times;</button>' +
@@ -315,6 +325,10 @@
         lines.push(k + ': ' + shown);
         rows += '<div><dt>' + esc(k) + '</dt><dd>' + esc(shown) + '</dd></div>';
       });
+      if (!bad && cfg.check) {                         /* a check across answers, e.g. no more than the stock */
+        var c = cfg.check(function (id) { return value(cfg.fields.filter(function (f) { return f.id === id; })[0] || { id: id, type: 'text' }); });
+        if (c) { bad = form.querySelector('[data-f="' + c.field + '"]'); bad.insertAdjacentHTML('beforeend', '<p class="wa-err" role="alert">' + c.msg + '</p>'); }
+      }
       if (bad) { var el = bad.querySelector('input, select, textarea'); if (el) el.focus(); return; }
       message = lines.join('\n');
       subject = cfg.subject + ': ' + name;
