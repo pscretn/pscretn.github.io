@@ -325,14 +325,20 @@
         <p class="hint" id="name-hint">In English letters. It is shown in the License Manager.</p>
         <p class="err" id="name-err" role="alert"></p>
       </fieldset>
+      <fieldset>
+        <label class="f" for="phone">Your WhatsApp number</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+91 98765 43210" aria-describedby="phone-hint phone-err">
+        <p class="hint" id="phone-hint">We message you here with the price and payment details, then send your licence.</p>
+        <p class="err" id="phone-err" role="alert"></p>
+      </fieldset>
       <div class="cta" style="margin-top:.4rem">
         <button class="btn btn-wa" type="submit">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-          <span>Send order on WhatsApp</span>
+          <span>Send order</span>
         </button>
-        <button class="btn" type="button" id="copy">Copy the order</button><span class="copied" id="copied" aria-live="polite"></span>
+        <span class="copied" id="copied" aria-live="polite"></span>
       </div>
-      <p class="note">Nothing is sent from this page. The button opens WhatsApp with your order written out; you send it.</p>
+      <p class="note">Your order comes to us and we message you on WhatsApp. Nothing is charged until you pay us there.</p>
     </form>
     <div>
       <h3 style="margin-top:0">What happens next</h3>
@@ -382,7 +388,7 @@
 
 <script>
 (function () {
-  /* Sales run on WhatsApp (the link is built in javascript/wa-user.js). Prices: put a number (rupees) to show it, or leave null for "Price on WhatsApp". */
+  /* Orders are sent with javascript/wa-user.js and we reply on WhatsApp. Prices: put a number (rupees) to show it, or leave null for "Price on WhatsApp". */
   var PRICES = { PRO: null, ULTIMATE: null };
 
   Object.keys(PRICES).forEach(function (ed) {
@@ -397,6 +403,8 @@
   var nameIn = document.getElementById('name');
   var machineErr = document.getElementById('machine-err');
   var nameErr = document.getElementById('name-err');
+  var phoneIn = document.getElementById('phone');
+  var phoneErr = document.getElementById('phone-err');
   var got = document.getElementById('machine-got');
 
   /* the same rules the licence tools apply */
@@ -461,7 +469,15 @@
       nameErr.textContent = '';
       nameIn.removeAttribute('aria-invalid');
     }
-    if (!ok) (machineErr.textContent ? machine : nameIn).focus();
+    if (!window.validWhatsApp(phoneIn.value)) {
+      phoneErr.textContent = phoneIn.value.trim() ? 'Please enter a WhatsApp number we can message, e.g. +91 98765 43210.' : 'Please give your WhatsApp number so we can reply.';
+      phoneIn.setAttribute('aria-invalid', 'true');
+      ok = false;
+    } else {
+      phoneErr.textContent = '';
+      phoneIn.removeAttribute('aria-invalid');
+    }
+    if (!ok) (machineErr.textContent ? machine : nameErr.textContent ? nameIn : phoneIn).focus();
     return ok;
   }
 
@@ -470,25 +486,23 @@
     return "Hi TrilitLabs, I'd like to buy TrilitLabs FX.\n" +
       'Edition: ' + edition() + '\n' +
       'Machine ID: ' + machine.value + '\n' +
-      'Name on licence: ' + nameIn.value;
+      'Name on licence: ' + nameIn.value + '\n' +
+      'WhatsApp: ' + phoneIn.value.trim();
   }
 
+  var copied = document.getElementById('copied');
+  var sendBtn = form.querySelector('button[type="submit"]');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!validate()) return;
-    window.waUser(orderText());
-  });
-
-  var copied = document.getElementById('copied');
-  document.getElementById('copy').addEventListener('click', function () {
-    if (!validate()) return;
-    var text = orderText();
-    function done() { copied.textContent = 'Copied. Paste it into WhatsApp.'; setTimeout(function () { copied.textContent = ''; }, 4000); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy the order:', text); });
-    } else {
-      window.prompt('Copy the order:', text);
-    }
+    if (!validate() || sendBtn.disabled) return;
+    sendBtn.disabled = true;
+    copied.textContent = 'Sending\u2026';
+    window.sendRequest('TrilitLabs FX order: ' + nameIn.value, orderText(), function (how) {
+      sendBtn.disabled = false;
+      copied.textContent = how === 'failed' ? 'That didn\u2019t go through. Please check your connection and try again.'
+        : how === 'mail' ? 'Your email app has opened with the order: press send there, and we\u2019ll message you on WhatsApp.'
+        : 'Order sent. We\u2019ll message you on WhatsApp at ' + phoneIn.value.trim() + ' soon.';
+    });
   });
 })();
 </script>

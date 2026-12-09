@@ -1,114 +1,49 @@
-/* WhatsApp buttons that open a chat without the phone number appearing on the site.
+/* Enquiry and order forms that never show pscretn's phone number.
 
-     <a href="#" data-wa="pscretn" data-wa-text="Hi, I'd like to ...">WhatsApp</a>
-     <a href="#" data-wa="pscretn" data-wa-form="dj">WhatsApp</a>   (asks a few questions first; see FORMS)
+     <a href="#" data-wa="pscretn" data-wa-form="dj">Check a date</a>
      data-wa-pick="pay:1" on the button ticks an answer in advance (field id : option number)
-   A page can also call window.waUser('message') itself, e.g. after an order form.
 
-   The number is kept here as scrambled digits and the wa.me link is only put
-   together at the moment of the tap, so it isn't in the page's text or HTML and
-   number-collecting bots don't find it. (WhatsApp itself shows it once the chat opens.)
+   The visitor answers a few questions and leaves their own WhatsApp number.
+   The request is emailed to the inbox, and pscretn messages the genuine ones
+   on WhatsApp, so spammers and ad people never get the number.
 
-   CHAT: a link from WhatsApp that opens a chat without showing the number:
-   Settings > QR code > Share (https://wa.me/qr/...), or in WhatsApp Business,
-   Business tools > Short link (https://wa.me/message/...). When it is set, the
-   buttons open the chat and copy the message so it can be pasted in. Leave it
-   empty and they only copy, with the @username instructions. */
+   KEY: a free Web3Forms access key (web3forms.com: enter the inbox address and
+   the key arrives by email). Until it is set, Send request opens the visitor's
+   email app with the request addressed to the inbox instead.
+   A page can also send its own request: window.sendRequest(subject, text, callback). */
 (function () {
-  var USER = 'pscretn';
-  var CHAT = '';
-  var D = [8, 6, 5, 1, 3, 1, 6, 5, 3, 7, 1, 9];   /* backwards */
-  function number() { return D.slice().reverse().join(''); }
+  var KEY = '';
+  var INBOX = 'pscretn@gmail.com';
 
-  var css = document.createElement('style');
-  css.textContent = [
-    '.wa-tip { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 10000; width: min(25rem, calc(100vw - 24px));',
-    '  display: flex; gap: .8rem; align-items: flex-start; padding: .9rem .9rem .9rem 1rem; border-radius: 16px;',
-    '  font: 500 .9rem/1.45 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; color: #F4F6F8;',
-    '  background: rgba(12, 16, 20, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);',
-    '  border: 1px solid rgba(37,211,102,.45); box-shadow: 0 22px 50px -18px rgba(0,0,0,.85);',
-    '  transform: translate(-50%, 30px); opacity: 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; }',
-    '.wa-tip.on { transform: translate(-50%, 0); opacity: 1; }',
-    '.wa-tip svg { flex: none; width: 1.6rem; height: 1.6rem; margin-top: .1rem; }',
-    '.wa-tip p { margin: 0; }',
-    '.wa-tip b { display: block; color: #25D366; font-size: .95rem; }',
-    '.wa-tip button { flex: none; width: 1.8rem; height: 1.8rem; margin-left: auto; border-radius: 50%; border: 1px solid rgba(255,255,255,.16);',
-    '  background: transparent; color: #C9D0D8; font-size: 1rem; line-height: 1; cursor: pointer; }',
-    '@media (prefers-reduced-motion: reduce) { .wa-tip { transition: none; } }'
-  ].join('\n');
-  document.head.appendChild(css);
-
-  function copy(text, then) {
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-      document.body.appendChild(ta); ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) {}
-      ta.remove();
-      then(ok);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { then(true); }, fallback);
-    else fallback();
-  }
-
-  var tip = null, timer = 0;
-  function show(html) {
-    if (!tip) {
-      tip = document.createElement('div');
-      tip.className = 'wa-tip';
-      tip.setAttribute('role', 'status');
-      document.body.appendChild(tip);
-    }
-    tip.innerHTML = '<svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>' +
-      '<p>' + html + '</p><button type="button" aria-label="Close">&times;</button>';
-    tip.querySelector('button').addEventListener('click', hide);
-    void tip.offsetWidth;
-    tip.classList.add('on');
-    clearTimeout(timer);
-    timer = setTimeout(hide, 12000);
-  }
-  function hide() { if (tip) tip.classList.remove('on'); }
-
-  window.waUser = function (message) {
-    var at = '@' + USER;
-    if (CHAT) {
-      window.open(CHAT, '_blank', 'noopener');   /* straight away, while the click still counts, or it gets blocked */
-      if (message) copy(message, function (ok) {
-        show('<b>Opening WhatsApp…</b>' + (ok ? 'Your message is copied: paste it into the chat.' : 'Say hello and tell us what you need.'));
-      });
+  /* ---------- sending ---------- */
+  window.sendRequest = function (subject, text, done) {
+    if (!KEY) {
+      location.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      done('mail');
       return;
     }
-    if (D.length) {
-      window.open('https://wa.me/' + number() + (message ? '?text=' + encodeURIComponent(message) : ''), '_blank', 'noopener');
-      return;
-    }
-    copy(message || at, function (ok) {
-      if (message) {
-        show('<b>WhatsApp ' + at + '</b>' + (ok ? 'Your message is copied. ' : '') +
-          'Open WhatsApp, start a new chat with <strong>' + at + '</strong> and ' + (ok ? 'paste it.' : 'send your message.'));
-      } else {
-        show('<b>WhatsApp ' + at + '</b>' + (ok ? 'Copied. ' : '') + 'Open WhatsApp and start a new chat with <strong>' + at + '</strong>.');
-      }
-    });
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: KEY, subject: subject, from_name: 'Website enquiry', message: text })
+    }).then(function (r) { return r.json(); })
+      .then(function (j) { done(j && j.success ? 'sent' : 'failed'); }, function () { done('failed'); });
   };
 
-  /* ---------- a few questions first ----------
-     A button with data-wa-form="dj" (or "wavelink", "showcontrol") opens a short
-     form. Only when every question is answered does the WhatsApp button appear;
-     the answers are written into the message, so the chat opens with everything
-     needed to reply properly. People who only want details are pointed to Instagram. */
+  /* ---------- the questions ---------- */
   var DISTRICTS = ['Thiruvananthapuram', 'Kollam', 'Pathanamthitta', 'Alappuzha', 'Kottayam', 'Idukki', 'Ernakulam',
                    'Thrissur', 'Palakkad', 'Malappuram', 'Kozhikode', 'Wayanad', 'Kannur', 'Kasaragod'];
+  var PHONE = { id: 'phone', label: 'Your WhatsApp number', type: 'tel', required: true, auto: 'tel', placeholder: '+91 98765 43210' };
   var FORMS = {
     dj: {
       title: 'Check a date',
-      intro: 'A few quick details so I can reply with a price. Kerala events only.',
+      intro: 'A few quick details and I’ll message you on WhatsApp with a price. Kerala events only.',
+      subject: 'DJ booking request',
       lead: "Hi DJ pscretn, I'd like to check a date.",
       follow: { url: 'https://www.instagram.com/pscretn/', text: 'Just looking? Follow @pscretn on Instagram for gigs and clips' },
       fields: [
         { id: 'name', label: 'Your name', type: 'text', required: true, auto: 'name' },
+        PHONE,
         { id: 'event', label: 'Event', type: 'choice', required: true, options: ['Wedding', 'Reception', 'College night', 'Private party', 'Corporate', 'Other'] },
         { id: 'date', label: 'Date', type: 'date', required: true },
         { id: 'district', label: 'District', type: 'select', required: true, options: DISTRICTS, placeholder: 'Choose a district' },
@@ -119,11 +54,13 @@
     },
     wavelink: {
       title: 'Order WaveLink DMX 2.0',
-      intro: 'Pre-release, ₹5,000. Or pre-order with ₹2,000 now and the remaining ₹3,000 before it ships. We confirm everything on WhatsApp.',
+      intro: 'Pre-release, ₹5,000. Or pre-order with ₹2,000 now and the remaining ₹3,000 before it ships. We message you on WhatsApp to confirm and take payment.',
+      subject: 'WaveLink DMX 2.0 order',
       lead: "Hi TrilitLabs, I'd like the WaveLink DMX 2.0 pre-release.",
       follow: { url: 'https://www.instagram.com/trilitlabs/', text: 'Just looking for details? Follow TrilitLabs on Instagram' },
       fields: [
         { id: 'name', label: 'Your name', type: 'text', required: true, auto: 'name' },
+        PHONE,
         { id: 'pay', label: 'Payment', type: 'choice', required: true, options: ['Buy now, ₹5,000', 'Pre-order with ₹2,000 (₹3,000 before shipping)'] },
         { id: 'qty', label: 'How many', type: 'number', required: true, min: 1, max: 50, value: '1' },
         { id: 'use', label: 'What will you run it with', hint: 'Pick all that apply', type: 'multi', required: true,
@@ -134,11 +71,13 @@
     },
     showcontrol: {
       title: 'Show Control',
-      intro: 'Tell us about the show and we will take it from there on WhatsApp.',
+      intro: 'Tell us about the show and we’ll message you on WhatsApp.',
+      subject: 'Show Control enquiry',
       lead: "Hi TrilitLabs, I'm interested in Show Control.",
       follow: { url: 'https://www.instagram.com/trilitlabs/', text: 'Just looking for details? Follow TrilitLabs on Instagram' },
       fields: [
         { id: 'name', label: 'Your name', type: 'text', required: true, auto: 'name' },
+        PHONE,
         { id: 'for', label: 'It is for', type: 'choice', required: true, options: ['An event', 'A venue', 'A stage or church', 'Something else'] },
         { id: 'place', label: 'Place', type: 'text', required: true, placeholder: 'Town or city' },
         { id: 'notes', label: 'Tell us more', type: 'textarea', placeholder: 'What you want to control, when you need it…' }
@@ -174,10 +113,12 @@
     '.wa-chips span { display: inline-block; padding: .5rem .85rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.16); color: #C9D0D8; font-size: .85rem; }',
     '.wa-chips input:checked + span { border-color: #25D366; background: rgba(37,211,102,.16); color: #fff; }',
     '.wa-chips input:focus-visible + span { box-shadow: 0 0 0 3px rgba(37,211,102,.35); }',
+    '.wa-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }',   /* a trap field only bots fill in */
     '.wa-err { margin: .3rem 0 0; font-size: .78rem; color: #FF6B6B; }',
     '.wa-go { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; height: 3rem; margin-top: .4rem; border: 0; border-radius: 99px;',
     '  background: #25D366; color: #062A14; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; }',
     '.wa-go:hover { background: #3BE07A; }',
+    '.wa-go[disabled] { opacity: .6; cursor: progress; }',
     '.wa-go svg { width: 1.25rem; height: 1.25rem; }',
     '.wa-small { margin: .7rem 0 0; text-align: center; font-size: .75rem; color: #7D8792; }',
     '.wa-follow { display: flex; align-items: center; gap: .55rem; margin: -.3rem 0 1.1rem; padding: .6rem .8rem; border-radius: 12px;',
@@ -192,6 +133,11 @@
     '.wa-sum dt { flex: none; width: 7.5rem; color: #8D97A3; }',
     '.wa-sum dd { margin: 0; color: #F4F6F8; overflow-wrap: anywhere; }',
     '.wa-back { display: block; margin: .6rem auto 0; padding: .4rem .8rem; border: 0; background: none; color: #9AA3AD; font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer; }',
+    '.wa-ok { padding: .6rem 0 .2rem; text-align: center; }',
+    '.wa-ok .tick { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; margin: 0 auto .8rem; border-radius: 50%; background: rgba(37,211,102,.16); color: #25D366; font-size: 1.6rem; font-weight: 800; }',
+    '.wa-ok h4 { margin: 0 0 .4rem; font-size: 1.15rem; }',
+    '.wa-ok p { margin: 0 0 1rem; color: #C9D0D8; }',
+    '.wa-fail { margin: .6rem 0 0; text-align: center; font-size: .82rem; color: #FF6B6B; }',
     '@media (max-width: 30rem) { .wa-modal { align-items: flex-end; padding: 0; } .wa-card { border-radius: 20px 20px 0 0; max-height: 92vh; max-height: 92dvh; padding-bottom: max(1.2rem, env(safe-area-inset-bottom)); } }',
     '@media (prefers-reduced-motion: reduce) { .wa-modal, .wa-card { transition: none; } }'
   ].join('\n');
@@ -204,6 +150,8 @@
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
     return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   }
+  /* a WhatsApp number: 10 to 13 digits, with or without +91, spaces or dashes */
+  window.validWhatsApp = function (v) { var n = String(v || '').replace(/[\s\-().]/g, ''); return /^\+?\d{10,13}$/.test(n); };
 
   var modal = null, lastFocus = null;
   function closeForm() {
@@ -214,16 +162,18 @@
     setTimeout(function () { m.remove(); }, 260);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  function followLink(cfg) {
+    return cfg.follow ? '<a class="wa-follow" href="' + cfg.follow.url + '" target="_blank" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg>' +
+      esc(cfg.follow.text) + ' →</a>' : '';
+  }
   function openForm(key, from) {
     var cfg = FORMS[key];
     lastFocus = from;
     var html = '<div class="wa-card" role="dialog" aria-modal="true" aria-labelledby="wa-t">' +
       '<button type="button" class="wa-x" aria-label="Close">&times;</button>' +
-      '<h3 id="wa-t">' + esc(cfg.title) + '</h3><p class="intro">' + esc(cfg.intro) + '</p>' +
-      (cfg.follow ? '<a class="wa-follow" href="' + cfg.follow.url + '" target="_blank" rel="noopener">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C" stroke="none"/></svg>' +
-        esc(cfg.follow.text) + ' →</a>' : '') +
-      '<form novalidate>';
+      '<h3 id="wa-t">' + esc(cfg.title) + '</h3><div class="wa-body"><p class="intro">' + esc(cfg.intro) + '</p>' + followLink(cfg) +
+      '<form novalidate><label class="wa-hp" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>';
     cfg.fields.forEach(function (f) {
       var id = 'wa-' + f.id, star = f.required ? ' <span class="req" aria-hidden="true">*</span>' : '', req = f.required ? ' required' : '';
       if (f.type === 'choice' || f.type === 'multi') {
@@ -243,6 +193,7 @@
       } else {
         html += '<input id="' + id + '" type="' + f.type + '"' + req +
           (f.type === 'date' ? ' min="' + today() + '"' : '') +
+          (f.type === 'tel' ? ' inputmode="tel" maxlength="20"' : '') +
           (f.min != null ? ' min="' + f.min + '"' : '') + (f.max != null ? ' max="' + f.max + '"' : '') +
           (f.value ? ' value="' + esc(f.value) + '"' : '') + (f.auto ? ' autocomplete="' + f.auto + '"' : '') +
           (f.type === 'text' ? ' maxlength="80"' : '') + ' placeholder="' + esc(f.placeholder || '') + '">';
@@ -252,9 +203,9 @@
     html += '<button type="submit" class="wa-next">Continue</button></form>' +
       /* shown only once every question is answered */
       '<div class="wa-done" hidden><dl class="wa-sum"></dl>' +
-      '<button type="button" class="wa-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Open WhatsApp chat</button>' +
-      '<p class="wa-small">Your answers are written out in the chat. Nothing is sent until you press send there.</p>' +
-      '<button type="button" class="wa-back">Change my answers</button></div></div>';
+      '<button type="button" class="wa-go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Send request</span></button>' +
+      '<p class="wa-small"></p>' +
+      '<button type="button" class="wa-back">Change my answers</button></div></div></div>';
 
     modal = document.createElement('div');
     modal.className = 'wa-modal';
@@ -267,7 +218,7 @@
     var form = modal.querySelector('form');
     var pick = /^(\w+):(\d+)$/.exec((from && from.getAttribute('data-wa-pick')) || '');   /* e.g. data-wa-pick="pay:1" ticks the 2nd answer */
     if (pick) { var opt = form.querySelectorAll('input[name="wa-' + pick[1] + '"]')[+pick[2]]; if (opt) opt.checked = true; }
-    var first = form.querySelector('input:not([type=radio]):not([type=checkbox]), select, textarea');
+    var first = form.querySelector('.wa-f input:not([type=radio]):not([type=checkbox]), .wa-f select, .wa-f textarea');
     if (first) first.focus();
 
     modal.querySelector('.wa-x').addEventListener('click', closeForm);
@@ -275,7 +226,7 @@
     modal.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { closeForm(); return; }
       if (e.key !== 'Tab') return;                  /* keep Tab inside the form */
-      var items = [].filter.call(modal.querySelectorAll('button, input, select, textarea'), function (el) { return el.offsetParent !== null || el.type === 'radio'; });
+      var items = [].filter.call(modal.querySelectorAll('button, a[href], .wa-f input, select, textarea'), function (el) { return el.offsetParent !== null || el.type === 'radio'; });
       var a = items[0], z = items[items.length - 1];
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
@@ -289,13 +240,15 @@
     }
     function problem(f, v) {
       if (f.required && !v) return f.type === 'multi' ? 'Please choose at least one.' : f.type === 'choice' || f.type === 'select' ? 'Please choose one.' : 'Please fill this in.';
+      if (f.type === 'tel' && v && !window.validWhatsApp(v)) return 'Please enter a WhatsApp number we can message, e.g. +91 98765 43210.';
       if (f.type === 'date' && v && v < today()) return 'Please pick a date from today on.';
       if (f.type === 'number' && v && (isNaN(+v) || +v < (f.min || 0) || (f.max && +v > f.max))) return 'Please enter a number from ' + f.min + ' to ' + f.max + '.';
       return '';
     }
+    var done = modal.querySelector('.wa-done'), go = done.querySelector('.wa-go'), message = '', subject = '', phone = '';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var lines = [cfg.lead, ''], rows = '', bad = null;
+      var lines = [cfg.lead, ''], rows = '', bad = null, name = '';
       cfg.fields.forEach(function (f) {
         var box = form.querySelector('[data-f="' + f.id + '"]'), v = value(f), msg = problem(f, v), err = box.querySelector('.wa-err');
         if (err) err.remove();
@@ -305,27 +258,48 @@
           return;
         }
         if (!v) return;
+        if (f.id === 'name') name = v;
+        if (f.id === 'phone') phone = v;
         var k = f.label.replace(/^Roughly how many people$/, 'People').replace(/ \(.*\)$/, ''), shown = f.type === 'date' ? niceDate(v) : v;
         lines.push(k + ': ' + shown);
         rows += '<div><dt>' + esc(k) + '</dt><dd>' + esc(shown) + '</dd></div>';
       });
       if (bad) { var el = bad.querySelector('input, select, textarea'); if (el) el.focus(); return; }
       message = lines.join('\n');
+      subject = cfg.subject + ': ' + name;
       done.querySelector('.wa-sum').innerHTML = rows;
+      done.querySelector('.wa-small').textContent = 'We’ll message you on WhatsApp at ' + phone + '.';
       form.hidden = true; done.hidden = false;
-      done.querySelector('.wa-go').focus();
+      go.focus();
     });
-    var done = modal.querySelector('.wa-done'), message = '';
-    done.querySelector('.wa-go').addEventListener('click', function () { window.waUser(message); closeForm(); });
+    go.addEventListener('click', function () {
+      var fail = done.querySelector('.wa-fail'); if (fail) fail.remove();
+      if (form.querySelector('[name="website"]').value) { finish('sent'); return; }   /* a bot filled the trap: pretend all is well */
+      go.disabled = true; go.querySelector('span').textContent = 'Sending…';
+      window.sendRequest(subject, message, finish);
+    });
+    function finish(how) {
+      if (!modal) return;
+      if (how === 'failed') {
+        go.disabled = false; go.querySelector('span').textContent = 'Send request';
+        go.insertAdjacentHTML('afterend', '<p class="wa-fail" role="alert">That didn’t go through. Please check your connection and try again.</p>');
+        return;
+      }
+      modal.querySelector('.wa-body').innerHTML = '<div class="wa-ok" role="status"><div class="tick" aria-hidden="true">✓</div>' +
+        (how === 'mail'
+          ? '<h4>Almost there</h4><p>Your email app has opened with your request. Press send there, and we’ll message you on WhatsApp at ' + esc(phone) + '.</p>'
+          : '<h4>Request sent</h4><p>Thanks! We’ll message you on WhatsApp at ' + esc(phone) + ' soon.</p>') +
+        '</div>' + followLink(cfg) + '<button type="button" class="wa-next wa-close">Close</button>';
+      modal.querySelector('.wa-close').addEventListener('click', closeForm);
+      modal.querySelector('.wa-close').focus();
+    }
     done.querySelector('.wa-back').addEventListener('click', function () { done.hidden = true; form.hidden = false; if (first) first.focus(); });
   }
 
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-wa]');
-    if (!a) return;
+    var a = e.target.closest && e.target.closest('[data-wa-form]');
+    if (!a || !FORMS[a.getAttribute('data-wa-form')]) return;
     e.preventDefault();
-    var form = a.getAttribute('data-wa-form');
-    if (form && FORMS[form]) openForm(form, a);
-    else window.waUser(a.getAttribute('data-wa-text') || '');
+    openForm(a.getAttribute('data-wa-form'), a);
   });
 })();
