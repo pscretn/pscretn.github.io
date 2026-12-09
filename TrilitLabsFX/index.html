@@ -332,7 +332,7 @@
         </button>
         <button class="btn" type="button" id="copy">Copy the order</button><span class="copied" id="copied" aria-live="polite"></span>
       </div>
-      <p class="note">Nothing is sent from this page. The button opens WhatsApp with your order written out; you send it. WhatsApp: <a href="https://wa.me/917356131568" target="_blank" rel="noopener">+91 73561 31568</a>.</p>
+      <p class="note">Nothing is sent from this page. The button copies your order; open WhatsApp, start a chat with <b>@pscretn</b> and paste it.</p>
     </form>
     <div>
       <h3 style="margin-top:0">What happens next</h3>
@@ -382,8 +382,7 @@
 
 <script>
 (function () {
-  /* Sales run on WhatsApp. Prices: put a number (rupees) to show it, or leave null for "Price on WhatsApp". */
-  var WHATSAPP = '917356131568';
+  /* Sales run on WhatsApp, by username (@pscretn, see javascript/wa-user.js). Prices: put a number (rupees) to show it, or leave null for "Price on WhatsApp". */
   var PRICES = { PRO: null, ULTIMATE: null };
 
   Object.keys(PRICES).forEach(function (ed) {
@@ -477,7 +476,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validate()) return;
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(orderText()), '_blank', 'noopener');
+    window.waUser(orderText());
   });
 
   var copied = document.getElementById('copied');
@@ -493,5 +492,6 @@
   });
 })();
 </script>
+<script src="../javascript/wa-user.js"></script>
 </body>
 </html>
