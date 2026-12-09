@@ -304,6 +304,10 @@
   .wl-price small { font-size: .78rem; font-weight: 700; color: var(--mint); }
   .body p.d2-note { margin: 1rem 0 0; padding: .75rem 1rem; border: 1px solid rgba(245,170,31,.35); border-radius: 12px; background: rgba(245,170,31,.06); font-size: .88rem; color: #D5DBE1; }
   .d2-note b { color: var(--amber); }
+  .body p.d2-prebook { margin: .55rem 0 0; font-size: .95rem; color: #D5DBE1; }
+  .d2-prebook b { color: var(--mint); }
+  .btn.d2-pre { border-color: var(--mint); }
+  .btn.d2-pre:hover { background: rgba(255,255,255,.08); border-color: var(--mint); }
 
   .d2-3d {
     position: relative; margin: clamp(2rem, 5vw, 3.5rem) 0 0; height: clamp(20rem, 46vw, 36rem);
@@ -637,12 +641,14 @@
           <li>Over-the-air (OTA) updates: new firmware installs from the app, no cable needed</li>
         </ul>
         <p class="wl-price"><span>Pre-release price</span> <b>&#8377;5,000</b> <s>&#8377;9,000</s> <small>You save &#8377;4,000</small></p>
+        <p class="d2-prebook"><b>Or pre-book for &#8377;2,000</b> and pay the remaining &#8377;3,000 before it ships.</p>
         <p class="d2-note"><b>Pre-release, available for delivery.</b> Every feature listed here is in and working.</p>
         <div class="cta">
-          <a class="btn btn-hot" href="#dmx2" data-wa="pscretn" data-wa-form="wavelink">
+          <a class="btn btn-hot" href="#dmx2" data-wa="pscretn" data-wa-form="wavelink" data-wa-pick="pay:0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>
-            <span>Get the pre-release on WhatsApp</span>
+            <span>Buy it, &#8377;5,000</span>
           </a>
+          <a class="btn d2-pre" href="#dmx2" data-wa="pscretn" data-wa-form="wavelink" data-wa-pick="pay:1">Pre-book for &#8377;2,000</a>
           <a class="btn" href="#app">Get the WaveLink app</a>
         </div>
         <figure class="cover d2-side">

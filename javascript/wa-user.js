@@ -2,6 +2,7 @@
 
      <a href="#" data-wa="pscretn" data-wa-text="Hi, I'd like to ...">WhatsApp</a>
      <a href="#" data-wa="pscretn" data-wa-form="dj">WhatsApp</a>   (asks a few questions first; see FORMS)
+     data-wa-pick="pay:1" on the button ticks an answer in advance (field id : option number)
    A page can also call window.waUser('message') itself, e.g. after an order form.
 
    The number is kept here as scrambled digits and the wa.me link is only put
@@ -118,11 +119,12 @@
     },
     wavelink: {
       title: 'Order WaveLink DMX 2.0',
-      intro: 'Pre-release, ₹5,000. Tell us a little and we will confirm delivery on WhatsApp.',
-      lead: "Hi TrilitLabs, I'd like the WaveLink DMX 2.0 pre-release (₹5,000).",
+      intro: 'Pre-release, ₹5,000. Or pre-book with ₹2,000 now and the remaining ₹3,000 before it ships. We confirm everything on WhatsApp.',
+      lead: "Hi TrilitLabs, I'd like the WaveLink DMX 2.0 pre-release.",
       follow: { url: 'https://www.instagram.com/trilitlabs/', text: 'Just looking for details? Follow TrilitLabs on Instagram' },
       fields: [
         { id: 'name', label: 'Your name', type: 'text', required: true, auto: 'name' },
+        { id: 'pay', label: 'Payment', type: 'choice', required: true, options: ['Buy now, ₹5,000', 'Pre-book with ₹2,000 (₹3,000 before shipping)'] },
         { id: 'qty', label: 'How many', type: 'number', required: true, min: 1, max: 50, value: '1' },
         { id: 'use', label: 'What will you run it with', hint: 'Pick all that apply', type: 'multi', required: true,
           options: ['WaveLink DMX app', 'WaveLink DMX LightShow', 'QLC+', 'Other lighting software', 'Art-Net', 'Not sure yet'] },
@@ -263,7 +265,9 @@
     void modal.offsetWidth;
     modal.classList.add('on');
     var form = modal.querySelector('form');
-    var first = form.querySelector('input, select, textarea');
+    var pick = /^(\w+):(\d+)$/.exec((from && from.getAttribute('data-wa-pick')) || '');   /* e.g. data-wa-pick="pay:1" ticks the 2nd answer */
+    if (pick) { var opt = form.querySelectorAll('input[name="wa-' + pick[1] + '"]')[+pick[2]]; if (opt) opt.checked = true; }
+    var first = form.querySelector('input:not([type=radio]):not([type=checkbox]), select, textarea');
     if (first) first.focus();
 
     modal.querySelector('.wa-x').addEventListener('click', closeForm);
