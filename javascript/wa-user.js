@@ -69,7 +69,8 @@
         { id: 'qty', label: 'How many', type: 'number', required: true, min: 1, max: 50, value: '1' },
         { id: 'use', label: 'What will you run it with', hint: 'Pick all that apply', type: 'multi', required: true,
           options: ['WaveLink DMX app', 'WaveLink DMX LightShow', 'QLC+', 'Other lighting software', 'Art-Net', 'Not sure yet'] },
-        { id: 'place', label: 'Deliver to (town or city)', type: 'text', required: true, auto: 'address-level2' },
+        { id: 'pin', label: 'Delivery PIN code', type: 'pin', required: true, fills: 'place' },
+        { id: 'place', label: 'Town or area', type: 'text', required: true, auto: 'address-level2', placeholder: 'Fills in from the PIN code', list: true },
         { id: 'notes', label: 'Anything else', type: 'textarea', placeholder: 'Your fixtures, your setup, questions…' }
       ]
     },
@@ -119,6 +120,8 @@
     '.wa-chips input:focus-visible + span { box-shadow: 0 0 0 3px rgba(37,211,102,.35); }',
     '.wa-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }',   /* a trap field only bots fill in */
     '.wa-err { margin: .3rem 0 0; font-size: .78rem; color: #FF6B6B; }',
+    '.wa-pinfo { margin: .35rem 0 0; font-size: .8rem; color: #3DDC84; min-height: 0; }',
+    '.wa-pinfo:empty { display: none; }',
     '.wa-go { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; height: 3rem; margin-top: .4rem; border: 0; border-radius: 99px;',
     '  background: #25D366; color: #062A14; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; }',
     '.wa-go:hover { background: #3BE07A; }',
@@ -157,6 +160,19 @@
   /* a WhatsApp number: 10 to 13 digits, with or without +91, spaces or dashes */
   window.validWhatsApp = function (v) { var n = String(v || '').replace(/[\s\-().]/g, ''); return /^\+?\d{10,13}$/.test(n); };
 
+  /* India Post's free PIN code lookup. Calls back with the post offices, [] if the PIN
+     doesn't exist, or null if the lookup couldn't be reached. */
+  var pinCache = {};
+  function lookupPin(pin, cb) {
+    if (pinCache[pin]) { cb(pinCache[pin]); return; }
+    fetch('https://api.postalpincode.in/pincode/' + pin).then(function (r) { return r.json(); }).then(function (j) {
+      var res = j && j[0];
+      var offices = res && res.Status === 'Success' && res.PostOffice ? res.PostOffice : (res && res.Status === 'Error' ? [] : null);
+      if (offices) pinCache[pin] = offices;
+      cb(offices);
+    }, function () { cb(null); });
+  }
+
   var modal = null, lastFocus = null;
   function closeForm() {
     if (!modal) return;
@@ -192,6 +208,9 @@
       if (f.type === 'select') {
         html += '<select id="' + id + '"' + req + '><option value="">' + esc(f.placeholder || 'Choose') + '</option>' +
           f.options.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>';
+      } else if (f.type === 'pin') {
+        html += '<input id="' + id + '" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="e.g. 683572"' + req + '>' +
+          '<p class="wa-pinfo" aria-live="polite"></p>';
       } else if (f.type === 'textarea') {
         html += '<textarea id="' + id + '" maxlength="600" placeholder="' + esc(f.placeholder || '') + '"></textarea>';
       } else {
@@ -200,7 +219,8 @@
           (f.type === 'tel' ? ' inputmode="tel" maxlength="20"' : '') +
           (f.min != null ? ' min="' + f.min + '"' : '') + (f.max != null ? ' max="' + f.max + '"' : '') +
           (f.value ? ' value="' + esc(f.value) + '"' : '') + (f.auto ? ' autocomplete="' + f.auto + '"' : '') +
-          (f.type === 'text' ? ' maxlength="80"' : '') + ' placeholder="' + esc(f.placeholder || '') + '">';
+          (f.type === 'text' ? ' maxlength="80"' : '') + (f.list ? ' list="' + id + '-list"' : '') + ' placeholder="' + esc(f.placeholder || '') + '">' +
+          (f.list ? '<datalist id="' + id + '-list"></datalist>' : '');
       }
       html += '</div>';
     });
@@ -225,6 +245,30 @@
     var first = form.querySelector('.wa-f input:not([type=radio]):not([type=checkbox]), .wa-f select, .wa-f textarea');
     if (first) first.focus();
 
+    cfg.fields.forEach(function (f) {
+      if (f.type !== 'pin') return;
+      var pin = form.querySelector('#wa-' + f.id), info = pin.parentNode.querySelector('.wa-pinfo');
+      var place = f.fills && form.querySelector('#wa-' + f.fills), list = f.fills && form.querySelector('#wa-' + f.fills + '-list');
+      var lastAuto = '', asked = '';
+      pin.addEventListener('input', function () {
+        pin.value = pin.value.replace(/\D/g, '').slice(0, 6);
+        var v = pin.value;
+        if (v.length < 6) { pin.dataset.ok = ''; info.textContent = ''; return; }
+        if (v === asked) return;
+        asked = v; pin.dataset.ok = ''; info.textContent = 'Looking up ' + v + '\u2026';
+        lookupPin(v, function (offices) {
+          if (pin.value !== v) return;
+          if (offices === null) { info.textContent = ''; return; }                 /* lookup unavailable: they type the place themselves */
+          if (!offices.length) { pin.dataset.ok = '0'; info.textContent = ''; return; }
+          pin.dataset.ok = '1';
+          var o = offices[0], where = o.Name + ', ' + o.District + ', ' + o.State;
+          info.textContent = '\uD83D\uDCCD ' + o.District + ', ' + o.State;
+          if (list) list.innerHTML = offices.map(function (x) { return '<option value="' + esc(x.Name + ', ' + x.District + ', ' + x.State) + '">'; }).join('');
+          if (place && (!place.value || place.value === lastAuto)) { place.value = where; lastAuto = where; }
+        });
+      });
+    });
+
     modal.querySelector('.wa-x').addEventListener('click', closeForm);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeForm(); });
     modal.addEventListener('keydown', function (e) {
@@ -245,6 +289,10 @@
     function problem(f, v) {
       if (f.required && !v) return f.type === 'multi' ? 'Please choose at least one.' : f.type === 'choice' || f.type === 'select' ? 'Please choose one.' : 'Please fill this in.';
       if (f.type === 'tel' && v && !window.validWhatsApp(v)) return 'Please enter a WhatsApp number we can message, e.g. +91 98765 43210.';
+      if (f.type === 'pin' && v) {
+        if (!/^[1-9]\d{5}$/.test(v)) return 'Please enter a 6-digit PIN code.';
+        if (form.querySelector('#wa-' + f.id).dataset.ok === '0') return 'We couldn\u2019t find this PIN code. Please check it.';
+      }
       if (f.type === 'date' && v && v < today()) return 'Please pick a date from today on.';
       if (f.type === 'number' && v && (isNaN(+v) || +v < (f.min || 0) || (f.max && +v > f.max))) return 'Please enter a number from ' + f.min + ' to ' + f.max + '.';
       return '';
