@@ -3,5 +3,5 @@
      0    = out of stock: "Back soon", pre-order only
      1 up = in stock: "In stock, N left", with Buy it and Pre-order buttons */
 window.STOCK = {
-  wavelinkDmx2: 1
+  wavelinkDmx2: 0
 };
