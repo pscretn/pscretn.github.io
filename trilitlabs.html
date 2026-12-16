@@ -703,7 +703,7 @@
           </div>
         </div>
         <figure class="cover">
-          <img src="images/wavelink_dmx2_top.webp" alt="WaveLink DMX 2.0 from above: a blue case with the TrilitLabs logo and a black screw-on antenna" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="images/wavelink_dmx2_top.webp" alt="WaveLink DMX 2.0 from above: a black case with the TrilitLabs logo and a black screw-on antenna" width="1200" height="800" loading="lazy" decoding="async">
         </figure>
       </div>
     </div>
@@ -1984,9 +1984,13 @@
     key.shadow.mapSize.set(1024, 1024);
     Object.assign(key.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110 });
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xF5AA1F, 0.6);
+    /* neutral rim and fill: they pick out the edges of the black case without tinting it */
+    const rim = new THREE.DirectionalLight(0xDCE6F2, 0.35);
     rim.position.set(140, 10, -120);
     scene.add(rim);
+    const fill = new THREE.DirectionalLight(0xDCE6F2, 1.5);
+    fill.position.set(-200, 30, 40);
+    scene.add(fill);
 
     /* CAD is z-up in mm; turn it y-up and centre the box and antenna on the origin */
     const rig = new THREE.Group();
@@ -1994,8 +1998,8 @@
     rig.position.set(-34, -33, 15);
     scene.add(rig);
 
-    const white = new THREE.MeshPhysicalMaterial({ color: 0xE9ECEF, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.5 });
-    const blue = new THREE.MeshPhysicalMaterial({ color: 0x1D5FE8, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.5, vertexColors: true });
+    const shell = new THREE.MeshPhysicalMaterial({ color: 0x17181B, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.5 });
+    const trim = new THREE.MeshPhysicalMaterial({ color: 0x1B1C1F, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.5, vertexColors: true });
     const black = new THREE.MeshStandardMaterial({ color: 0x0E0F11, roughness: 0.6 });
     const steel = new THREE.MeshStandardMaterial({ color: 0xB9BEC4, roughness: 0.3, metalness: 1 });
     const gold = new THREE.MeshStandardMaterial({ color: 0xD4A445, roughness: 0.28, metalness: 1 });
@@ -2024,10 +2028,10 @@
     const plain = (geo) => { geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(1), 3)); return geo; };
 
     const add = (mesh, parent) => { mesh.castShadow = mesh.receiveShadow = true; (parent || rig).add(mesh); return mesh; };
-    add(new THREE.Mesh(base, white));
-    add(new THREE.Mesh(etch(lid), blue));
-    add(new THREE.Mesh(plain(usbCap), blue));
-    add(new THREE.Mesh(plain(xlrCap), blue));
+    add(new THREE.Mesh(base, shell));
+    add(new THREE.Mesh(etch(lid), trim));
+    add(new THREE.Mesh(plain(usbCap), trim));
+    add(new THREE.Mesh(plain(xlrCap), trim));
 
     /* along-x cylinder helper (CAD axes) */
     const rodX = (r, len, mat, x, y, z, seg) => {
@@ -2059,12 +2063,15 @@
     const tip = new THREE.Mesh(new THREE.SphereGeometry(4.6, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), black);
     tip.rotation.x = Math.PI / 2; tip.position.set(0, 0, 60); add(tip, whip);
 
-    /* flat-head screws in the countersinks on both long sides */
+    /* black Phillips screws in the countersinks on both long sides */
+    const screw = new THREE.MeshStandardMaterial({ color: 0x34363B, roughness: 0.38, metalness: 0.7 });
     [22, 50].forEach((x) => [-2.15, 32.15].forEach((y) => {
-      const head = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 0.6, 32), steel);
+      const head = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 0.6, 32), screw);
       head.position.set(x, y, 18.5); add(head);
-      const slot = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.7, 4.6), hole);
-      slot.position.set(x, y, 18.5); slot.rotation.y = Math.PI / 4; add(slot);
+      [0.35, 0.35 + Math.PI / 2].forEach((turn) => {
+        const cross = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.7, 3.7), hole);
+        cross.position.set(x, y, 18.5); cross.rotation.y = turn; add(cross);
+      });
     }));
 
     /* PWR and STAT LEDs, domes flush with the roof */
