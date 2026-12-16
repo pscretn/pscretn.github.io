@@ -61,8 +61,8 @@
       var n = window.STOCK_WL2 || 0, pre = 'Pre-order from the next batch';
       return {
         title: n ? 'Order WaveLink DMX 2.0' : 'Pre-order WaveLink DMX 2.0',
-        intro: n ? 'In stock: ' + n + ' left. Pre-release, ₹5,000. Or pre-order one from the next batch. We message you on WhatsApp to confirm and take payment.'
-                 : 'Out of stock right now, back soon. Until then we’re taking pre-orders for the next batch, at ₹5,000. We message you on WhatsApp to confirm.',
+        intro: n ? 'In stock: ' + n + ' left. Pre-release, ₹5,999. Or pre-order one from the next batch. We message you on WhatsApp to confirm and take payment.'
+                 : 'Out of stock right now, back soon. Until then we’re taking pre-orders for the next batch, at ₹5,999. We message you on WhatsApp to confirm.',
         subject: n ? 'WaveLink DMX 2.0 order' : 'WaveLink DMX 2.0 pre-order',
         lead: n ? "Hi TrilitLabs, I'd like the WaveLink DMX 2.0 pre-release." : "Hi TrilitLabs, I'd like to pre-order WaveLink DMX 2.0.",
         follow: { url: 'https://www.instagram.com/trilitlabs/', text: 'Just looking for details? Follow TrilitLabs on Instagram' },
@@ -73,7 +73,7 @@
         fields: [
           { id: 'name', label: 'Your name', type: 'text', required: true, auto: 'name' },
           PHONE
-        ].concat(n ? [{ id: 'pay', label: 'Payment', type: 'choice', required: true, options: ['Buy now, ₹5,000', pre] }] : []).concat([
+        ].concat(n ? [{ id: 'pay', label: 'Payment', type: 'choice', required: true, options: ['Buy now, ₹5,999', pre] }] : []).concat([
           { id: 'qty', label: 'How many', type: 'number', required: true, min: 1, max: 50, value: '1' },
           { id: 'use', label: 'What will you run it with', hint: 'Pick all that apply', type: 'multi', required: true,
             options: ['WaveLink DMX app', 'WaveLink DMX LightShow', 'QLC+', 'Other lighting software', 'Art-Net', 'Not sure yet'] },
