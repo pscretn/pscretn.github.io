@@ -152,6 +152,7 @@
     <a href="#output">Connect the real lights (Output)</a>
     <a href="#songs">A show from a song (Timeline)</a>
     <a href="#liveaudio">Follow any music (Live Audio)</a>
+    <a href="#soundmap">Map lights to the sound (Sound map)</a>
     <a href="#program">Make your own looks (Program)</a>
     <a href="#perform">Run the show (Live)</a>
     <a href="#channels">Raw channels (Channels)</a>
@@ -163,7 +164,7 @@
 
   <main>
     <header class="hero">
-      <div class="kicker">Guide · version 1.0.1</div>
+      <div class="kicker">Guide · version 1.1.0</div>
       <h1>How to use WaveLink DMX LightShow</h1>
       <p class="lede">From the first fixture to a full show, with a picture for every step. You can try all of it without any lights: the 3D stage shows what the rig would do.</p>
       <a class="cta" href="https://github.com/pscretn/wavelink-dmx-lightshow/releases/latest/download/WaveLink-DMX-LightShow-Setup.exe">Download for Windows</a>
@@ -176,6 +177,7 @@
     <a href="#output">Connect the real lights (Output)</a>
     <a href="#songs">A show from a song (Timeline)</a>
     <a href="#liveaudio">Follow any music (Live Audio)</a>
+    <a href="#soundmap">Map lights to the sound (Sound map)</a>
     <a href="#program">Make your own looks (Program)</a>
     <a href="#perform">Run the show (Live)</a>
     <a href="#channels">Raw channels (Channels)</a>
@@ -212,14 +214,24 @@
 
     <section id="profiles">
       <h2><span class="n">03</span>Fixture profiles</h2>
-      <p>A profile tells the app what each DMX channel of a light does. The app comes with generic profiles for dimmers, strobes, LED pars and moving heads. Click <span class="ui">Fixture profiles…</span> on the Patch page to see them.</p>
+      <p>A profile tells the app what each DMX channel of a light does. Over 1,700 lights are built in, so start by looking yours up.</p>
+      <h3>Find your fixture</h3>
+      <ol class="steps">
+        <li>On the Patch page click <span class="ui">Find…</span> and type the maker and model.</li>
+        <li>Pick your light on the left, then click <span class="ui">Add</span> beside the mode it is set to. The number of channels on its display tells you which.</li>
+        <li>Test it with one light first, and compare the channels with its manual.</li>
+      </ol>
+      <figure class="narrow"><img src="img/finder.webp" width="1120" height="800" alt="Find your fixture: the lights on the left, the modes of the one picked on the right." loading="lazy" decoding="async"><figcaption>Find your fixture: the lights on the left, the modes of the one picked on the right.</figcaption></figure>
+      <h3>If yours is not there</h3>
       <figure class="narrow"><img src="img/profiles-generic.webp" width="1160" height="820" alt="The generic profiles, with each channel of the one picked." loading="lazy" decoding="async"><figcaption>The generic profiles, with each channel of the one picked.</figcaption></figure>
       <ol class="steps">
-        <li>Open your light’s manual and find its DMX channel chart.</li>
+        <li>Open <span class="ui">Fixture profiles…</span> and <span class="ui">Add generic</span>, and find the DMX channel chart in your light’s manual.</li>
         <li>Pick the generic profile whose channels are in the same order. Set the light itself to the same channel mode.</li>
-        <li>If none matches, click <span class="ui">Import…</span> and choose a JSON profile or an Avolites R20 chart for your light.</li>
+        <li>If none matches, click <span class="ui">Import…</span> and choose a JSON profile, a QLC+ fixture (.qxf) or an Avolites R20 chart for your light.</li>
       </ol>
       <div class="tip"><p>You can make an R20 file for your light with the free <a href="../trilitlabs.html#generator">Personality Generator</a> on our site.</p></div>
+      <p>Or write one from the manual: click <span class="ui">New</span>, give it a name and the number of channels, and say what each channel does. <span class="ui">Edit…</span> changes a profile the same way. <span class="ui">Rests at</span> is the value a channel is sent while the show has nothing for it.</p>
+      <figure class="narrow"><img src="img/editor.webp" width="1060" height="880" alt="The profile editor: one row for each channel in the manual’s chart." loading="lazy" decoding="async"><figcaption>The profile editor: one row for each channel in the manual’s chart.</figcaption></figure>
       <p><span class="ui">From its chart</span> holds the finer details, such as how far the head turns and the DMX value of each gobo.</p>
       <figure class="narrow"><img src="img/profiles-figures.webp" width="1160" height="820" alt="From its chart: pan and tilt ranges, speeds, wheels and the highest strobe value." loading="lazy" decoding="async"><figcaption>From its chart: pan and tilt ranges, speeds, wheels and the highest strobe value.</figcaption></figure>
     </section>
@@ -240,6 +252,7 @@
         <li>Select lights and click <span class="ui">Group</span> to use them together later.</li>
         <li><span class="ui">Locate</span> at the bottom turns the selected lights on at full, so you can see which is which.</li>
       </ul>
+      <p><span class="ui">Patch sheet…</span> saves a PDF to print, with every light’s address and its DIP switches drawn as they should stand. In the list, hold the mouse over an address to see which switches to put on.</p>
       <h3>Put them where they really are</h3>
       <p>Click <span class="ui">Plan</span> above the stage and drag each light into place. Then open <span class="ui">Placement</span> to set the height, whether it stands <span class="ui">On the floor</span> or is <span class="ui">Hung</span>, and which way it faces.</p>
       <figure><img src="img/stage-plan.webp" width="1600" height="817" alt="The stage from above (Plan)." loading="lazy" decoding="async"><figcaption>The stage from above (Plan).</figcaption></figure>
@@ -255,6 +268,7 @@
         <tr><td><span class="ui">WaveLink DMX controller · USB</span></td><td>The controller is on a USB cable. It is found by itself.</td></tr>
         <tr><td><span class="ui">Art-Net</span></td><td>You have any Art-Net node on your network.</td></tr>
         <tr><td><span class="ui">USB DMX interface</span></td><td>You have an Enttec DMX USB Pro, DMXking ultraDMX or a compatible interface.</td></tr>
+        <tr><td><span class="ui">sACN (E1.31)</span></td><td>You have a node that speaks sACN. Leave the node IP blank to send by multicast, and set the universe the node listens to.</td></tr>
       </table></div>
       <ol class="steps">
         <li>Pick your device. For Wi-Fi or Art-Net, click <span class="ui">Find nodes</span> and then <span class="ui">Use</span> beside yours, or type its IP address.</li>
@@ -262,7 +276,7 @@
         <li>Click <span class="ui">DMX OFF</span> in the top bar. It becomes <span class="ui">DMX ON</span>, and the lights follow the app.</li>
       </ol>
       <div class="tip warm"><p>Before you switch DMX on, make sure nobody is standing close to a moving head and no laser points at people.</p></div>
-      <p>Universes 2 to 8 go out over Art-Net. Set where each goes under <span class="ui">Universes 2 and up</span>.</p>
+      <p>Universes 2 to 8 go out over Art-Net, or over sACN when that is your device. Set where each goes under <span class="ui">Universes 2 and up</span>.</p>
     </section>
 
     <section id="songs">
@@ -306,11 +320,36 @@
       <figure class="narrow"><img src="img/triggers.webp" width="1030" height="876" alt="Audio triggers: each listens to part of the sound." loading="lazy" decoding="async"><figcaption>Audio triggers: each listens to part of the sound.</figcaption></figure>
     </section>
 
+    <section id="soundmap">
+      <h2><span class="n">08</span>Map lights to the sound (Sound map)</h2>
+      <p>The Sound map decides which lights follow which part of the sound, and how. It works with Live Audio and with your songs.</p>
+      <ol class="steps">
+        <li>On the Live page click <span class="ui">Set up…</span> beside Sound map.</li>
+        <li>Click <span class="ui">Suggest for my rig</span> to start, or <span class="ui">Add a link</span> to make your own.</li>
+        <li>Pick the <span class="ui">Lights</span>, then how they follow. The circles show what each light would do.</li>
+        <li>Set <span class="ui">Sensitivity</span>, <span class="ui">Starts at</span> and <span class="ui">Fades over</span> while the music plays.</li>
+      </ol>
+      <figure><img src="img/soundmap.webp" width="1200" height="900" alt="The Sound map: four washes as a spectrum, the movers one after another on each hit." loading="lazy" decoding="async"><figcaption>The Sound map: four washes as a spectrum, the movers one after another on each hit.</figcaption></figure>
+      <div class="table-wrap"><table class="table"><tr><th>Way to follow</th><th>What the lights do</th></tr>
+        <tr><td><span class="ui">Together</span></td><td>All of them pulse with one part of the sound.</td></tr>
+        <tr><td><span class="ui">Spectrum</span></td><td>Each light has its own slice, from the lows to the highs.</td></tr>
+        <tr><td><span class="ui">Level meter</span></td><td>The louder it is, the more lights are on.</td></tr>
+        <tr><td><span class="ui">Ripple</span></td><td>A hit runs along the row.</td></tr>
+        <tr><td><span class="ui">Next on a hit</span></td><td>Every hit lights the next one.</td></tr>
+        <tr><td><span class="ui">Bass · mid · high</span></td><td>The row is shared between bass, mids and highs.</td></tr>
+        <tr><td><span class="ui">Left and right</span></td><td>The left lights hear the left channel, the right ones the right.</td></tr>
+        <tr><td><span class="ui">Colour by sound</span></td><td>The colour changes with the sound.</td></tr>
+        <tr><td><span class="ui">Heads rise</span></td><td>Moving heads lift as it gets louder.</td></tr>
+      </table></div>
+      <div class="tip"><p>Lasers never follow the Sound map.</p></div>
+    </section>
+
     <section id="program">
-      <h2><span class="n">08</span>Make your own looks (Program)</h2>
+      <h2><span class="n">09</span>Make your own looks (Program)</h2>
       <figure><img src="img/program.webp" width="1600" height="817" alt="Program: by hand on the left, the playback in the middle, 83 effects on the right." loading="lazy" decoding="async"><figcaption>Program: by hand on the left, the playback in the middle, 83 effects on the right.</figcaption></figure>
       <h3>Control lights by hand</h3>
       <p>Select lights on the stage or the Patch page. Then pick a colour, move <span class="ui">Intensity</span>, or drag the dot to aim the heads. Further down, every channel of the lights has its own slider. <span class="ui">Let go</span> gives them back to the show.</p>
+      <p><span class="ui">FAN OUT</span> spreads the selected lights instead of setting them all the same: pan, tilt, intensity or colour, from left to right or from the middle out. The arrows beside <span class="ui">Locate</span> step through the selection one light at a time.</p>
       <h3>Make a playback from effects</h3>
       <ol class="steps">
         <li>Under <span class="ui">Playbacks</span>, click <span class="ui">New</span> and choose what to start with.</li>
@@ -326,7 +365,7 @@
     </section>
 
     <section id="perform">
-      <h2><span class="n">09</span>Run the show (Live)</h2>
+      <h2><span class="n">10</span>Run the show (Live)</h2>
       <figure><img src="img/live-close.webp" width="1230" height="816" alt="Songs and Live Audio, the pads and faders, and the cue stack." loading="lazy" decoding="async"><figcaption>Songs and Live Audio, the pads and faders, and the cue stack.</figcaption></figure>
       <ul>
         <li><span class="ui">Execute</span>: click a pad to start a playback, click again to stop it. Pages 1 to 4 hold more pads.</li>
@@ -334,16 +373,18 @@
         <li><span class="ui">GO</span> or <kbd>G</kbd>: the next cue. <span class="ui">BACK</span> goes to the one before, <span class="ui">Release</span> fades it out.</li>
         <li><span class="ui">Release all</span> stops every playback. <span class="ui">Blackout</span> or <kbd>Ctrl+B</kbd> darkens everything at once.</li>
       </ul>
+      <h3>Take over the rig</h3>
+      <p><span class="ui">STROBE</span>, <span class="ui">WHITE</span> and <span class="ui">FREEZE</span> work on all the lights at once, whatever the show is doing. They act for as long as you hold the button, or its key: <kbd>Z</kbd>, <kbd>X</kbd> or <kbd>C</kbd>. Pick a colour beside them and every lit light takes it; <span class="ui">Show's own</span> gives the colours back. Lasers are left alone.</p>
     </section>
 
     <section id="channels">
-      <h2><span class="n">10</span>Raw channels (Channels)</h2>
+      <h2><span class="n">11</span>Raw channels (Channels)</h2>
       <p>Channels has a fader for all 512 channels of each universe. Use it to test a light or to find out what a channel does. A raised channel stands over the show until you click <span class="ui">Clear all</span>.</p>
       <figure><img src="img/channels.webp" width="1600" height="817" alt="Raised channels show in amber." loading="lazy" decoding="async"><figcaption>Raised channels show in amber.</figcaption></figure>
     </section>
 
     <section id="midi">
-      <h2><span class="n">11</span>Use a MIDI controller</h2>
+      <h2><span class="n">12</span>Use a MIDI controller</h2>
       <ol class="steps">
         <li>Plug the controller in, click <span class="ui">MIDI</span> in the top bar and switch on <span class="ui">Use MIDI</span>.</li>
         <li>Click <span class="ui">Learn on the screens</span>. Everything that can be controlled turns purple.</li>
@@ -355,7 +396,7 @@
     </section>
 
     <section id="files">
-      <h2><span class="n">12</span>Save, open and settings</h2>
+      <h2><span class="n">13</span>Save, open and settings</h2>
       <p>Press <kbd>Ctrl+S</kbd> to save the show as a .wlshow file. It holds the lights, playbacks, cues and timelines, and the profiles they need. Your song files are not inside it, so copy those too when you move to another PC.</p>
       <figure class="narrow"><img src="img/file-menu.webp" width="1000" height="560" alt="The File menu. New show with this rig keeps your lights and starts a fresh show." loading="lazy" decoding="async"><figcaption>The File menu. <span class="ui">New show with this rig</span> keeps your lights and starts a fresh show.</figcaption></figure>
       <div class="tip"><p>The app also keeps your work by itself every few seconds. If the PC stops, your show comes back the next time you start.</p></div>
@@ -364,13 +405,16 @@
     </section>
 
     <section id="keys">
-      <h2><span class="n">13</span>Keyboard shortcuts</h2>
+      <h2><span class="n">14</span>Keyboard shortcuts</h2>
       <div class="table-wrap"><table class="table"><tr><th>Key</th><th>What it does</th></tr>
         <tr><td><kbd>Space</kbd></td><td>Play or pause the song</td></tr>
         <tr><td><kbd>Ctrl+B</kbd></td><td>Blackout on or off</td></tr>
         <tr><td><kbd>Ctrl+L</kbd></td><td>Live Audio on or off</td></tr>
         <tr><td><kbd>T</kbd></td><td>Tap the tempo (Live Audio)</td></tr>
         <tr><td><kbd>G</kbd></td><td>Next cue (Live page)</td></tr>
+        <tr><td><kbd>1</kbd> – <kbd>9</kbd>, <kbd>0</kbd></td><td>Live page: the first ten pads on or off; with <kbd>Shift</kbd> only while held</td></tr>
+        <tr><td><kbd>Z</kbd> / <kbd>X</kbd> / <kbd>C</kbd></td><td>Live page, while held: strobe, white, freeze</td></tr>
+        <tr><td><kbd>,</kbd> / <kbd>.</kbd></td><td>Previous or next light of the selection</td></tr>
         <tr><td><kbd>Ctrl+1</kbd> – <kbd>Ctrl+6</kbd></td><td>Patch, Program, Timeline, Live, Channels, Output</td></tr>
         <tr><td><kbd>Ctrl+K</kbd></td><td>Search</td></tr>
         <tr><td><kbd>Ctrl+S</kbd> / <kbd>Ctrl+O</kbd> / <kbd>Ctrl+N</kbd></td><td>Save, open, new show</td></tr>
@@ -381,7 +425,7 @@
     </section>
 
     <section id="help">
-      <h2><span class="n">14</span>If something is wrong</h2>
+      <h2><span class="n">15</span>If something is wrong</h2>
       <div class="table-wrap"><table class="table"><tr><th>Problem</th><th>Try this</th></tr>
         <tr><td>No light comes on</td><td>Check that the button says <span class="ui">DMX ON</span>, <span class="ui">Blackout</span> is off and <span class="ui">MASTER</span> is up. Then check the device on the Output page.</td></tr>
         <tr><td>One light does the wrong thing</td><td>Its address or channel mode does not match the app. Compare the light’s own display with the Patch page, and its manual with the profile.</td></tr>

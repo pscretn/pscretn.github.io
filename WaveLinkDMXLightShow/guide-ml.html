@@ -152,6 +152,7 @@
     <a href="#output">യഥാർത്ഥ ലൈറ്റുകൾ ബന്ധിപ്പിക്കാം (Output)</a>
     <a href="#songs">പാട്ടിൽ നിന്ന് ഒരു ഷോ (Timeline)</a>
     <a href="#liveaudio">ഏത് സംഗീതത്തിനും ഒപ്പം (Live Audio)</a>
+    <a href="#soundmap">ലൈറ്റുകൾ ശബ്ദവുമായി ബന്ധിപ്പിക്കാം (Sound map)</a>
     <a href="#program">സ്വന്തം ലുക്കുകൾ ഉണ്ടാക്കാം (Program)</a>
     <a href="#perform">ഷോ നടത്താം (Live)</a>
     <a href="#channels">നേരിട്ട് ചാനലുകൾ (Channels)</a>
@@ -163,7 +164,7 @@
 
   <main>
     <header class="hero">
-      <div class="kicker">ഗൈഡ് · പതിപ്പ് 1.0.1</div>
+      <div class="kicker">ഗൈഡ് · പതിപ്പ് 1.1.0</div>
       <h1>WaveLink DMX LightShow എങ്ങനെ ഉപയോഗിക്കാം</h1>
       <p class="lede">ആദ്യത്തെ ലൈറ്റ് ചേർക്കുന്നത് മുതൽ മുഴുവൻ ഷോ വരെ, ഓരോ ഘട്ടവും ചിത്രങ്ങളോടെ. ലൈറ്റുകൾ ഇല്ലാതെയും എല്ലാം പരീക്ഷിക്കാം: ലൈറ്റുകൾ എന്തു ചെയ്യുമെന്ന് 3D സ്റ്റേജിൽ കാണാം.</p>
       <a class="cta" href="https://github.com/pscretn/wavelink-dmx-lightshow/releases/latest/download/WaveLink-DMX-LightShow-Setup.exe">വിൻഡോസിനായി ഡൗൺലോഡ് ചെയ്യുക</a>
@@ -177,6 +178,7 @@
     <a href="#output">യഥാർത്ഥ ലൈറ്റുകൾ ബന്ധിപ്പിക്കാം (Output)</a>
     <a href="#songs">പാട്ടിൽ നിന്ന് ഒരു ഷോ (Timeline)</a>
     <a href="#liveaudio">ഏത് സംഗീതത്തിനും ഒപ്പം (Live Audio)</a>
+    <a href="#soundmap">ലൈറ്റുകൾ ശബ്ദവുമായി ബന്ധിപ്പിക്കാം (Sound map)</a>
     <a href="#program">സ്വന്തം ലുക്കുകൾ ഉണ്ടാക്കാം (Program)</a>
     <a href="#perform">ഷോ നടത്താം (Live)</a>
     <a href="#channels">നേരിട്ട് ചാനലുകൾ (Channels)</a>
@@ -213,14 +215,24 @@
 
     <section id="profiles">
       <h2><span class="n">03</span>ഫിക്സ്ചർ പ്രൊഫൈലുകൾ</h2>
-      <p>ഒരു ലൈറ്റിന്റെ ഓരോ DMX ചാനലും എന്തു ചെയ്യുന്നു എന്ന് ആപ്പിനോട് പറയുന്നതാണ് പ്രൊഫൈൽ. ഡിമ്മർ, സ്ട്രോബ്, LED പാർ, മൂവിങ് ഹെഡ് എന്നിവയ്ക്കുള്ള പൊതുവായ (Generic) പ്രൊഫൈലുകൾ ആപ്പിൽ തന്നെയുണ്ട്. Patch പേജിലെ <span class="ui">Fixture profiles…</span> അമർത്തിയാൽ അവ കാണാം.</p>
+      <p>ഒരു ലൈറ്റിന്റെ ഓരോ DMX ചാനലും എന്തു ചെയ്യുന്നു എന്ന് ആപ്പിനോട് പറയുന്നതാണ് പ്രൊഫൈൽ. 1,700-ലധികം ലൈറ്റുകളുടെ പ്രൊഫൈൽ ആപ്പിൽ തന്നെയുണ്ട്. അതിനാൽ ആദ്യം നിങ്ങളുടെ ലൈറ്റ് തിരഞ്ഞുനോക്കുക.</p>
+      <h3>നിങ്ങളുടെ ലൈറ്റ് കണ്ടെത്താം</h3>
+      <ol class="steps">
+        <li>Patch പേജിൽ <span class="ui">Find…</span> അമർത്തി കമ്പനിയുടെ പേരും മോഡലും ടൈപ്പ് ചെയ്യുക.</li>
+        <li>ഇടതുവശത്ത് ലൈറ്റ് തിരഞ്ഞെടുക്കുക. ലൈറ്റിൽ സെറ്റ് ചെയ്തിരിക്കുന്ന മോഡിനു നേരെയുള്ള <span class="ui">Add</span> അമർത്തുക. ലൈറ്റിന്റെ ഡിസ്പ്ലേയിൽ കാണുന്ന ചാനലുകളുടെ എണ്ണം നോക്കിയാൽ മോഡ് അറിയാം.</li>
+        <li>ആദ്യം ഒരു ലൈറ്റിൽ പരീക്ഷിക്കുക, ചാനലുകൾ മാനുവലുമായി ഒത്തുനോക്കുക.</li>
+      </ol>
+      <figure class="narrow"><img src="img/finder.webp" width="1120" height="800" alt="Find your fixture: ഇടതുവശത്ത് ലൈറ്റുകൾ, വലതുവശത്ത് തിരഞ്ഞെടുത്തതിന്റെ മോഡുകൾ." loading="lazy" decoding="async"><figcaption>Find your fixture: ഇടതുവശത്ത് ലൈറ്റുകൾ, വലതുവശത്ത് തിരഞ്ഞെടുത്തതിന്റെ മോഡുകൾ.</figcaption></figure>
+      <h3>നിങ്ങളുടെ ലൈറ്റ് ഇല്ലെങ്കിൽ</h3>
       <figure class="narrow"><img src="img/profiles-generic.webp" width="1160" height="820" alt="Generic പ്രൊഫൈലുകളും, തിരഞ്ഞെടുത്തതിന്റെ ഓരോ ചാനലും." loading="lazy" decoding="async"><figcaption>Generic പ്രൊഫൈലുകളും, തിരഞ്ഞെടുത്തതിന്റെ ഓരോ ചാനലും.</figcaption></figure>
       <ol class="steps">
-        <li>നിങ്ങളുടെ ലൈറ്റിന്റെ മാനുവലിൽ DMX ചാനൽ പട്ടിക കണ്ടെത്തുക.</li>
+        <li><span class="ui">Fixture profiles…</span> തുറന്ന് <span class="ui">Add generic</span> അമർത്തുക. ലൈറ്റിന്റെ മാനുവലിൽ DMX ചാനൽ പട്ടിക കണ്ടെത്തുക.</li>
         <li>അതേ ക്രമത്തിൽ ചാനലുകളുള്ള Generic പ്രൊഫൈൽ തിരഞ്ഞെടുക്കുക. ലൈറ്റിലും അതേ ചാനൽ മോഡ് സെറ്റ് ചെയ്യുക.</li>
-        <li>ഒന്നും ചേരുന്നില്ലെങ്കിൽ <span class="ui">Import…</span> അമർത്തി നിങ്ങളുടെ ലൈറ്റിന്റെ JSON പ്രൊഫൈലോ Avolites R20 ഫയലോ തിരഞ്ഞെടുക്കുക.</li>
+        <li>ഒന്നും ചേരുന്നില്ലെങ്കിൽ <span class="ui">Import…</span> അമർത്തി നിങ്ങളുടെ ലൈറ്റിന്റെ JSON പ്രൊഫൈലോ QLC+ (.qxf) ഫയലോ Avolites R20 ഫയലോ തിരഞ്ഞെടുക്കുക.</li>
       </ol>
       <div class="tip"><p>നിങ്ങളുടെ ലൈറ്റിനുള്ള R20 ഫയൽ ഞങ്ങളുടെ സൈറ്റിലെ സൗജന്യ <a href="../trilitlabs.html#generator">Personality Generator</a> ഉപയോഗിച്ച് ഉണ്ടാക്കാം.</p></div>
+      <p>മാനുവൽ നോക്കി സ്വന്തമായി ഒന്ന് ഉണ്ടാക്കുകയും ചെയ്യാം: <span class="ui">New</span> അമർത്തി പേരും ചാനലുകളുടെ എണ്ണവും നൽകുക. ഓരോ ചാനലും എന്തു ചെയ്യുന്നു എന്ന് തിരഞ്ഞെടുക്കുക. <span class="ui">Edit…</span> അമർത്തി നിലവിലുള്ള പ്രൊഫൈലും ഇതുപോലെ മാറ്റാം. ഷോ ഉപയോഗിക്കാത്തപ്പോൾ ആ ചാനലിലേക്ക് അയയ്ക്കുന്ന വാല്യു ആണ് <span class="ui">Rests at</span>.</p>
+      <figure class="narrow"><img src="img/editor.webp" width="1060" height="880" alt="പ്രൊഫൈൽ എഡിറ്റർ: മാനുവലിലെ ഓരോ ചാനലിനും ഓരോ വരി." loading="lazy" decoding="async"><figcaption>പ്രൊഫൈൽ എഡിറ്റർ: മാനുവലിലെ ഓരോ ചാനലിനും ഓരോ വരി.</figcaption></figure>
       <p>ഹെഡ് എത്ര ഡിഗ്രി തിരിയും, ഓരോ ഗോബോയുടെയും DMX വാല്യു എത്ര തുടങ്ങിയ വിശദാംശങ്ങൾ <span class="ui">From its chart</span> എന്നതിൽ നൽകാം.</p>
       <figure class="narrow"><img src="img/profiles-figures.webp" width="1160" height="820" alt="From its chart: പാൻ, ടിൽറ്റ് പരിധി, വേഗം, വീലുകൾ, പരമാവധി സ്ട്രോബ് വാല്യു." loading="lazy" decoding="async"><figcaption>From its chart: പാൻ, ടിൽറ്റ് പരിധി, വേഗം, വീലുകൾ, പരമാവധി സ്ട്രോബ് വാല്യു.</figcaption></figure>
     </section>
@@ -241,6 +253,7 @@
         <li>ലൈറ്റുകൾ തിരഞ്ഞെടുത്ത് <span class="ui">Group</span> അമർത്തിയാൽ പിന്നീട് അവ ഒരുമിച്ച് ഉപയോഗിക്കാം.</li>
         <li>താഴെയുള്ള <span class="ui">Locate</span> അമർത്തിയാൽ തിരഞ്ഞെടുത്ത ലൈറ്റുകൾ മുഴുവൻ തെളിച്ചത്തിൽ കത്തും. ഏത് ലൈറ്റ് എന്ന് തിരിച്ചറിയാൻ ഇത് സഹായിക്കും.</li>
       </ul>
+      <p><span class="ui">Patch sheet…</span> പ്രിന്റ് ചെയ്യാവുന്ന ഒരു PDF ഉണ്ടാക്കും. ഓരോ ലൈറ്റിന്റെയും അഡ്രസും DIP സ്വിച്ചുകൾ എങ്ങനെ വയ്ക്കണം എന്നും അതിൽ കാണാം. പട്ടികയിലെ അഡ്രസിനു മുകളിൽ മൗസ് വച്ചാലും ഏതൊക്കെ സ്വിച്ച് ഓൺ ചെയ്യണമെന്ന് കാണാം.</p>
       <h3>യഥാർത്ഥ സ്ഥാനത്ത് വയ്ക്കുക</h3>
       <p>സ്റ്റേജിനു മുകളിലെ <span class="ui">Plan</span> അമർത്തി ഓരോ ലൈറ്റും വലിച്ച് അതിന്റെ സ്ഥാനത്ത് വയ്ക്കുക. പിന്നെ <span class="ui">Placement</span> തുറന്ന് ഉയരം, തറയിലാണോ (<span class="ui">On the floor</span>) തൂക്കിയതാണോ (<span class="ui">Hung</span>), ഏത് ദിശയിലേക്ക് എന്നിവ സെറ്റ് ചെയ്യുക.</p>
       <figure><img src="img/stage-plan.webp" width="1600" height="817" alt="സ്റ്റേജ് മുകളിൽ നിന്ന് (Plan)." loading="lazy" decoding="async"><figcaption>സ്റ്റേജ് മുകളിൽ നിന്ന് (Plan).</figcaption></figure>
@@ -256,6 +269,7 @@
         <tr><td><span class="ui">WaveLink DMX controller · USB</span></td><td>controller USB കേബിളിൽ കണക്ട് ചെയ്തിട്ടുണ്ടെങ്കിൽ. ആപ്പ് തനിയെ കണ്ടെത്തും.</td></tr>
         <tr><td><span class="ui">Art-Net</span></td><td>നെറ്റ്‌വർക്കിൽ ഏതെങ്കിലും Art-Net നോഡ് ഉണ്ടെങ്കിൽ.</td></tr>
         <tr><td><span class="ui">USB DMX interface</span></td><td>Enttec DMX USB Pro, DMXking ultraDMX അല്ലെങ്കിൽ അതിനു സമാനമായ ഇന്റർഫേസ് ഉണ്ടെങ്കിൽ.</td></tr>
+        <tr><td><span class="ui">sACN (E1.31)</span></td><td>sACN ഉപയോഗിക്കുന്ന നോഡ് ഉണ്ടെങ്കിൽ. Node IP ഒഴിച്ചിട്ടാൽ multicast ആയി അയയ്ക്കും. നോഡ് കേൾക്കുന്ന യൂണിവേഴ്സ് നമ്പർ നൽകുക.</td></tr>
       </table></div>
       <ol class="steps">
         <li>നിങ്ങളുടെ ഉപകരണം തിരഞ്ഞെടുക്കുക. Wi-Fi അല്ലെങ്കിൽ Art-Net ആണെങ്കിൽ <span class="ui">Find nodes</span> അമർത്തി നിങ്ങളുടേതിനു നേരെയുള്ള <span class="ui">Use</span> അമർത്തുക, അല്ലെങ്കിൽ IP അഡ്രസ് ടൈപ്പ് ചെയ്യുക.</li>
@@ -263,7 +277,7 @@
         <li>മുകളിലെ <span class="ui">DMX OFF</span> അമർത്തുക. അത് <span class="ui">DMX ON</span> ആകും, ലൈറ്റുകൾ ആപ്പിനെ പിന്തുടരും.</li>
       </ol>
       <div class="tip warm"><p>DMX ഓൺ ചെയ്യുന്നതിനു മുമ്പ്, മൂവിങ് ഹെഡുകളുടെ അടുത്ത് ആരും നിൽക്കുന്നില്ലെന്നും ലേസർ ആളുകളുടെ നേരെ അല്ലെന്നും ഉറപ്പാക്കുക.</p></div>
-      <p>യൂണിവേഴ്സ് 2 മുതൽ 8 വരെ Art-Net വഴിയാണ് പോകുന്നത്. ഓരോന്നും എങ്ങോട്ട് പോകണമെന്ന് <span class="ui">Universes 2 and up</span> എന്നതിൽ സെറ്റ് ചെയ്യാം.</p>
+      <p>യൂണിവേഴ്സ് 2 മുതൽ 8 വരെ Art-Net വഴിയാണ് പോകുന്നത്; sACN തിരഞ്ഞെടുത്താൽ അതുവഴിയും. ഓരോന്നും എങ്ങോട്ട് പോകണമെന്ന് <span class="ui">Universes 2 and up</span> എന്നതിൽ സെറ്റ് ചെയ്യാം.</p>
     </section>
 
     <section id="songs">
@@ -307,11 +321,36 @@
       <figure class="narrow"><img src="img/triggers.webp" width="1030" height="876" alt="Audio triggers: ഓരോന്നും ശബ്ദത്തിന്റെ ഒരു ഭാഗം കേൾക്കുന്നു." loading="lazy" decoding="async"><figcaption>Audio triggers: ഓരോന്നും ശബ്ദത്തിന്റെ ഒരു ഭാഗം കേൾക്കുന്നു.</figcaption></figure>
     </section>
 
+    <section id="soundmap">
+      <h2><span class="n">08</span>ലൈറ്റുകൾ ശബ്ദവുമായി ബന്ധിപ്പിക്കാം (Sound map)</h2>
+      <p>ഏത് ലൈറ്റ് ശബ്ദത്തിന്റെ ഏത് ഭാഗത്തെ പിന്തുടരണം, എങ്ങനെ പിന്തുടരണം എന്ന് Sound map തീരുമാനിക്കുന്നു. Live Audio-യിലും നിങ്ങളുടെ പാട്ടുകളിലും ഇത് പ്രവർത്തിക്കും.</p>
+      <ol class="steps">
+        <li>Live പേജിൽ Sound map-നു നേരെയുള്ള <span class="ui">Set up…</span> അമർത്തുക.</li>
+        <li>തുടങ്ങാൻ <span class="ui">Suggest for my rig</span> അമർത്തുക, അല്ലെങ്കിൽ <span class="ui">Add a link</span> അമർത്തി സ്വന്തമായി ഉണ്ടാക്കുക.</li>
+        <li><span class="ui">Lights</span> തിരഞ്ഞെടുത്ത് അവ എങ്ങനെ പിന്തുടരണമെന്ന് തീരുമാനിക്കുക. ഓരോ ലൈറ്റും എന്തു ചെയ്യുമെന്ന് വൃത്തങ്ങളിൽ കാണാം.</li>
+        <li>സംഗീതം കേൾക്കുമ്പോൾ <span class="ui">Sensitivity</span>, <span class="ui">Starts at</span>, <span class="ui">Fades over</span> എന്നിവ ക്രമീകരിക്കുക.</li>
+      </ol>
+      <figure><img src="img/soundmap.webp" width="1200" height="900" alt="Sound map: നാല് വാഷ് ലൈറ്റുകൾ സ്പെക്ട്രമായി, മൂവിങ് ഹെഡുകൾ ഓരോ ബീറ്റിലും ഒന്നിനു പുറകെ ഒന്നായി." loading="lazy" decoding="async"><figcaption>Sound map: നാല് വാഷ് ലൈറ്റുകൾ സ്പെക്ട്രമായി, മൂവിങ് ഹെഡുകൾ ഓരോ ബീറ്റിലും ഒന്നിനു പുറകെ ഒന്നായി.</figcaption></figure>
+      <div class="table-wrap"><table class="table"><tr><th>രീതി</th><th>ലൈറ്റുകൾ എന്തു ചെയ്യും</th></tr>
+        <tr><td><span class="ui">Together</span></td><td>എല്ലാം ഒരുമിച്ച് ശബ്ദത്തിന്റെ ഒരു ഭാഗത്തിനൊപ്പം മിന്നും.</td></tr>
+        <tr><td><span class="ui">Spectrum</span></td><td>താഴ്ന്ന ശബ്ദം മുതൽ ഉയർന്നത് വരെ, ഓരോ ലൈറ്റിനും ഓരോ ഭാഗം.</td></tr>
+        <tr><td><span class="ui">Level meter</span></td><td>ശബ്ദം കൂടുന്തോറും കൂടുതൽ ലൈറ്റുകൾ കത്തും.</td></tr>
+        <tr><td><span class="ui">Ripple</span></td><td>ഓരോ ബീറ്റും നിരയിലൂടെ ഓടും.</td></tr>
+        <tr><td><span class="ui">Next on a hit</span></td><td>ഓരോ ബീറ്റിലും അടുത്ത ലൈറ്റ് കത്തും.</td></tr>
+        <tr><td><span class="ui">Bass · mid · high</span></td><td>നിരയെ ബാസ്, മിഡ്, ഹൈ എന്നിങ്ങനെ പങ്കിടും.</td></tr>
+        <tr><td><span class="ui">Left and right</span></td><td>ഇടത് ലൈറ്റുകൾ ഇടത് ചാനലും വലത് ലൈറ്റുകൾ വലത് ചാനലും കേൾക്കും.</td></tr>
+        <tr><td><span class="ui">Colour by sound</span></td><td>ശബ്ദത്തിനനുസരിച്ച് നിറം മാറും.</td></tr>
+        <tr><td><span class="ui">Heads rise</span></td><td>ശബ്ദം കൂടുമ്പോൾ മൂവിങ് ഹെഡുകൾ ഉയരും.</td></tr>
+      </table></div>
+      <div class="tip"><p>ലേസറുകൾ ഒരിക്കലും Sound map പിന്തുടരില്ല.</p></div>
+    </section>
+
     <section id="program">
-      <h2><span class="n">08</span>സ്വന്തം ലുക്കുകൾ ഉണ്ടാക്കാം (Program)</h2>
+      <h2><span class="n">09</span>സ്വന്തം ലുക്കുകൾ ഉണ്ടാക്കാം (Program)</h2>
       <figure><img src="img/program.webp" width="1600" height="817" alt="Program: ഇടത്ത് കൈകൊണ്ട് നിയന്ത്രിക്കാൻ, നടുവിൽ playback, വലത്ത് 83 ഇഫക്റ്റുകൾ." loading="lazy" decoding="async"><figcaption>Program: ഇടത്ത് കൈകൊണ്ട് നിയന്ത്രിക്കാൻ, നടുവിൽ playback, വലത്ത് 83 ഇഫക്റ്റുകൾ.</figcaption></figure>
       <h3>ലൈറ്റുകൾ കൈകൊണ്ട് നിയന്ത്രിക്കാം</h3>
       <p>സ്റ്റേജിലോ Patch പേജിലോ ലൈറ്റുകൾ തിരഞ്ഞെടുക്കുക. പിന്നെ നിറം തിരഞ്ഞെടുക്കാം, <span class="ui">Intensity</span> നീക്കാം, അല്ലെങ്കിൽ പൊട്ട് വലിച്ച് ഹെഡുകളുടെ ദിശ മാറ്റാം. താഴെ ഓരോ ചാനലിനും സ്ലൈഡർ ഉണ്ട്. <span class="ui">Let go</span> അമർത്തിയാൽ അവ ഷോയിലേക്ക് മടങ്ങും.</p>
+      <p><span class="ui">FAN OUT</span> തിരഞ്ഞെടുത്ത ലൈറ്റുകളെ ഒരുപോലെയാക്കാതെ വിടർത്തി വയ്ക്കും: പാൻ, ടിൽറ്റ്, തെളിച്ചം, നിറം എന്നിവ ഇടത്തുനിന്ന് വലത്തോട്ടോ നടുവിൽ നിന്ന് പുറത്തേക്കോ. <span class="ui">Locate</span>-ന് അടുത്തുള്ള അമ്പടയാളങ്ങൾ തിരഞ്ഞെടുത്ത ലൈറ്റുകളിലൂടെ ഒന്നൊന്നായി പോകും.</p>
       <h3>ഇഫക്റ്റുകളിൽ നിന്ന് playback ഉണ്ടാക്കാം</h3>
       <ol class="steps">
         <li><span class="ui">Playbacks</span> എന്നതിൽ <span class="ui">New</span> അമർത്തി എന്തിൽ തുടങ്ങണമെന്ന് തിരഞ്ഞെടുക്കുക.</li>
@@ -327,7 +366,7 @@
     </section>
 
     <section id="perform">
-      <h2><span class="n">09</span>ഷോ നടത്താം (Live)</h2>
+      <h2><span class="n">10</span>ഷോ നടത്താം (Live)</h2>
       <figure><img src="img/live-close.webp" width="1230" height="816" alt="പാട്ടുകളും Live Audio-യും, പാഡുകളും ഫേഡറുകളും, ക്യൂ സ്റ്റാക്കും." loading="lazy" decoding="async"><figcaption>പാട്ടുകളും Live Audio-യും, പാഡുകളും ഫേഡറുകളും, ക്യൂ സ്റ്റാക്കും.</figcaption></figure>
       <ul>
         <li><span class="ui">Execute</span>: playback തുടങ്ങാൻ പാഡിൽ ക്ലിക്ക് ചെയ്യുക, നിർത്താൻ വീണ്ടും ക്ലിക്ക് ചെയ്യുക. 1 മുതൽ 4 വരെ പേജുകളിൽ കൂടുതൽ പാഡുകളുണ്ട്.</li>
@@ -335,16 +374,18 @@
         <li><span class="ui">GO</span> അല്ലെങ്കിൽ <kbd>G</kbd>: അടുത്ത ക്യൂ. <span class="ui">BACK</span> മുമ്പത്തേതിലേക്ക്, <span class="ui">Release</span> അത് ഫേഡ് ഔട്ട് ചെയ്യും.</li>
         <li><span class="ui">Release all</span> എല്ലാ playback-കളും നിർത്തും. <span class="ui">Blackout</span> അല്ലെങ്കിൽ <kbd>Ctrl+B</kbd> എല്ലാം ഉടൻ ഇരുട്ടാക്കും.</li>
       </ul>
+      <h3>ലൈറ്റുകൾ നേരിട്ട് ഏറ്റെടുക്കാം</h3>
+      <p><span class="ui">STROBE</span>, <span class="ui">WHITE</span>, <span class="ui">FREEZE</span> എന്നിവ ഷോ എന്തു ചെയ്യുകയാണെങ്കിലും എല്ലാ ലൈറ്റുകളിലും ഒരുമിച്ച് പ്രവർത്തിക്കും. ബട്ടണോ അതിന്റെ കീയോ (<kbd>Z</kbd>, <kbd>X</kbd>, <kbd>C</kbd>) അമർത്തിപ്പിടിക്കുന്നതുവരെ ഇത് പ്രവർത്തിക്കും. അടുത്തുള്ള ഒരു നിറം തിരഞ്ഞെടുത്താൽ കത്തുന്ന എല്ലാ ലൈറ്റും ആ നിറമാകും; <span class="ui">Show's own</span> അമർത്തിയാൽ പഴയ നിറങ്ങൾ തിരികെ വരും. ലേസറുകളെ ഇത് ബാധിക്കില്ല.</p>
     </section>
 
     <section id="channels">
-      <h2><span class="n">10</span>നേരിട്ട് ചാനലുകൾ (Channels)</h2>
+      <h2><span class="n">11</span>നേരിട്ട് ചാനലുകൾ (Channels)</h2>
       <p>ഓരോ യൂണിവേഴ്സിലെയും 512 ചാനലുകൾക്കും Channels പേജിൽ ഫേഡർ ഉണ്ട്. ലൈറ്റ് ടെസ്റ്റ് ചെയ്യാനും ഒരു ചാനൽ എന്തു ചെയ്യുന്നു എന്നറിയാനും ഇത് ഉപയോഗിക്കാം. ഉയർത്തിയ ചാനൽ <span class="ui">Clear all</span> അമർത്തുന്നതുവരെ ഷോയ്ക്ക് മുകളിൽ നിൽക്കും.</p>
       <figure><img src="img/channels.webp" width="1600" height="817" alt="ഉയർത്തിയ ചാനലുകൾ മഞ്ഞനിറത്തിൽ കാണാം." loading="lazy" decoding="async"><figcaption>ഉയർത്തിയ ചാനലുകൾ മഞ്ഞനിറത്തിൽ കാണാം.</figcaption></figure>
     </section>
 
     <section id="midi">
-      <h2><span class="n">11</span>MIDI കൺട്രോളർ ഉപയോഗിക്കാം</h2>
+      <h2><span class="n">12</span>MIDI കൺട്രോളർ ഉപയോഗിക്കാം</h2>
       <ol class="steps">
         <li>കൺട്രോളർ കണക്ട് ചെയ്ത് മുകളിലെ <span class="ui">MIDI</span> അമർത്തി <span class="ui">Use MIDI</span> ഓൺ ചെയ്യുക.</li>
         <li><span class="ui">Learn on the screens</span> അമർത്തുക. നിയന്ത്രിക്കാവുന്നതെല്ലാം പർപ്പിൾ നിറമാകും.</li>
@@ -356,7 +397,7 @@
     </section>
 
     <section id="files">
-      <h2><span class="n">12</span>സേവ് ചെയ്യൽ, തുറക്കൽ, ക്രമീകരണങ്ങൾ</h2>
+      <h2><span class="n">13</span>സേവ് ചെയ്യൽ, തുറക്കൽ, ക്രമീകരണങ്ങൾ</h2>
       <p>ഷോ .wlshow ഫയലായി സേവ് ചെയ്യാൻ <kbd>Ctrl+S</kbd> അമർത്തുക. ലൈറ്റുകൾ, playback, ക്യൂ, ടൈംലൈൻ, ആവശ്യമായ പ്രൊഫൈലുകൾ എന്നിവ അതിലുണ്ട്. പാട്ടുകളുടെ ഫയലുകൾ അതിൽ ഇല്ല; മറ്റൊരു PC-യിലേക്ക് മാറുമ്പോൾ അവയും കോപ്പി ചെയ്യുക.</p>
       <figure class="narrow"><img src="img/file-menu.webp" width="1000" height="560" alt="File മെനു. New show with this rig ലൈറ്റുകൾ നിലനിർത്തി പുതിയ ഷോ തുടങ്ങും." loading="lazy" decoding="async"><figcaption>File മെനു. <span class="ui">New show with this rig</span> ലൈറ്റുകൾ നിലനിർത്തി പുതിയ ഷോ തുടങ്ങും.</figcaption></figure>
       <div class="tip"><p>ഏതാനും സെക്കൻഡ് കൂടുമ്പോൾ ആപ്പ് തനിയെ നിങ്ങളുടെ വർക്ക് സൂക്ഷിക്കുന്നു. PC ഓഫ് ആയാലും അടുത്ത തവണ തുറക്കുമ്പോൾ ഷോ തിരികെ കിട്ടും.</p></div>
@@ -365,13 +406,16 @@
     </section>
 
     <section id="keys">
-      <h2><span class="n">13</span>കീബോർഡ് ഷോർട്ട്കട്ടുകൾ</h2>
+      <h2><span class="n">14</span>കീബോർഡ് ഷോർട്ട്കട്ടുകൾ</h2>
       <div class="table-wrap"><table class="table"><tr><th>കീ</th><th>എന്തു ചെയ്യും</th></tr>
         <tr><td><kbd>Space</kbd></td><td>പാട്ട് പ്ലേ / പോസ്</td></tr>
         <tr><td><kbd>Ctrl+B</kbd></td><td>Blackout ഓൺ / ഓഫ്</td></tr>
         <tr><td><kbd>Ctrl+L</kbd></td><td>Live Audio ഓൺ / ഓഫ്</td></tr>
         <tr><td><kbd>T</kbd></td><td>ടെമ്പോ ടാപ്പ് ചെയ്യാൻ (Live Audio)</td></tr>
         <tr><td><kbd>G</kbd></td><td>അടുത്ത ക്യൂ (Live പേജ്)</td></tr>
+        <tr><td><kbd>1</kbd> – <kbd>9</kbd>, <kbd>0</kbd></td><td>Live പേജ്: ആദ്യത്തെ പത്ത് പാഡുകൾ ഓൺ / ഓഫ്; <kbd>Shift</kbd> കൂടെ അമർത്തിയാൽ പിടിച്ചിരിക്കുമ്പോൾ മാത്രം</td></tr>
+        <tr><td><kbd>Z</kbd> / <kbd>X</kbd> / <kbd>C</kbd></td><td>Live പേജിൽ അമർത്തിപ്പിടിക്കുമ്പോൾ: സ്ട്രോബ്, വെള്ള, ഫ്രീസ്</td></tr>
+        <tr><td><kbd>,</kbd> / <kbd>.</kbd></td><td>തിരഞ്ഞെടുത്തവയിൽ മുമ്പത്തെ / അടുത്ത ലൈറ്റ്</td></tr>
         <tr><td><kbd>Ctrl+1</kbd> – <kbd>Ctrl+6</kbd></td><td>Patch, Program, Timeline, Live, Channels, Output</td></tr>
         <tr><td><kbd>Ctrl+K</kbd></td><td>തിരയുക (Search)</td></tr>
         <tr><td><kbd>Ctrl+S</kbd> / <kbd>Ctrl+O</kbd> / <kbd>Ctrl+N</kbd></td><td>സേവ്, തുറക്കുക, പുതിയ ഷോ</td></tr>
@@ -382,7 +426,7 @@
     </section>
 
     <section id="help">
-      <h2><span class="n">14</span>എന്തെങ്കിലും ശരിയല്ലെങ്കിൽ</h2>
+      <h2><span class="n">15</span>എന്തെങ്കിലും ശരിയല്ലെങ്കിൽ</h2>
       <div class="table-wrap"><table class="table"><tr><th>പ്രശ്നം</th><th>ഇത് ചെയ്തു നോക്കുക</th></tr>
         <tr><td>ലൈറ്റുകൾ ഒന്നും കത്തുന്നില്ല</td><td>ബട്ടണിൽ <span class="ui">DMX ON</span> ആണോ, <span class="ui">Blackout</span> ഓഫ് ആണോ, <span class="ui">MASTER</span> ഉയർത്തിയിട്ടുണ്ടോ എന്ന് നോക്കുക. പിന്നെ Output പേജിലെ ഉപകരണം പരിശോധിക്കുക.</td></tr>
         <tr><td>ഒരു ലൈറ്റ് തെറ്റായി പ്രവർത്തിക്കുന്നു</td><td>ലൈറ്റിലെ അഡ്രസോ ചാനൽ മോഡോ ആപ്പിലേതുമായി ചേരുന്നില്ല. ലൈറ്റിന്റെ ഡിസ്പ്ലേ Patch പേജുമായും, മാനുവൽ പ്രൊഫൈലുമായും ഒത്തുനോക്കുക.</td></tr>
