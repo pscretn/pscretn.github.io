@@ -58,11 +58,11 @@
     },
     /* WaveLink DMX 2.0: the form follows the stock number in javascript/stock.js */
     wavelink: function () {
-      var n = window.STOCK_WL2 || 0, pre = 'Pre-order with ₹2,000 (₹3,000 before shipping)';
+      var n = window.STOCK_WL2 || 0, pre = 'Pre-order from the next batch';
       return {
         title: n ? 'Order WaveLink DMX 2.0' : 'Pre-order WaveLink DMX 2.0',
-        intro: n ? 'In stock: ' + n + ' left. Pre-release, ₹5,000. Or pre-order with ₹2,000 now and the remaining ₹3,000 before it ships. We message you on WhatsApp to confirm and take payment.'
-                 : 'Out of stock right now, back soon. Until then we’re taking pre-orders: ₹2,000 now and the remaining ₹3,000 before it ships (₹5,000 in all). We message you on WhatsApp to confirm and take payment.',
+        intro: n ? 'In stock: ' + n + ' left. Pre-release, ₹5,000. Or pre-order one from the next batch. We message you on WhatsApp to confirm and take payment.'
+                 : 'Out of stock right now, back soon. Until then we’re taking pre-orders for the next batch, at ₹5,000. We message you on WhatsApp to confirm.',
         subject: n ? 'WaveLink DMX 2.0 order' : 'WaveLink DMX 2.0 pre-order',
         lead: n ? "Hi TrilitLabs, I'd like the WaveLink DMX 2.0 pre-release." : "Hi TrilitLabs, I'd like to pre-order WaveLink DMX 2.0.",
         follow: { url: 'https://www.instagram.com/trilitlabs/', text: 'Just looking for details? Follow TrilitLabs on Instagram' },

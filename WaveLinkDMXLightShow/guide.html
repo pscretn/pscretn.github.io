@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to use WaveLink DMX LightShow</title>
+<meta name="description" content="A step-by-step guide to WaveLink DMX LightShow for Windows: patching fixtures, connecting DMX, shows built from songs, Live Audio, cues, MIDI and more.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="../images/wavelink_lightshow_icon.webp">
+<link rel="alternate" hreflang="en" href="https://pscretn.com/WaveLinkDMXLightShow/guide.html">
+<link rel="alternate" hreflang="ml" href="https://pscretn.com/WaveLinkDMXLightShow/guide-ml.html">
+<link rel="alternate" hreflang="hi" href="https://pscretn.com/WaveLinkDMXLightShow/guide-hi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050608; --raised: #0D1117; --raised-2: #121821;
+    --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
+    --white: #F2F4F6; --muted: #8D97A3; --amber: #F5AA1F; --mint: #1CC6C6; --blue: #1C93DD;
+    --tri: linear-gradient(90deg, #F5AA1F, #1CC6C6 50%, #1C93DD);
+    --sans: "Inter Tight", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+  body {
+    margin: 0; color: var(--white); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background:
+      radial-gradient(60rem 30rem at 85% -5%, rgba(245,170,31,.12), transparent 60%),
+      radial-gradient(50rem 28rem at -10% 40%, rgba(28,198,198,.08), transparent 60%),
+      var(--bg);
+  }
+  a { color: var(--mint); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+  ::selection { background: var(--amber); color: var(--bg); }
+
+  .top { border-bottom: 1px solid var(--line); }
+  .top .in { width: min(1240px, 100%); margin: 0 auto; padding: 1rem 16px; display: flex; align-items: center; gap: 1rem; }
+  .top img { width: 40px; height: 40px; border-radius: 10px; }
+  .top b { font-weight: 800; letter-spacing: -.01em; }
+  .top small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+  .top .back { margin-left: auto; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 520px) { .top .back span { display: none; } }
+
+  .layout { width: min(1240px, 100%); margin: 0 auto; padding: 0 16px 5rem; display: grid; grid-template-columns: 1fr; gap: 3rem; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 250px minmax(0, 1fr); } }
+
+  nav.toc { display: none; }
+  @media (min-width: 1000px) {
+    nav.toc { display: block; position: sticky; top: 1.5rem; align-self: start; padding-top: 3rem; max-height: calc(100vh - 3rem); overflow: auto; }
+  }
+  nav.toc p { margin: 0 0 .6rem; color: var(--muted); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  nav.toc a { display: block; color: var(--muted); padding: .28rem 0 .28rem .8rem; border-left: 2px solid var(--line); font-size: .95rem; }
+  nav.toc a:hover { color: var(--white); border-left-color: var(--amber); text-decoration: none; }
+
+  header.hero { padding: 3.5rem 0 1rem; }
+  .kicker { color: var(--amber); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.03em; margin: .4rem 0 1rem; font-weight: 800; }
+  .lede { color: #C9D0D8; font-size: 1.2rem; max-width: 46rem; margin: 0; }
+  .bar { height: 3px; width: 120px; background: var(--tri); border-radius: 3px; margin: 1.6rem 0 0; }
+
+  .mobile-toc { margin: 1.5rem 0 0; padding: 1rem 1.2rem; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; }
+  .mobile-toc summary { cursor: pointer; font-weight: 700; }
+  .mobile-toc a { display: inline-block; margin: .35rem .9rem 0 0; font-size: .95rem; }
+  @media (min-width: 1000px) { .mobile-toc { display: none; } }
+
+  section { padding-top: 3rem; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; margin: 0 0 .8rem; font-weight: 800; display: flex; align-items: baseline; gap: .7rem; }
+  h2 .n { font-size: .9rem; color: var(--amber); font-weight: 700; font-family: var(--mono); }
+  h3 { font-size: 1.15rem; margin: 1.8rem 0 .4rem; font-weight: 700; }
+  p { margin: .6rem 0; color: #D3D9E0; }
+  ul, ol { padding-left: 1.3rem; margin: .5rem 0; color: #D3D9E0; }
+  li { margin: .3rem 0; }
+  b, strong { color: var(--white); font-weight: 700; }
+  .ui { display: inline-block; padding: .05rem .45rem; border-radius: 6px; background: var(--raised-2); border: 1px solid var(--line-2); font-size: .92em; font-weight: 600; color: var(--white); white-space: nowrap; }
+  kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: .05rem .4rem; border-radius: 6px; background: #1A212C; border: 1px solid var(--line-2); border-bottom-width: 2px; font: 600 .85em var(--mono); color: var(--white); }
+
+  figure { margin: 1.4rem 0; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  figcaption { padding: .7rem 1rem; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: .7rem 0 .7rem 3rem; border-bottom: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: .7rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(245,170,31,.14); color: var(--amber); font-weight: 800; font-size: .95rem; }
+
+  .tip { margin: 1.2rem 0; padding: .9rem 1.1rem; border-radius: 12px; background: rgba(28,198,198,.07); border: 1px solid rgba(28,198,198,.28); }
+  .tip.warm { background: rgba(245,170,31,.07); border-color: rgba(245,170,31,.3); }
+  .tip p { margin: .2rem 0; }
+  .tip b:first-child { color: var(--mint); }
+  .tip.warm b:first-child { color: var(--amber); }
+
+  .grid2 { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; }
+  .card h4 { margin: 0 0 .3rem; font-size: 1rem; }
+  .card p { margin: 0; font-size: .97rem; color: #C3CAD3; }
+
+  .table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .97rem; }
+  .table-wrap { overflow-x: auto; }
+  .table th, .table td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table th { color: var(--muted); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .table td:first-child { white-space: nowrap; }
+
+  .cta { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.4rem; padding: .85rem 1.3rem; border-radius: 12px; background: var(--amber); color: #0B0D10; font-weight: 800; }
+  .cta:hover { text-decoration: none; filter: brightness(1.08); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  footer .in { width: min(1240px, 100%); margin: 0 auto; padding: 1.5rem 16px 2.5rem; }
+
+  .langs { display: flex; gap: .4rem; margin-left: auto; }
+  .langs a { padding: .3rem .7rem; border-radius: 99px; border: 1px solid var(--line-2); color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .langs a:hover { color: var(--white); text-decoration: none; }
+  .langs a[aria-current] { background: var(--mint); border-color: var(--mint); color: #06100F; font-weight: 700; }
+  .top .back { margin-left: 0; }
+  @media (max-width: 640px) { .top .in { flex-wrap: wrap; } .langs { order: 3; margin-left: 0; width: 100%; } .top .back { margin-left: auto; } }
+  .layout > * { min-width: 0; }
+  @media (max-width: 999px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui { white-space: normal; } .table td:first-child { white-space: normal; } .table th, .table td { padding: .55rem .5rem; } }
+  figure.narrow { max-width: 760px; }
+  figure.small { max-width: 560px; }
+  html[lang=ml] h1, html[lang=hi] h1 { line-height: 1.25; letter-spacing: 0; font-size: clamp(1.7rem, 4.2vw, 2.7rem); }
+  html[lang=ml] h2, html[lang=hi] h2 { letter-spacing: 0; line-height: 1.35; }
+  html[lang=ml] body, html[lang=hi] body { line-height: 1.8; }
+  html[lang=ml] .kicker, html[lang=hi] .kicker, html[lang=ml] .table th, html[lang=hi] .table th, html[lang=ml] nav.toc p, html[lang=hi] nav.toc p, html[lang=ml] .top small, html[lang=hi] .top small { letter-spacing: 0; text-transform: none; }
+  @media print {
+    :root { --bg: #fff; --raised: #fff; --raised-2: #f2f4f6; --line: #d5dae0; --line-2: #b9c1ca; --white: #10151b; --muted: #55606c; --mint: #0b7f7f; --amber: #a86b00; }
+    body { background: #fff; } p, ul, ol, .lede, .card p { color: #222a33; } kbd { background: #f2f4f6; }
+    .top, nav.toc, .mobile-toc, .cta { display: none; } .layout { display: block; } figure, .steps li, tr, .tip { break-inside: avoid; } h2, h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <img src="../images/wavelink_lightshow_icon.webp" alt="" width="40" height="40">
+    <div><b>WaveLink DMX LightShow</b><small>The guide</small></div>
+    <nav class="langs" aria-label="Language"><a href="guide.html" lang="en" hreflang="en" aria-current="page">English</a><a href="guide-ml.html" lang="ml" hreflang="ml">മലയാളം</a><a href="guide-hi.html" lang="hi" hreflang="hi">हिन्दी</a></nav>
+    <a class="back" href="../trilitlabs.html#software" aria-label="Back to TrilitLabs">&larr; <span>Back to TrilitLabs</span></a>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <p>Contents</p>
+    <a href="#install">Install and start</a>
+    <a href="#screen">Know the screen</a>
+    <a href="#profiles">Fixture profiles</a>
+    <a href="#patch">Add your lights (Patch)</a>
+    <a href="#output">Connect the real lights (Output)</a>
+    <a href="#songs">A show from a song (Timeline)</a>
+    <a href="#liveaudio">Follow any music (Live Audio)</a>
+    <a href="#program">Make your own looks (Program)</a>
+    <a href="#perform">Run the show (Live)</a>
+    <a href="#channels">Raw channels (Channels)</a>
+    <a href="#midi">Use a MIDI controller</a>
+    <a href="#files">Save, open and settings</a>
+    <a href="#keys">Keyboard shortcuts</a>
+    <a href="#help">If something is wrong</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="kicker">Guide · version 1.0.1</div>
+      <h1>How to use WaveLink DMX LightShow</h1>
+      <p class="lede">From the first fixture to a full show, with a picture for every step. You can try all of it without any lights: the 3D stage shows what the rig would do.</p>
+      <a class="cta" href="https://github.com/pscretn/wavelink-dmx-lightshow/releases/latest/download/WaveLink-DMX-LightShow-Setup.exe">Download for Windows</a>
+      <div class="bar"></div>
+      <details class="mobile-toc"><summary>Contents</summary>
+    <a href="#install">Install and start</a>
+    <a href="#screen">Know the screen</a>
+    <a href="#profiles">Fixture profiles</a>
+    <a href="#patch">Add your lights (Patch)</a>
+    <a href="#output">Connect the real lights (Output)</a>
+    <a href="#songs">A show from a song (Timeline)</a>
+    <a href="#liveaudio">Follow any music (Live Audio)</a>
+    <a href="#program">Make your own looks (Program)</a>
+    <a href="#perform">Run the show (Live)</a>
+    <a href="#channels">Raw channels (Channels)</a>
+    <a href="#midi">Use a MIDI controller</a>
+    <a href="#files">Save, open and settings</a>
+    <a href="#keys">Keyboard shortcuts</a>
+    <a href="#help">If something is wrong</a>
+      </details>
+    </header>
+
+    <section id="install">
+      <h2><span class="n">01</span>Install and start</h2>
+      <p>WaveLink DMX LightShow is free and runs on 64-bit Windows 10 and 11.</p>
+      <ol class="steps">
+        <li>Download the installer and open it.</li>
+        <li>If Windows says “Windows protected your PC”, click <span class="ui">More info</span>, then <span class="ui">Run anyway</span>. It says so because the installer is not signed yet.</li>
+        <li>Follow the steps, then start the app from the Start menu.</li>
+      </ol>
+      <figure class="small"><img src="img/loading.webp" width="1200" height="660" alt="The loading screen, while the app starts." loading="lazy" decoding="async"><figcaption>The loading screen, while the app starts.</figcaption></figure>
+    </section>
+
+    <section id="screen">
+      <h2><span class="n">02</span>Know the screen</h2>
+      <figure><img src="img/live.webp" width="1600" height="817" alt="The Live page. The bar on top, the stage on the right and the song bar at the bottom stay the same on every page." loading="lazy" decoding="async"><figcaption>The Live page. The bar on top, the stage on the right and the song bar at the bottom stay the same on every page.</figcaption></figure>
+      <ul>
+        <li><span class="ui">Create</span> is for making the show: Patch, Program and Timeline. <span class="ui">Perform</span> is for running it: Live and Channels. Output is in both.</li>
+        <li><span class="ui">DMX OFF</span> / <span class="ui">DMX ON</span> decides whether anything is sent to the real lights. It is off every time you start.</li>
+        <li><span class="ui">Blackout</span> makes everything dark until you press it again (<kbd>Ctrl+B</kbd>).</li>
+        <li><span class="ui">MASTER</span> sets the brightness of the whole rig.</li>
+        <li><span class="ui">Search</span> (<kbd>Ctrl+K</kbd>) finds any page or action by name.</li>
+      </ul>
+      <figure class="narrow"><img src="img/search.webp" width="780" height="620" alt="Search: type a few letters and press Enter." loading="lazy" decoding="async"><figcaption>Search: type a few letters and press Enter.</figcaption></figure>
+    </section>
+
+    <section id="profiles">
+      <h2><span class="n">03</span>Fixture profiles</h2>
+      <p>A profile tells the app what each DMX channel of a light does. The app comes with generic profiles for dimmers, strobes, LED pars and moving heads. Click <span class="ui">Fixture profiles…</span> on the Patch page to see them.</p>
+      <figure class="narrow"><img src="img/profiles-generic.webp" width="1160" height="820" alt="The generic profiles, with each channel of the one picked." loading="lazy" decoding="async"><figcaption>The generic profiles, with each channel of the one picked.</figcaption></figure>
+      <ol class="steps">
+        <li>Open your light’s manual and find its DMX channel chart.</li>
+        <li>Pick the generic profile whose channels are in the same order. Set the light itself to the same channel mode.</li>
+        <li>If none matches, click <span class="ui">Import…</span> and choose a JSON profile or an Avolites R20 chart for your light.</li>
+      </ol>
+      <div class="tip"><p>You can make an R20 file for your light with the free <a href="../trilitlabs.html#generator">Personality Generator</a> on our site.</p></div>
+      <p><span class="ui">From its chart</span> holds the finer details, such as how far the head turns and the DMX value of each gobo.</p>
+      <figure class="narrow"><img src="img/profiles-figures.webp" width="1160" height="820" alt="From its chart: pan and tilt ranges, speeds, wheels and the highest strobe value." loading="lazy" decoding="async"><figcaption>From its chart: pan and tilt ranges, speeds, wheels and the highest strobe value.</figcaption></figure>
+    </section>
+
+    <section id="patch">
+      <h2><span class="n">04</span>Add your lights (Patch)</h2>
+      <figure><img src="img/patch-empty.webp" width="1600" height="817" alt="The Patch page on the first start." loading="lazy" decoding="async"><figcaption>The Patch page on the first start.</figcaption></figure>
+      <ol class="steps">
+        <li>Open <span class="ui">Patch</span> and pick a profile from the list.</li>
+        <li>Type the <span class="ui">Address</span>: the DMX start address set on the light. 37 means channel 37; 2.037 means channel 37 of universe 2.</li>
+        <li>Set <span class="ui">Quantity</span> if you have several of the same light, then click <span class="ui">Patch</span>. They get addresses one after the other.</li>
+        <li>Set the same address on each real light.</li>
+      </ol>
+      <figure><img src="img/patch-rig.webp" width="1600" height="817" alt="A small rig made from generic profiles: four spots, four washes and six pars. The map shows the channels in use." loading="lazy" decoding="async"><figcaption>A small rig made from generic profiles: four spots, four washes and six pars. The map shows the channels in use.</figcaption></figure>
+      <ul>
+        <li>Double-click a name or address to change it.</li>
+        <li>If two lights share channels they turn red. Click <span class="ui">Fix</span> to move one to a free address.</li>
+        <li>Select lights and click <span class="ui">Group</span> to use them together later.</li>
+        <li><span class="ui">Locate</span> at the bottom turns the selected lights on at full, so you can see which is which.</li>
+      </ul>
+      <h3>Put them where they really are</h3>
+      <p>Click <span class="ui">Plan</span> above the stage and drag each light into place. Then open <span class="ui">Placement</span> to set the height, whether it stands <span class="ui">On the floor</span> or is <span class="ui">Hung</span>, and which way it faces.</p>
+      <figure><img src="img/stage-plan.webp" width="1600" height="817" alt="The stage from above (Plan)." loading="lazy" decoding="async"><figcaption>The stage from above (Plan).</figcaption></figure>
+      <figure><img src="img/placement.webp" width="1600" height="817" alt="Placement: height, direction, and which parts of the light the shows may use." loading="lazy" decoding="async"><figcaption>Placement: height, direction, and which parts of the light the shows may use.</figcaption></figure>
+      <div class="tip"><p>If a hung head moves the wrong way, switch on <span class="ui">Pan</span> or <span class="ui">Tilt</span> under <span class="ui">Turn round</span>. In 3D, drag to turn the view, drag with the right button to slide it, and use the wheel to come closer.</p></div>
+    </section>
+
+    <section id="output">
+      <h2><span class="n">05</span>Connect the real lights (Output)</h2>
+      <figure><img src="img/output.webp" width="1600" height="817" alt="The Output page: pick how the PC reaches your lights." loading="lazy" decoding="async"><figcaption>The Output page: pick how the PC reaches your lights.</figcaption></figure>
+      <div class="table-wrap"><table class="table"><tr><th>Choose</th><th>When</th></tr>
+        <tr><td><span class="ui">WaveLink DMX controller · Wi-Fi</span></td><td>You have a WaveLink DMX controller. Join its Wi-Fi with the PC (its address is then 192.168.4.1), or have both on the same network.</td></tr>
+        <tr><td><span class="ui">WaveLink DMX controller · USB</span></td><td>The controller is on a USB cable. It is found by itself.</td></tr>
+        <tr><td><span class="ui">Art-Net</span></td><td>You have any Art-Net node on your network.</td></tr>
+        <tr><td><span class="ui">USB DMX interface</span></td><td>You have an Enttec DMX USB Pro, DMXking ultraDMX or a compatible interface.</td></tr>
+      </table></div>
+      <ol class="steps">
+        <li>Pick your device. For Wi-Fi or Art-Net, click <span class="ui">Find nodes</span> and then <span class="ui">Use</span> beside yours, or type its IP address.</li>
+        <li>If Windows Firewall asks, allow the app on private networks.</li>
+        <li>Click <span class="ui">DMX OFF</span> in the top bar. It becomes <span class="ui">DMX ON</span>, and the lights follow the app.</li>
+      </ol>
+      <div class="tip warm"><p>Before you switch DMX on, make sure nobody is standing close to a moving head and no laser points at people.</p></div>
+      <p>Universes 2 to 8 go out over Art-Net. Set where each goes under <span class="ui">Universes 2 and up</span>.</p>
+    </section>
+
+    <section id="songs">
+      <h2><span class="n">06</span>A show from a song (Timeline)</h2>
+      <p>Add a song and the app finds its tempo, beats, sections and drops, then builds a light show for it. The lights need to be patched first.</p>
+      <figure><img src="img/timeline.webp" width="1600" height="817" alt="A finished show: the sections and the music on top, and a block for every look below." loading="lazy" decoding="async"><figcaption>A finished show: the sections and the music on top, and a block for every look below.</figcaption></figure>
+      <ol class="steps">
+        <li>Open <span class="ui">Timeline</span> and click <span class="ui">Add songs…</span>, or drop the files on the Songs list. MP3, WAV, FLAC, M4A, OGG and more work.</li>
+        <li>Wait a moment while the song is read. Its show appears by itself. Click <span class="ui">Script this song</span> to build it again.</li>
+        <li>Press <kbd>Space</kbd> to play. With <span class="ui">Auto next</span> on, the next song starts by itself.</li>
+      </ol>
+      <h3>Change the style</h3>
+      <p><span class="ui">Look…</span> sets the style, pace and colours of built shows, and what the other lights do while a laser fires. <span class="ui">Moving heads…</span> picks the colours, movements, speed and size of the heads.</p>
+      <figure class="narrow"><img src="img/look.webp" width="830" height="880" alt="Look: how built shows and the live auto show behave." loading="lazy" decoding="async"><figcaption>Look: how built shows and the live auto show behave.</figcaption></figure>
+      <figure class="narrow"><img src="img/heads.webp" width="779" height="650" alt="Moving heads: colours, movements and effects." loading="lazy" decoding="async"><figcaption>Moving heads: colours, movements and effects.</figcaption></figure>
+      <h3>Edit the show yourself</h3>
+      <figure><img src="img/timeline-edit.webp" width="1600" height="817" alt="A block picked: its start, length, fades and level are on the right." loading="lazy" decoding="async"><figcaption>A block picked: its start, length, fades and level are on the right.</figcaption></figure>
+      <ul>
+        <li>Double-click a track to add a block, or drag a playback onto it.</li>
+        <li>Drag a block to move it, its ends to resize it, and its top corners to fade it.</li>
+        <li><span class="ui">Bar</span> or <span class="ui">Beat</span> makes blocks land on the music. <span class="ui">M</span> mutes a track and <span class="ui">S</span> plays it alone.</li>
+        <li>Made a mistake? <kbd>Ctrl+Z</kbd> takes it back.</li>
+        <li>The red record button writes the playbacks you run and the faders you move onto the timeline while the song plays.</li>
+      </ul>
+      <div class="tip"><p>If the tempo is wrong by half or double, click <span class="ui">TEMPO</span> in the top bar and choose <span class="ui">Half the tempo</span> or <span class="ui">Double the tempo</span>.</p></div>
+    </section>
+
+    <section id="liveaudio">
+      <h2><span class="n">07</span>Follow any music (Live Audio)</h2>
+      <p>Live Audio listens to whatever is playing and runs the lights by itself: a DJ set, YouTube, Spotify, or a band through the microphone. Nothing is recorded.</p>
+      <figure><img src="img/live-audio.webp" width="1600" height="817" alt="Live Audio on: the energy it hears is on the left, the live tempo in the top bar." loading="lazy" decoding="async"><figcaption>Live Audio on: the energy it hears is on the left, the live tempo in the top bar.</figcaption></figure>
+      <ol class="steps">
+        <li>Play your music, then click <span class="ui">Live Audio</span> at the bottom right, or press <kbd>Ctrl+L</kbd>.</li>
+        <li>On the Live page, click <span class="ui">All PC audio</span> to choose what it hears: everything, chosen apps only, or the microphone.</li>
+        <li>Keep <span class="ui">Auto show</span> on to let it run the rig. <span class="ui">Energy drives the rig</span> makes calm music dimmer and slower.</li>
+        <li>If the beat is off, press <kbd>T</kbd> along with the music a few times.</li>
+      </ol>
+      <figure class="small"><img src="img/source.webp" width="728" height="550" alt="What to hear." loading="lazy" decoding="async"><figcaption>What to hear.</figcaption></figure>
+      <div class="tip"><p>rekordbox plays straight to its controller, so Windows cannot hear it. In rekordbox, open Preferences, Audio and switch on PC MASTER OUT.</p></div>
+      <p><span class="ui">Triggers…</span> runs a playback from one part of the sound, such as the bass. Click <span class="ui">Add trigger</span>, pick the part it listens to, then add the playbacks it should run.</p>
+      <figure class="narrow"><img src="img/triggers.webp" width="1030" height="876" alt="Audio triggers: each listens to part of the sound." loading="lazy" decoding="async"><figcaption>Audio triggers: each listens to part of the sound.</figcaption></figure>
+    </section>
+
+    <section id="program">
+      <h2><span class="n">08</span>Make your own looks (Program)</h2>
+      <figure><img src="img/program.webp" width="1600" height="817" alt="Program: by hand on the left, the playback in the middle, 83 effects on the right." loading="lazy" decoding="async"><figcaption>Program: by hand on the left, the playback in the middle, 83 effects on the right.</figcaption></figure>
+      <h3>Control lights by hand</h3>
+      <p>Select lights on the stage or the Patch page. Then pick a colour, move <span class="ui">Intensity</span>, or drag the dot to aim the heads. Further down, every channel of the lights has its own slider. <span class="ui">Let go</span> gives them back to the show.</p>
+      <h3>Make a playback from effects</h3>
+      <ol class="steps">
+        <li>Under <span class="ui">Playbacks</span>, click <span class="ui">New</span> and choose what to start with.</li>
+        <li>Point at an effect on the right, such as Circle or Figure of Eight, and click <span class="ui">Add</span>. The preview shows how it moves.</li>
+        <li>Set its size, speed and spread, and choose which lights it <span class="ui">Runs on</span>.</li>
+        <li>Switch <span class="ui">Run</span> on. The playback is now also on the Live page.</li>
+      </ol>
+      <h3>Presets and cues</h3>
+      <p><span class="ui">Presets</span> keep a colour, position or beam you like. Click <span class="ui">Keep</span> to save what you are holding and click the preset to use it again.</p>
+      <figure><img src="img/presets.webp" width="1600" height="817" alt="Presets for colour, position and beam." loading="lazy" decoding="async"><figcaption>Presets for colour, position and beam.</figcaption></figure>
+      <p>A cue is the whole look on stage. Click <span class="ui">Record cue</span> to add it to the list, then step through the list with <span class="ui">GO</span>. Right-click a cue to rename it, change its fade or update it. <span class="ui">Run by itself</span> moves on without you.</p>
+      <figure><img src="img/cues.webp" width="1600" height="817" alt="A cue stack: one look after another, each with its fade." loading="lazy" decoding="async"><figcaption>A cue stack: one look after another, each with its fade.</figcaption></figure>
+    </section>
+
+    <section id="perform">
+      <h2><span class="n">09</span>Run the show (Live)</h2>
+      <figure><img src="img/live-close.webp" width="1230" height="816" alt="Songs and Live Audio, the pads and faders, and the cue stack." loading="lazy" decoding="async"><figcaption>Songs and Live Audio, the pads and faders, and the cue stack.</figcaption></figure>
+      <ul>
+        <li><span class="ui">Execute</span>: click a pad to start a playback, click again to stop it. Pages 1 to 4 hold more pads.</li>
+        <li><span class="ui">Faders</span>: bring a playback up slowly, or hold <span class="ui">▲</span> for a full flash.</li>
+        <li><span class="ui">GO</span> or <kbd>G</kbd>: the next cue. <span class="ui">BACK</span> goes to the one before, <span class="ui">Release</span> fades it out.</li>
+        <li><span class="ui">Release all</span> stops every playback. <span class="ui">Blackout</span> or <kbd>Ctrl+B</kbd> darkens everything at once.</li>
+      </ul>
+    </section>
+
+    <section id="channels">
+      <h2><span class="n">10</span>Raw channels (Channels)</h2>
+      <p>Channels has a fader for all 512 channels of each universe. Use it to test a light or to find out what a channel does. A raised channel stands over the show until you click <span class="ui">Clear all</span>.</p>
+      <figure><img src="img/channels.webp" width="1600" height="817" alt="Raised channels show in amber." loading="lazy" decoding="async"><figcaption>Raised channels show in amber.</figcaption></figure>
+    </section>
+
+    <section id="midi">
+      <h2><span class="n">11</span>Use a MIDI controller</h2>
+      <ol class="steps">
+        <li>Plug the controller in, click <span class="ui">MIDI</span> in the top bar and switch on <span class="ui">Use MIDI</span>.</li>
+        <li>Click <span class="ui">Learn on the screens</span>. Everything that can be controlled turns purple.</li>
+        <li>Click a purple pad, fader or button, then touch the pad, fader or knob on your controller. Right-click forgets it.</li>
+        <li>Click <span class="ui">Done</span>.</li>
+      </ol>
+      <figure class="narrow"><img src="img/midi.webp" width="854" height="965" alt="The MIDI window. Pads chooses whether a pad switches on and off, or runs only while held." loading="lazy" decoding="async"><figcaption>The MIDI window. <span class="ui">Pads</span> chooses whether a pad switches on and off, or runs only while held.</figcaption></figure>
+      <figure><img src="img/midi-learn.webp" width="1600" height="817" alt="Learning on the Live page: everything purple can be given to a pad or fader." loading="lazy" decoding="async"><figcaption>Learning on the Live page: everything purple can be given to a pad or fader.</figcaption></figure>
+    </section>
+
+    <section id="files">
+      <h2><span class="n">12</span>Save, open and settings</h2>
+      <p>Press <kbd>Ctrl+S</kbd> to save the show as a .wlshow file. It holds the lights, playbacks, cues and timelines, and the profiles they need. Your song files are not inside it, so copy those too when you move to another PC.</p>
+      <figure class="narrow"><img src="img/file-menu.webp" width="1000" height="560" alt="The File menu. New show with this rig keeps your lights and starts a fresh show." loading="lazy" decoding="async"><figcaption>The File menu. <span class="ui">New show with this rig</span> keeps your lights and starts a fresh show.</figcaption></figure>
+      <div class="tip"><p>The app also keeps your work by itself every few seconds. If the PC stops, your show comes back the next time you start.</p></div>
+      <p><span class="ui">Settings…</span> (<kbd>Ctrl+,</kbd>) changes the size of everything on the screen. Switch off <span class="ui">Smooth edges in the 3D stage</span> if the stage is slow on an older PC.</p>
+      <figure class="narrow"><img src="img/settings.webp" width="779" height="820" alt="Settings for this PC." loading="lazy" decoding="async"><figcaption>Settings for this PC.</figcaption></figure>
+    </section>
+
+    <section id="keys">
+      <h2><span class="n">13</span>Keyboard shortcuts</h2>
+      <div class="table-wrap"><table class="table"><tr><th>Key</th><th>What it does</th></tr>
+        <tr><td><kbd>Space</kbd></td><td>Play or pause the song</td></tr>
+        <tr><td><kbd>Ctrl+B</kbd></td><td>Blackout on or off</td></tr>
+        <tr><td><kbd>Ctrl+L</kbd></td><td>Live Audio on or off</td></tr>
+        <tr><td><kbd>T</kbd></td><td>Tap the tempo (Live Audio)</td></tr>
+        <tr><td><kbd>G</kbd></td><td>Next cue (Live page)</td></tr>
+        <tr><td><kbd>Ctrl+1</kbd> – <kbd>Ctrl+6</kbd></td><td>Patch, Program, Timeline, Live, Channels, Output</td></tr>
+        <tr><td><kbd>Ctrl+K</kbd></td><td>Search</td></tr>
+        <tr><td><kbd>Ctrl+S</kbd> / <kbd>Ctrl+O</kbd> / <kbd>Ctrl+N</kbd></td><td>Save, open, new show</td></tr>
+        <tr><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>Undo, redo</td></tr>
+        <tr><td><kbd>S</kbd> / <kbd>M</kbd> / <kbd>L</kbd></td><td>On the Timeline: split a block, put a marker, loop a section</td></tr>
+        <tr><td><kbd>Ctrl+Shift+P</kbd></td><td>Show or hide the stage</td></tr>
+      </table></div>
+    </section>
+
+    <section id="help">
+      <h2><span class="n">14</span>If something is wrong</h2>
+      <div class="table-wrap"><table class="table"><tr><th>Problem</th><th>Try this</th></tr>
+        <tr><td>No light comes on</td><td>Check that the button says <span class="ui">DMX ON</span>, <span class="ui">Blackout</span> is off and <span class="ui">MASTER</span> is up. Then check the device on the Output page.</td></tr>
+        <tr><td>One light does the wrong thing</td><td>Its address or channel mode does not match the app. Compare the light’s own display with the Patch page, and its manual with the profile.</td></tr>
+        <tr><td>Nothing is found on the network</td><td>The PC and the controller must be on the same Wi-Fi or network, and Windows Firewall must allow the app. Try a USB cable if you can.</td></tr>
+        <tr><td>Live Audio hears nothing</td><td>Check that the music plays through Windows’ default output, and that <span class="ui">What to hear</span> is set to the right source.</td></tr>
+        <tr><td>The stage is slow</td><td>Switch off <span class="ui">Smooth edges in the 3D stage</span> in Settings, or use <span class="ui">Plan</span>.</td></tr>
+      </table></div>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in">Questions? Write to <a href="mailto:pscretn@gmail.com">pscretn@gmail.com</a> &middot; <a href="privacy.html">Privacy policy</a> &middot; &copy; 2026 TrilitLabs</div></footer>
+</body>
+</html>

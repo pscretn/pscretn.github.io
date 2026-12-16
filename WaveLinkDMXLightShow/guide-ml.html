@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WaveLink DMX LightShow എങ്ങനെ ഉപയോഗിക്കാം</title>
+<meta name="description" content="വിൻഡോസിനുള്ള WaveLink DMX LightShow ഉപയോഗിക്കാനുള്ള ഗൈഡ്: ഫിക്സ്ചറുകൾ ചേർക്കൽ, DMX കണക്ഷൻ, പാട്ടിൽ നിന്ന് ഷോ, Live Audio, ക്യൂ, MIDI.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="../images/wavelink_lightshow_icon.webp">
+<link rel="alternate" hreflang="en" href="https://pscretn.com/WaveLinkDMXLightShow/guide.html">
+<link rel="alternate" hreflang="ml" href="https://pscretn.com/WaveLinkDMXLightShow/guide-ml.html">
+<link rel="alternate" hreflang="hi" href="https://pscretn.com/WaveLinkDMXLightShow/guide-hi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050608; --raised: #0D1117; --raised-2: #121821;
+    --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
+    --white: #F2F4F6; --muted: #8D97A3; --amber: #F5AA1F; --mint: #1CC6C6; --blue: #1C93DD;
+    --tri: linear-gradient(90deg, #F5AA1F, #1CC6C6 50%, #1C93DD);
+    --sans: "Inter Tight", "Noto Sans Malayalam", "Nirmala UI", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+  body {
+    margin: 0; color: var(--white); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background:
+      radial-gradient(60rem 30rem at 85% -5%, rgba(245,170,31,.12), transparent 60%),
+      radial-gradient(50rem 28rem at -10% 40%, rgba(28,198,198,.08), transparent 60%),
+      var(--bg);
+  }
+  a { color: var(--mint); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+  ::selection { background: var(--amber); color: var(--bg); }
+
+  .top { border-bottom: 1px solid var(--line); }
+  .top .in { width: min(1240px, 100%); margin: 0 auto; padding: 1rem 16px; display: flex; align-items: center; gap: 1rem; }
+  .top img { width: 40px; height: 40px; border-radius: 10px; }
+  .top b { font-weight: 800; letter-spacing: -.01em; }
+  .top small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+  .top .back { margin-left: auto; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 520px) { .top .back span { display: none; } }
+
+  .layout { width: min(1240px, 100%); margin: 0 auto; padding: 0 16px 5rem; display: grid; grid-template-columns: 1fr; gap: 3rem; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 250px minmax(0, 1fr); } }
+
+  nav.toc { display: none; }
+  @media (min-width: 1000px) {
+    nav.toc { display: block; position: sticky; top: 1.5rem; align-self: start; padding-top: 3rem; max-height: calc(100vh - 3rem); overflow: auto; }
+  }
+  nav.toc p { margin: 0 0 .6rem; color: var(--muted); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  nav.toc a { display: block; color: var(--muted); padding: .28rem 0 .28rem .8rem; border-left: 2px solid var(--line); font-size: .95rem; }
+  nav.toc a:hover { color: var(--white); border-left-color: var(--amber); text-decoration: none; }
+
+  header.hero { padding: 3.5rem 0 1rem; }
+  .kicker { color: var(--amber); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.03em; margin: .4rem 0 1rem; font-weight: 800; }
+  .lede { color: #C9D0D8; font-size: 1.2rem; max-width: 46rem; margin: 0; }
+  .bar { height: 3px; width: 120px; background: var(--tri); border-radius: 3px; margin: 1.6rem 0 0; }
+
+  .mobile-toc { margin: 1.5rem 0 0; padding: 1rem 1.2rem; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; }
+  .mobile-toc summary { cursor: pointer; font-weight: 700; }
+  .mobile-toc a { display: inline-block; margin: .35rem .9rem 0 0; font-size: .95rem; }
+  @media (min-width: 1000px) { .mobile-toc { display: none; } }
+
+  section { padding-top: 3rem; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; margin: 0 0 .8rem; font-weight: 800; display: flex; align-items: baseline; gap: .7rem; }
+  h2 .n { font-size: .9rem; color: var(--amber); font-weight: 700; font-family: var(--mono); }
+  h3 { font-size: 1.15rem; margin: 1.8rem 0 .4rem; font-weight: 700; }
+  p { margin: .6rem 0; color: #D3D9E0; }
+  ul, ol { padding-left: 1.3rem; margin: .5rem 0; color: #D3D9E0; }
+  li { margin: .3rem 0; }
+  b, strong { color: var(--white); font-weight: 700; }
+  .ui { display: inline-block; padding: .05rem .45rem; border-radius: 6px; background: var(--raised-2); border: 1px solid var(--line-2); font-size: .92em; font-weight: 600; color: var(--white); white-space: nowrap; }
+  kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: .05rem .4rem; border-radius: 6px; background: #1A212C; border: 1px solid var(--line-2); border-bottom-width: 2px; font: 600 .85em var(--mono); color: var(--white); }
+
+  figure { margin: 1.4rem 0; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  figcaption { padding: .7rem 1rem; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: .7rem 0 .7rem 3rem; border-bottom: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: .7rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(245,170,31,.14); color: var(--amber); font-weight: 800; font-size: .95rem; }
+
+  .tip { margin: 1.2rem 0; padding: .9rem 1.1rem; border-radius: 12px; background: rgba(28,198,198,.07); border: 1px solid rgba(28,198,198,.28); }
+  .tip.warm { background: rgba(245,170,31,.07); border-color: rgba(245,170,31,.3); }
+  .tip p { margin: .2rem 0; }
+  .tip b:first-child { color: var(--mint); }
+  .tip.warm b:first-child { color: var(--amber); }
+
+  .grid2 { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; }
+  .card h4 { margin: 0 0 .3rem; font-size: 1rem; }
+  .card p { margin: 0; font-size: .97rem; color: #C3CAD3; }
+
+  .table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .97rem; }
+  .table-wrap { overflow-x: auto; }
+  .table th, .table td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table th { color: var(--muted); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .table td:first-child { white-space: nowrap; }
+
+  .cta { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.4rem; padding: .85rem 1.3rem; border-radius: 12px; background: var(--amber); color: #0B0D10; font-weight: 800; }
+  .cta:hover { text-decoration: none; filter: brightness(1.08); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  footer .in { width: min(1240px, 100%); margin: 0 auto; padding: 1.5rem 16px 2.5rem; }
+
+  .langs { display: flex; gap: .4rem; margin-left: auto; }
+  .langs a { padding: .3rem .7rem; border-radius: 99px; border: 1px solid var(--line-2); color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .langs a:hover { color: var(--white); text-decoration: none; }
+  .langs a[aria-current] { background: var(--mint); border-color: var(--mint); color: #06100F; font-weight: 700; }
+  .top .back { margin-left: 0; }
+  @media (max-width: 640px) { .top .in { flex-wrap: wrap; } .langs { order: 3; margin-left: 0; width: 100%; } .top .back { margin-left: auto; } }
+  .layout > * { min-width: 0; }
+  @media (max-width: 999px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui { white-space: normal; } .table td:first-child { white-space: normal; } .table th, .table td { padding: .55rem .5rem; } }
+  figure.narrow { max-width: 760px; }
+  figure.small { max-width: 560px; }
+  html[lang=ml] h1, html[lang=hi] h1 { line-height: 1.25; letter-spacing: 0; font-size: clamp(1.7rem, 4.2vw, 2.7rem); }
+  html[lang=ml] h2, html[lang=hi] h2 { letter-spacing: 0; line-height: 1.35; }
+  html[lang=ml] body, html[lang=hi] body { line-height: 1.8; }
+  html[lang=ml] .kicker, html[lang=hi] .kicker, html[lang=ml] .table th, html[lang=hi] .table th, html[lang=ml] nav.toc p, html[lang=hi] nav.toc p, html[lang=ml] .top small, html[lang=hi] .top small { letter-spacing: 0; text-transform: none; }
+  @media print {
+    :root { --bg: #fff; --raised: #fff; --raised-2: #f2f4f6; --line: #d5dae0; --line-2: #b9c1ca; --white: #10151b; --muted: #55606c; --mint: #0b7f7f; --amber: #a86b00; }
+    body { background: #fff; } p, ul, ol, .lede, .card p { color: #222a33; } kbd { background: #f2f4f6; }
+    .top, nav.toc, .mobile-toc, .cta { display: none; } .layout { display: block; } figure, .steps li, tr, .tip { break-inside: avoid; } h2, h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <img src="../images/wavelink_lightshow_icon.webp" alt="" width="40" height="40">
+    <div><b>WaveLink DMX LightShow</b><small>ഗൈഡ്</small></div>
+    <nav class="langs" aria-label="Language"><a href="guide.html" lang="en" hreflang="en">English</a><a href="guide-ml.html" lang="ml" hreflang="ml" aria-current="page">മലയാളം</a><a href="guide-hi.html" lang="hi" hreflang="hi">हिन्दी</a></nav>
+    <a class="back" href="../trilitlabs.html#software" aria-label="TrilitLabs-ലേക്ക് മടങ്ങുക">&larr; <span>TrilitLabs-ലേക്ക് മടങ്ങുക</span></a>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc" aria-label="ഉള്ളടക്കം">
+    <p>ഉള്ളടക്കം</p>
+    <a href="#install">ഇൻസ്റ്റാൾ ചെയ്ത് തുടങ്ങാം</a>
+    <a href="#screen">സ്ക്രീൻ പരിചയപ്പെടാം</a>
+    <a href="#profiles">ഫിക്സ്ചർ പ്രൊഫൈലുകൾ</a>
+    <a href="#patch">ലൈറ്റുകൾ ചേർക്കാം (Patch)</a>
+    <a href="#output">യഥാർത്ഥ ലൈറ്റുകൾ ബന്ധിപ്പിക്കാം (Output)</a>
+    <a href="#songs">പാട്ടിൽ നിന്ന് ഒരു ഷോ (Timeline)</a>
+    <a href="#liveaudio">ഏത് സംഗീതത്തിനും ഒപ്പം (Live Audio)</a>
+    <a href="#program">സ്വന്തം ലുക്കുകൾ ഉണ്ടാക്കാം (Program)</a>
+    <a href="#perform">ഷോ നടത്താം (Live)</a>
+    <a href="#channels">നേരിട്ട് ചാനലുകൾ (Channels)</a>
+    <a href="#midi">MIDI കൺട്രോളർ ഉപയോഗിക്കാം</a>
+    <a href="#files">സേവ് ചെയ്യൽ, തുറക്കൽ, ക്രമീകരണങ്ങൾ</a>
+    <a href="#keys">കീബോർഡ് ഷോർട്ട്കട്ടുകൾ</a>
+    <a href="#help">എന്തെങ്കിലും ശരിയല്ലെങ്കിൽ</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="kicker">ഗൈഡ് · പതിപ്പ് 1.0.1</div>
+      <h1>WaveLink DMX LightShow എങ്ങനെ ഉപയോഗിക്കാം</h1>
+      <p class="lede">ആദ്യത്തെ ലൈറ്റ് ചേർക്കുന്നത് മുതൽ മുഴുവൻ ഷോ വരെ, ഓരോ ഘട്ടവും ചിത്രങ്ങളോടെ. ലൈറ്റുകൾ ഇല്ലാതെയും എല്ലാം പരീക്ഷിക്കാം: ലൈറ്റുകൾ എന്തു ചെയ്യുമെന്ന് 3D സ്റ്റേജിൽ കാണാം.</p>
+      <a class="cta" href="https://github.com/pscretn/wavelink-dmx-lightshow/releases/latest/download/WaveLink-DMX-LightShow-Setup.exe">വിൻഡോസിനായി ഡൗൺലോഡ് ചെയ്യുക</a>
+      <div class="bar"></div>
+      <div class="tip"><p>ആപ്പിലെ ബട്ടണുകൾ ഇംഗ്ലീഷിലാണ്. അതുകൊണ്ട് ബട്ടണുകളുടെ പേരുകൾ ഈ ഗൈഡിലും ഇംഗ്ലീഷിൽ തന്നെ കൊടുത്തിരിക്കുന്നു.</p></div>
+      <details class="mobile-toc"><summary>ഉള്ളടക്കം</summary>
+    <a href="#install">ഇൻസ്റ്റാൾ ചെയ്ത് തുടങ്ങാം</a>
+    <a href="#screen">സ്ക്രീൻ പരിചയപ്പെടാം</a>
+    <a href="#profiles">ഫിക്സ്ചർ പ്രൊഫൈലുകൾ</a>
+    <a href="#patch">ലൈറ്റുകൾ ചേർക്കാം (Patch)</a>
+    <a href="#output">യഥാർത്ഥ ലൈറ്റുകൾ ബന്ധിപ്പിക്കാം (Output)</a>
+    <a href="#songs">പാട്ടിൽ നിന്ന് ഒരു ഷോ (Timeline)</a>
+    <a href="#liveaudio">ഏത് സംഗീതത്തിനും ഒപ്പം (Live Audio)</a>
+    <a href="#program">സ്വന്തം ലുക്കുകൾ ഉണ്ടാക്കാം (Program)</a>
+    <a href="#perform">ഷോ നടത്താം (Live)</a>
+    <a href="#channels">നേരിട്ട് ചാനലുകൾ (Channels)</a>
+    <a href="#midi">MIDI കൺട്രോളർ ഉപയോഗിക്കാം</a>
+    <a href="#files">സേവ് ചെയ്യൽ, തുറക്കൽ, ക്രമീകരണങ്ങൾ</a>
+    <a href="#keys">കീബോർഡ് ഷോർട്ട്കട്ടുകൾ</a>
+    <a href="#help">എന്തെങ്കിലും ശരിയല്ലെങ്കിൽ</a>
+      </details>
+    </header>
+
+    <section id="install">
+      <h2><span class="n">01</span>ഇൻസ്റ്റാൾ ചെയ്ത് തുടങ്ങാം</h2>
+      <p>WaveLink DMX LightShow സൗജന്യമാണ്. 64-ബിറ്റ് Windows 10, 11 എന്നിവയിൽ പ്രവർത്തിക്കും.</p>
+      <ol class="steps">
+        <li>ഇൻസ്റ്റാളർ ഡൗൺലോഡ് ചെയ്ത് തുറക്കുക.</li>
+        <li>“Windows protected your PC” എന്ന് കണ്ടാൽ <span class="ui">More info</span>, പിന്നെ <span class="ui">Run anyway</span> ക്ലിക്ക് ചെയ്യുക. ഇൻസ്റ്റാളർ ഇതുവരെ ഡിജിറ്റലായി ഒപ്പിട്ടിട്ടില്ലാത്തതുകൊണ്ടാണ് ഈ സന്ദേശം.</li>
+        <li>ഘട്ടങ്ങൾ പൂർത്തിയാക്കി Start മെനുവിൽ നിന്ന് ആപ്പ് തുറക്കുക.</li>
+      </ol>
+      <figure class="small"><img src="img/loading.webp" width="1200" height="660" alt="ആപ്പ് തുറക്കുമ്പോൾ കാണുന്ന സ്ക്രീൻ." loading="lazy" decoding="async"><figcaption>ആപ്പ് തുറക്കുമ്പോൾ കാണുന്ന സ്ക്രീൻ.</figcaption></figure>
+    </section>
+
+    <section id="screen">
+      <h2><span class="n">02</span>സ്ക്രീൻ പരിചയപ്പെടാം</h2>
+      <figure><img src="img/live.webp" width="1600" height="817" alt="Live പേജ്. മുകളിലെ ബാർ, വലതുവശത്തെ സ്റ്റേജ്, താഴെയുള്ള പാട്ടിന്റെ ബാർ എന്നിവ എല്ലാ പേജിലും ഒരുപോലെയാണ്." loading="lazy" decoding="async"><figcaption>Live പേജ്. മുകളിലെ ബാർ, വലതുവശത്തെ സ്റ്റേജ്, താഴെയുള്ള പാട്ടിന്റെ ബാർ എന്നിവ എല്ലാ പേജിലും ഒരുപോലെയാണ്.</figcaption></figure>
+      <ul>
+        <li>ഷോ ഉണ്ടാക്കാൻ <span class="ui">Create</span>: Patch, Program, Timeline. ഷോ നടത്താൻ <span class="ui">Perform</span>: Live, Channels. Output രണ്ടിലുമുണ്ട്.</li>
+        <li>യഥാർത്ഥ ലൈറ്റുകളിലേക്ക് സിഗ്നൽ അയയ്ക്കണോ എന്ന് തീരുമാനിക്കുന്നത് <span class="ui">DMX OFF</span> / <span class="ui">DMX ON</span> ആണ്. ആപ്പ് തുറക്കുമ്പോൾ എപ്പോഴും ഇത് ഓഫ് ആയിരിക്കും.</li>
+        <li><span class="ui">Blackout</span> അമർത്തിയാൽ വീണ്ടും അമർത്തുന്നതുവരെ എല്ലാ ലൈറ്റും ഓഫ് ആയിരിക്കും (<kbd>Ctrl+B</kbd>).</li>
+        <li><span class="ui">MASTER</span> എല്ലാ ലൈറ്റുകളുടെയും മൊത്തം തെളിച്ചം നിയന്ത്രിക്കുന്നു.</li>
+        <li><span class="ui">Search</span> (<kbd>Ctrl+K</kbd>) ഉപയോഗിച്ച് ഏത് പേജും പ്രവർത്തനവും പേര് ടൈപ്പ് ചെയ്ത് കണ്ടെത്താം.</li>
+      </ul>
+      <figure class="narrow"><img src="img/search.webp" width="780" height="620" alt="Search: കുറച്ച് അക്ഷരങ്ങൾ ടൈപ്പ് ചെയ്ത് Enter അമർത്തുക." loading="lazy" decoding="async"><figcaption>Search: കുറച്ച് അക്ഷരങ്ങൾ ടൈപ്പ് ചെയ്ത് Enter അമർത്തുക.</figcaption></figure>
+    </section>
+
+    <section id="profiles">
+      <h2><span class="n">03</span>ഫിക്സ്ചർ പ്രൊഫൈലുകൾ</h2>
+      <p>ഒരു ലൈറ്റിന്റെ ഓരോ DMX ചാനലും എന്തു ചെയ്യുന്നു എന്ന് ആപ്പിനോട് പറയുന്നതാണ് പ്രൊഫൈൽ. ഡിമ്മർ, സ്ട്രോബ്, LED പാർ, മൂവിങ് ഹെഡ് എന്നിവയ്ക്കുള്ള പൊതുവായ (Generic) പ്രൊഫൈലുകൾ ആപ്പിൽ തന്നെയുണ്ട്. Patch പേജിലെ <span class="ui">Fixture profiles…</span> അമർത്തിയാൽ അവ കാണാം.</p>
+      <figure class="narrow"><img src="img/profiles-generic.webp" width="1160" height="820" alt="Generic പ്രൊഫൈലുകളും, തിരഞ്ഞെടുത്തതിന്റെ ഓരോ ചാനലും." loading="lazy" decoding="async"><figcaption>Generic പ്രൊഫൈലുകളും, തിരഞ്ഞെടുത്തതിന്റെ ഓരോ ചാനലും.</figcaption></figure>
+      <ol class="steps">
+        <li>നിങ്ങളുടെ ലൈറ്റിന്റെ മാനുവലിൽ DMX ചാനൽ പട്ടിക കണ്ടെത്തുക.</li>
+        <li>അതേ ക്രമത്തിൽ ചാനലുകളുള്ള Generic പ്രൊഫൈൽ തിരഞ്ഞെടുക്കുക. ലൈറ്റിലും അതേ ചാനൽ മോഡ് സെറ്റ് ചെയ്യുക.</li>
+        <li>ഒന്നും ചേരുന്നില്ലെങ്കിൽ <span class="ui">Import…</span> അമർത്തി നിങ്ങളുടെ ലൈറ്റിന്റെ JSON പ്രൊഫൈലോ Avolites R20 ഫയലോ തിരഞ്ഞെടുക്കുക.</li>
+      </ol>
+      <div class="tip"><p>നിങ്ങളുടെ ലൈറ്റിനുള്ള R20 ഫയൽ ഞങ്ങളുടെ സൈറ്റിലെ സൗജന്യ <a href="../trilitlabs.html#generator">Personality Generator</a> ഉപയോഗിച്ച് ഉണ്ടാക്കാം.</p></div>
+      <p>ഹെഡ് എത്ര ഡിഗ്രി തിരിയും, ഓരോ ഗോബോയുടെയും DMX വാല്യു എത്ര തുടങ്ങിയ വിശദാംശങ്ങൾ <span class="ui">From its chart</span> എന്നതിൽ നൽകാം.</p>
+      <figure class="narrow"><img src="img/profiles-figures.webp" width="1160" height="820" alt="From its chart: പാൻ, ടിൽറ്റ് പരിധി, വേഗം, വീലുകൾ, പരമാവധി സ്ട്രോബ് വാല്യു." loading="lazy" decoding="async"><figcaption>From its chart: പാൻ, ടിൽറ്റ് പരിധി, വേഗം, വീലുകൾ, പരമാവധി സ്ട്രോബ് വാല്യു.</figcaption></figure>
+    </section>
+
+    <section id="patch">
+      <h2><span class="n">04</span>ലൈറ്റുകൾ ചേർക്കാം (Patch)</h2>
+      <figure><img src="img/patch-empty.webp" width="1600" height="817" alt="ആദ്യമായി തുറക്കുമ്പോൾ Patch പേജ്." loading="lazy" decoding="async"><figcaption>ആദ്യമായി തുറക്കുമ്പോൾ Patch പേജ്.</figcaption></figure>
+      <ol class="steps">
+        <li><span class="ui">Patch</span> തുറന്ന് പട്ടികയിൽ നിന്ന് ഒരു പ്രൊഫൈൽ തിരഞ്ഞെടുക്കുക.</li>
+        <li><span class="ui">Address</span> നൽകുക: ലൈറ്റിൽ സെറ്റ് ചെയ്തിരിക്കുന്ന DMX സ്റ്റാർട്ട് അഡ്രസ്. 37 എന്നാൽ ചാനൽ 37; 2.037 എന്നാൽ യൂണിവേഴ്സ് 2-ലെ ചാനൽ 37.</li>
+        <li>ഒരേ തരം ലൈറ്റുകൾ പലതുണ്ടെങ്കിൽ <span class="ui">Quantity</span> നൽകി <span class="ui">Patch</span> അമർത്തുക. അഡ്രസുകൾ ഒന്നിനു പുറകെ ഒന്നായി ലഭിക്കും.</li>
+        <li>ഓരോ യഥാർത്ഥ ലൈറ്റിലും അതേ അഡ്രസ് സെറ്റ് ചെയ്യുക.</li>
+      </ol>
+      <figure><img src="img/patch-rig.webp" width="1600" height="817" alt="Generic പ്രൊഫൈലുകൾ കൊണ്ടുള്ള ചെറിയ സെറ്റപ്പ്: നാല് സ്പോട്ട്, നാല് വാഷ്, ആറ് പാർ. ഉപയോഗിക്കുന്ന ചാനലുകൾ മാപ്പിൽ കാണാം." loading="lazy" decoding="async"><figcaption>Generic പ്രൊഫൈലുകൾ കൊണ്ടുള്ള ചെറിയ സെറ്റപ്പ്: നാല് സ്പോട്ട്, നാല് വാഷ്, ആറ് പാർ. ഉപയോഗിക്കുന്ന ചാനലുകൾ മാപ്പിൽ കാണാം.</figcaption></figure>
+      <ul>
+        <li>പേരോ അഡ്രസോ മാറ്റാൻ അതിൽ ഡബിൾ ക്ലിക്ക് ചെയ്യുക.</li>
+        <li>രണ്ട് ലൈറ്റുകൾ ഒരേ ചാനൽ ഉപയോഗിച്ചാൽ ചുവപ്പ് നിറത്തിൽ കാണിക്കും. <span class="ui">Fix</span> അമർത്തിയാൽ ഒഴിവുള്ള അഡ്രസിലേക്ക് മാറും.</li>
+        <li>ലൈറ്റുകൾ തിരഞ്ഞെടുത്ത് <span class="ui">Group</span> അമർത്തിയാൽ പിന്നീട് അവ ഒരുമിച്ച് ഉപയോഗിക്കാം.</li>
+        <li>താഴെയുള്ള <span class="ui">Locate</span> അമർത്തിയാൽ തിരഞ്ഞെടുത്ത ലൈറ്റുകൾ മുഴുവൻ തെളിച്ചത്തിൽ കത്തും. ഏത് ലൈറ്റ് എന്ന് തിരിച്ചറിയാൻ ഇത് സഹായിക്കും.</li>
+      </ul>
+      <h3>യഥാർത്ഥ സ്ഥാനത്ത് വയ്ക്കുക</h3>
+      <p>സ്റ്റേജിനു മുകളിലെ <span class="ui">Plan</span> അമർത്തി ഓരോ ലൈറ്റും വലിച്ച് അതിന്റെ സ്ഥാനത്ത് വയ്ക്കുക. പിന്നെ <span class="ui">Placement</span> തുറന്ന് ഉയരം, തറയിലാണോ (<span class="ui">On the floor</span>) തൂക്കിയതാണോ (<span class="ui">Hung</span>), ഏത് ദിശയിലേക്ക് എന്നിവ സെറ്റ് ചെയ്യുക.</p>
+      <figure><img src="img/stage-plan.webp" width="1600" height="817" alt="സ്റ്റേജ് മുകളിൽ നിന്ന് (Plan)." loading="lazy" decoding="async"><figcaption>സ്റ്റേജ് മുകളിൽ നിന്ന് (Plan).</figcaption></figure>
+      <figure><img src="img/placement.webp" width="1600" height="817" alt="Placement: ഉയരം, ദിശ, ലൈറ്റിന്റെ ഏതെല്ലാം ഭാഗങ്ങൾ ഷോയ്ക്ക് ഉപയോഗിക്കാം എന്നിവ." loading="lazy" decoding="async"><figcaption>Placement: ഉയരം, ദിശ, ലൈറ്റിന്റെ ഏതെല്ലാം ഭാഗങ്ങൾ ഷോയ്ക്ക് ഉപയോഗിക്കാം എന്നിവ.</figcaption></figure>
+      <div class="tip"><p>തൂക്കിയിട്ട ഹെഡ് എതിർദിശയിൽ നീങ്ങിയാൽ <span class="ui">Turn round</span> എന്നതിനു കീഴിലെ <span class="ui">Pan</span> അല്ലെങ്കിൽ <span class="ui">Tilt</span> ഓൺ ചെയ്യുക. 3D-യിൽ വലിച്ചാൽ കാഴ്ച തിരിയും, റൈറ്റ് ബട്ടൺ കൊണ്ട് വലിച്ചാൽ നീങ്ങും, വീൽ ഉപയോഗിച്ച് അടുത്തു കാണാം.</p></div>
+    </section>
+
+    <section id="output">
+      <h2><span class="n">05</span>യഥാർത്ഥ ലൈറ്റുകൾ ബന്ധിപ്പിക്കാം (Output)</h2>
+      <figure><img src="img/output.webp" width="1600" height="817" alt="Output പേജ്: PC എങ്ങനെ ലൈറ്റുകളിലേക്ക് ബന്ധിപ്പിക്കുന്നു എന്ന് തിരഞ്ഞെടുക്കുക." loading="lazy" decoding="async"><figcaption>Output പേജ്: PC എങ്ങനെ ലൈറ്റുകളിലേക്ക് ബന്ധിപ്പിക്കുന്നു എന്ന് തിരഞ്ഞെടുക്കുക.</figcaption></figure>
+      <div class="table-wrap"><table class="table"><tr><th>ഇത് തിരഞ്ഞെടുക്കുക</th><th>എപ്പോൾ</th></tr>
+        <tr><td><span class="ui">WaveLink DMX controller · Wi-Fi</span></td><td>WaveLink DMX controller ഉണ്ടെങ്കിൽ. PC അതിന്റെ Wi-Fi-യിൽ കണക്ട് ചെയ്യുക (അപ്പോൾ അഡ്രസ് 192.168.4.1), അല്ലെങ്കിൽ രണ്ടും ഒരേ നെറ്റ്‌വർക്കിൽ വയ്ക്കുക.</td></tr>
+        <tr><td><span class="ui">WaveLink DMX controller · USB</span></td><td>controller USB കേബിളിൽ കണക്ട് ചെയ്തിട്ടുണ്ടെങ്കിൽ. ആപ്പ് തനിയെ കണ്ടെത്തും.</td></tr>
+        <tr><td><span class="ui">Art-Net</span></td><td>നെറ്റ്‌വർക്കിൽ ഏതെങ്കിലും Art-Net നോഡ് ഉണ്ടെങ്കിൽ.</td></tr>
+        <tr><td><span class="ui">USB DMX interface</span></td><td>Enttec DMX USB Pro, DMXking ultraDMX അല്ലെങ്കിൽ അതിനു സമാനമായ ഇന്റർഫേസ് ഉണ്ടെങ്കിൽ.</td></tr>
+      </table></div>
+      <ol class="steps">
+        <li>നിങ്ങളുടെ ഉപകരണം തിരഞ്ഞെടുക്കുക. Wi-Fi അല്ലെങ്കിൽ Art-Net ആണെങ്കിൽ <span class="ui">Find nodes</span> അമർത്തി നിങ്ങളുടേതിനു നേരെയുള്ള <span class="ui">Use</span> അമർത്തുക, അല്ലെങ്കിൽ IP അഡ്രസ് ടൈപ്പ് ചെയ്യുക.</li>
+        <li>Windows Firewall ചോദിച്ചാൽ private networks-ൽ ആപ്പിന് അനുമതി നൽകുക.</li>
+        <li>മുകളിലെ <span class="ui">DMX OFF</span> അമർത്തുക. അത് <span class="ui">DMX ON</span> ആകും, ലൈറ്റുകൾ ആപ്പിനെ പിന്തുടരും.</li>
+      </ol>
+      <div class="tip warm"><p>DMX ഓൺ ചെയ്യുന്നതിനു മുമ്പ്, മൂവിങ് ഹെഡുകളുടെ അടുത്ത് ആരും നിൽക്കുന്നില്ലെന്നും ലേസർ ആളുകളുടെ നേരെ അല്ലെന്നും ഉറപ്പാക്കുക.</p></div>
+      <p>യൂണിവേഴ്സ് 2 മുതൽ 8 വരെ Art-Net വഴിയാണ് പോകുന്നത്. ഓരോന്നും എങ്ങോട്ട് പോകണമെന്ന് <span class="ui">Universes 2 and up</span> എന്നതിൽ സെറ്റ് ചെയ്യാം.</p>
+    </section>
+
+    <section id="songs">
+      <h2><span class="n">06</span>പാട്ടിൽ നിന്ന് ഒരു ഷോ (Timeline)</h2>
+      <p>ഒരു പാട്ട് ചേർത്താൽ അതിന്റെ ടെമ്പോ, ബീറ്റ്, ഭാഗങ്ങൾ, ഡ്രോപ്പ് എന്നിവ ആപ്പ് കണ്ടെത്തി അതിനനുസരിച്ച് ലൈറ്റ് ഷോ ഉണ്ടാക്കും. ആദ്യം ലൈറ്റുകൾ Patch ചെയ്തിരിക്കണം.</p>
+      <figure><img src="img/timeline.webp" width="1600" height="817" alt="പൂർത്തിയായ ഷോ: മുകളിൽ പാട്ടിന്റെ ഭാഗങ്ങളും സംഗീതവും, താഴെ ഓരോ ലുക്കിനും ഓരോ ബ്ലോക്ക്." loading="lazy" decoding="async"><figcaption>പൂർത്തിയായ ഷോ: മുകളിൽ പാട്ടിന്റെ ഭാഗങ്ങളും സംഗീതവും, താഴെ ഓരോ ലുക്കിനും ഓരോ ബ്ലോക്ക്.</figcaption></figure>
+      <ol class="steps">
+        <li><span class="ui">Timeline</span> തുറന്ന് <span class="ui">Add songs…</span> അമർത്തുക, അല്ലെങ്കിൽ ഫയലുകൾ Songs പട്ടികയിലേക്ക് വലിച്ചിടുക. MP3, WAV, FLAC, M4A, OGG തുടങ്ങിയവ പ്രവർത്തിക്കും.</li>
+        <li>പാട്ട് വായിച്ചു തീരുന്നതുവരെ അല്പം കാത്തിരിക്കുക. ഷോ തനിയെ വരും. വീണ്ടും ഉണ്ടാക്കാൻ <span class="ui">Script this song</span> അമർത്തുക.</li>
+        <li>പ്ലേ ചെയ്യാൻ <kbd>Space</kbd> അമർത്തുക. <span class="ui">Auto next</span> ഓൺ ആണെങ്കിൽ അടുത്ത പാട്ട് തനിയെ തുടങ്ങും.</li>
+      </ol>
+      <h3>സ്റ്റൈൽ മാറ്റാം</h3>
+      <p>ഷോയുടെ സ്റ്റൈൽ, വേഗം, നിറങ്ങൾ, ലേസർ പ്രവർത്തിക്കുമ്പോൾ മറ്റ് ലൈറ്റുകൾ എന്തു ചെയ്യണം എന്നിവ <span class="ui">Look…</span> എന്നതിൽ സെറ്റ് ചെയ്യാം. ഹെഡുകളുടെ നിറം, ചലനം, വേഗം, വലുപ്പം എന്നിവയ്ക്ക് <span class="ui">Moving heads…</span>.</p>
+      <figure class="narrow"><img src="img/look.webp" width="830" height="880" alt="Look: ഉണ്ടാക്കുന്ന ഷോകളും ലൈവ് ഓട്ടോ ഷോയും എങ്ങനെ വേണം." loading="lazy" decoding="async"><figcaption>Look: ഉണ്ടാക്കുന്ന ഷോകളും ലൈവ് ഓട്ടോ ഷോയും എങ്ങനെ വേണം.</figcaption></figure>
+      <figure class="narrow"><img src="img/heads.webp" width="779" height="650" alt="Moving heads: നിറം, ചലനം, ഇഫക്റ്റ്." loading="lazy" decoding="async"><figcaption>Moving heads: നിറം, ചലനം, ഇഫക്റ്റ്.</figcaption></figure>
+      <h3>ഷോ സ്വയം എഡിറ്റ് ചെയ്യാം</h3>
+      <figure><img src="img/timeline-edit.webp" width="1600" height="817" alt="തിരഞ്ഞെടുത്ത ബ്ലോക്ക്: തുടക്കം, നീളം, ഫേഡ്, ലെവൽ എന്നിവ വലതുവശത്ത്." loading="lazy" decoding="async"><figcaption>തിരഞ്ഞെടുത്ത ബ്ലോക്ക്: തുടക്കം, നീളം, ഫേഡ്, ലെവൽ എന്നിവ വലതുവശത്ത്.</figcaption></figure>
+      <ul>
+        <li>ബ്ലോക്ക് ചേർക്കാൻ ട്രാക്കിൽ ഡബിൾ ക്ലിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ ഒരു playback അതിലേക്ക് വലിച്ചിടുക.</li>
+        <li>നീക്കാൻ ബ്ലോക്ക് വലിക്കുക; നീളം മാറ്റാൻ അറ്റങ്ങളും, ഫേഡ് ചെയ്യാൻ മുകളിലെ മൂലകളും വലിക്കുക.</li>
+        <li><span class="ui">Bar</span> അല്ലെങ്കിൽ <span class="ui">Beat</span> തിരഞ്ഞെടുത്താൽ ബ്ലോക്കുകൾ സംഗീതത്തിനൊപ്പം കൃത്യമായി ചേരും. <span class="ui">M</span> ട്രാക്ക് നിശ്ശബ്ദമാക്കും, <span class="ui">S</span> അത് മാത്രം പ്രവർത്തിപ്പിക്കും.</li>
+        <li>തെറ്റിയോ? <kbd>Ctrl+Z</kbd> അമർത്തിയാൽ പഴയപടിയാകും.</li>
+        <li>പാട്ട് പ്ലേ ചെയ്യുമ്പോൾ ചുവന്ന റെക്കോർഡ് ബട്ടൺ ഓൺ ആണെങ്കിൽ, നിങ്ങൾ പ്രവർത്തിപ്പിക്കുന്ന playback-കളും നീക്കുന്ന ഫേഡറുകളും ടൈംലൈനിൽ രേഖപ്പെടുത്തും.</li>
+      </ul>
+      <div class="tip"><p>ടെമ്പോ പകുതിയോ ഇരട്ടിയോ ആയി കാണിച്ചാൽ മുകളിലെ <span class="ui">TEMPO</span> അമർത്തി <span class="ui">Half the tempo</span> അല്ലെങ്കിൽ <span class="ui">Double the tempo</span> തിരഞ്ഞെടുക്കുക.</p></div>
+    </section>
+
+    <section id="liveaudio">
+      <h2><span class="n">07</span>ഏത് സംഗീതത്തിനും ഒപ്പം (Live Audio)</h2>
+      <p>പ്ലേ ചെയ്യുന്ന എന്തും കേട്ട് Live Audio ലൈറ്റുകൾ തനിയെ പ്രവർത്തിപ്പിക്കും: DJ സെറ്റ്, YouTube, Spotify, അല്ലെങ്കിൽ മൈക്ക് വഴി ഒരു ബാൻഡ്. ഒന്നും റെക്കോർഡ് ചെയ്യുന്നില്ല.</p>
+      <figure><img src="img/live-audio.webp" width="1600" height="817" alt="Live Audio ഓൺ: കേൾക്കുന്ന എനർജി ഇടതുവശത്തും ലൈവ് ടെമ്പോ മുകളിലും കാണാം." loading="lazy" decoding="async"><figcaption>Live Audio ഓൺ: കേൾക്കുന്ന എനർജി ഇടതുവശത്തും ലൈവ് ടെമ്പോ മുകളിലും കാണാം.</figcaption></figure>
+      <ol class="steps">
+        <li>പാട്ട് പ്ലേ ചെയ്ത് താഴെ വലതുവശത്തെ <span class="ui">Live Audio</span> അമർത്തുക, അല്ലെങ്കിൽ <kbd>Ctrl+L</kbd>.</li>
+        <li>Live പേജിലെ <span class="ui">All PC audio</span> അമർത്തി എന്ത് കേൾക്കണമെന്ന് തിരഞ്ഞെടുക്കുക: എല്ലാ ശബ്ദവും, ചില ആപ്പുകൾ മാത്രം, അല്ലെങ്കിൽ മൈക്ക്.</li>
+        <li><span class="ui">Auto show</span> ഓൺ ആക്കിയാൽ ലൈറ്റുകൾ തനിയെ പ്രവർത്തിക്കും. <span class="ui">Energy drives the rig</span> ഓൺ ആണെങ്കിൽ ശാന്തമായ പാട്ടിൽ ലൈറ്റുകൾ മങ്ങുകയും വേഗം കുറയുകയും ചെയ്യും.</li>
+        <li>ബീറ്റ് ശരിയല്ലെങ്കിൽ പാട്ടിനൊപ്പം <kbd>T</kbd> കുറച്ചു തവണ അമർത്തുക.</li>
+      </ol>
+      <figure class="small"><img src="img/source.webp" width="728" height="550" alt="എന്ത് കേൾക്കണം." loading="lazy" decoding="async"><figcaption>എന്ത് കേൾക്കണം.</figcaption></figure>
+      <div class="tip"><p>rekordbox ശബ്ദം നേരിട്ട് DJ കൺട്രോളറിലേക്കാണ് അയയ്ക്കുന്നത്, അതുകൊണ്ട് Windows-ന് കേൾക്കാനാകില്ല. rekordbox-ൽ Preferences, Audio തുറന്ന് PC MASTER OUT ഓൺ ചെയ്യുക.</p></div>
+      <p>ശബ്ദത്തിന്റെ ഒരു ഭാഗം (ഉദാഹരണത്തിന് ബാസ്) കൊണ്ട് ഒരു playback പ്രവർത്തിപ്പിക്കാൻ <span class="ui">Triggers…</span> ഉപയോഗിക്കുക. <span class="ui">Add trigger</span> അമർത്തി, കേൾക്കേണ്ട ഭാഗം തിരഞ്ഞെടുത്ത്, പ്രവർത്തിപ്പിക്കേണ്ട playback-കൾ ചേർക്കുക.</p>
+      <figure class="narrow"><img src="img/triggers.webp" width="1030" height="876" alt="Audio triggers: ഓരോന്നും ശബ്ദത്തിന്റെ ഒരു ഭാഗം കേൾക്കുന്നു." loading="lazy" decoding="async"><figcaption>Audio triggers: ഓരോന്നും ശബ്ദത്തിന്റെ ഒരു ഭാഗം കേൾക്കുന്നു.</figcaption></figure>
+    </section>
+
+    <section id="program">
+      <h2><span class="n">08</span>സ്വന്തം ലുക്കുകൾ ഉണ്ടാക്കാം (Program)</h2>
+      <figure><img src="img/program.webp" width="1600" height="817" alt="Program: ഇടത്ത് കൈകൊണ്ട് നിയന്ത്രിക്കാൻ, നടുവിൽ playback, വലത്ത് 83 ഇഫക്റ്റുകൾ." loading="lazy" decoding="async"><figcaption>Program: ഇടത്ത് കൈകൊണ്ട് നിയന്ത്രിക്കാൻ, നടുവിൽ playback, വലത്ത് 83 ഇഫക്റ്റുകൾ.</figcaption></figure>
+      <h3>ലൈറ്റുകൾ കൈകൊണ്ട് നിയന്ത്രിക്കാം</h3>
+      <p>സ്റ്റേജിലോ Patch പേജിലോ ലൈറ്റുകൾ തിരഞ്ഞെടുക്കുക. പിന്നെ നിറം തിരഞ്ഞെടുക്കാം, <span class="ui">Intensity</span> നീക്കാം, അല്ലെങ്കിൽ പൊട്ട് വലിച്ച് ഹെഡുകളുടെ ദിശ മാറ്റാം. താഴെ ഓരോ ചാനലിനും സ്ലൈഡർ ഉണ്ട്. <span class="ui">Let go</span> അമർത്തിയാൽ അവ ഷോയിലേക്ക് മടങ്ങും.</p>
+      <h3>ഇഫക്റ്റുകളിൽ നിന്ന് playback ഉണ്ടാക്കാം</h3>
+      <ol class="steps">
+        <li><span class="ui">Playbacks</span> എന്നതിൽ <span class="ui">New</span> അമർത്തി എന്തിൽ തുടങ്ങണമെന്ന് തിരഞ്ഞെടുക്കുക.</li>
+        <li>വലതുവശത്ത് Circle, Figure of Eight പോലുള്ള ഒരു ഇഫക്റ്റിനു മുകളിൽ മൗസ് വച്ച് <span class="ui">Add</span> അമർത്തുക. അത് എങ്ങനെ നീങ്ങുമെന്ന് പ്രിവ്യൂവിൽ കാണാം.</li>
+        <li>വലുപ്പം, വേഗം, വിന്യാസം എന്നിവ സെറ്റ് ചെയ്യുക. ഏത് ലൈറ്റുകളിൽ വേണമെന്ന് <span class="ui">Runs on</span> എന്നതിൽ തിരഞ്ഞെടുക്കുക.</li>
+        <li><span class="ui">Run</span> ഓൺ ചെയ്യുക. ഈ playback ഇനി Live പേജിലും കാണാം.</li>
+      </ol>
+      <h3>പ്രീസെറ്റും ക്യൂവും</h3>
+      <p>ഇഷ്ടപ്പെട്ട നിറം, ദിശ, ബീം എന്നിവ <span class="ui">Presets</span> എന്നതിൽ സൂക്ഷിക്കാം. <span class="ui">Keep</span> അമർത്തിയാൽ ഇപ്പോഴുള്ളത് സേവ് ആകും; വീണ്ടും ഉപയോഗിക്കാൻ പ്രീസെറ്റിൽ ക്ലിക്ക് ചെയ്യുക.</p>
+      <figure><img src="img/presets.webp" width="1600" height="817" alt="നിറം, ദിശ, ബീം എന്നിവയുടെ പ്രീസെറ്റുകൾ." loading="lazy" decoding="async"><figcaption>നിറം, ദിശ, ബീം എന്നിവയുടെ പ്രീസെറ്റുകൾ.</figcaption></figure>
+      <p>സ്റ്റേജിലെ മുഴുവൻ ലുക്കാണ് ഒരു ക്യൂ. <span class="ui">Record cue</span> അമർത്തിയാൽ അത് പട്ടികയിൽ ചേരും; <span class="ui">GO</span> അമർത്തി ഒന്നൊന്നായി മുന്നോട്ട് പോകാം. പേര്, ഫേഡ് എന്നിവ മാറ്റാനും പുതുക്കാനും ക്യൂവിൽ റൈറ്റ് ക്ലിക്ക് ചെയ്യുക. <span class="ui">Run by itself</span> ഓൺ ആണെങ്കിൽ തനിയെ മുന്നോട്ട് പോകും.</p>
+      <figure><img src="img/cues.webp" width="1600" height="817" alt="ക്യൂ സ്റ്റാക്ക്: ഒന്നിനു പുറകെ ഒന്നായി ലുക്കുകൾ, ഓരോന്നിനും ഫേഡ്." loading="lazy" decoding="async"><figcaption>ക്യൂ സ്റ്റാക്ക്: ഒന്നിനു പുറകെ ഒന്നായി ലുക്കുകൾ, ഓരോന്നിനും ഫേഡ്.</figcaption></figure>
+    </section>
+
+    <section id="perform">
+      <h2><span class="n">09</span>ഷോ നടത്താം (Live)</h2>
+      <figure><img src="img/live-close.webp" width="1230" height="816" alt="പാട്ടുകളും Live Audio-യും, പാഡുകളും ഫേഡറുകളും, ക്യൂ സ്റ്റാക്കും." loading="lazy" decoding="async"><figcaption>പാട്ടുകളും Live Audio-യും, പാഡുകളും ഫേഡറുകളും, ക്യൂ സ്റ്റാക്കും.</figcaption></figure>
+      <ul>
+        <li><span class="ui">Execute</span>: playback തുടങ്ങാൻ പാഡിൽ ക്ലിക്ക് ചെയ്യുക, നിർത്താൻ വീണ്ടും ക്ലിക്ക് ചെയ്യുക. 1 മുതൽ 4 വരെ പേജുകളിൽ കൂടുതൽ പാഡുകളുണ്ട്.</li>
+        <li><span class="ui">Faders</span>: playback പതുക്കെ കൂട്ടാം, അല്ലെങ്കിൽ <span class="ui">▲</span> അമർത്തിപ്പിടിച്ച് ഫുൾ ഫ്ലാഷ് നൽകാം.</li>
+        <li><span class="ui">GO</span> അല്ലെങ്കിൽ <kbd>G</kbd>: അടുത്ത ക്യൂ. <span class="ui">BACK</span> മുമ്പത്തേതിലേക്ക്, <span class="ui">Release</span> അത് ഫേഡ് ഔട്ട് ചെയ്യും.</li>
+        <li><span class="ui">Release all</span> എല്ലാ playback-കളും നിർത്തും. <span class="ui">Blackout</span> അല്ലെങ്കിൽ <kbd>Ctrl+B</kbd> എല്ലാം ഉടൻ ഇരുട്ടാക്കും.</li>
+      </ul>
+    </section>
+
+    <section id="channels">
+      <h2><span class="n">10</span>നേരിട്ട് ചാനലുകൾ (Channels)</h2>
+      <p>ഓരോ യൂണിവേഴ്സിലെയും 512 ചാനലുകൾക്കും Channels പേജിൽ ഫേഡർ ഉണ്ട്. ലൈറ്റ് ടെസ്റ്റ് ചെയ്യാനും ഒരു ചാനൽ എന്തു ചെയ്യുന്നു എന്നറിയാനും ഇത് ഉപയോഗിക്കാം. ഉയർത്തിയ ചാനൽ <span class="ui">Clear all</span> അമർത്തുന്നതുവരെ ഷോയ്ക്ക് മുകളിൽ നിൽക്കും.</p>
+      <figure><img src="img/channels.webp" width="1600" height="817" alt="ഉയർത്തിയ ചാനലുകൾ മഞ്ഞനിറത്തിൽ കാണാം." loading="lazy" decoding="async"><figcaption>ഉയർത്തിയ ചാനലുകൾ മഞ്ഞനിറത്തിൽ കാണാം.</figcaption></figure>
+    </section>
+
+    <section id="midi">
+      <h2><span class="n">11</span>MIDI കൺട്രോളർ ഉപയോഗിക്കാം</h2>
+      <ol class="steps">
+        <li>കൺട്രോളർ കണക്ട് ചെയ്ത് മുകളിലെ <span class="ui">MIDI</span> അമർത്തി <span class="ui">Use MIDI</span> ഓൺ ചെയ്യുക.</li>
+        <li><span class="ui">Learn on the screens</span> അമർത്തുക. നിയന്ത്രിക്കാവുന്നതെല്ലാം പർപ്പിൾ നിറമാകും.</li>
+        <li>പർപ്പിൾ നിറമുള്ള പാഡിലോ ഫേഡറിലോ ബട്ടണിലോ ക്ലിക്ക് ചെയ്ത്, കൺട്രോളറിലെ പാഡോ ഫേഡറോ നോബോ തൊടുക. റൈറ്റ് ക്ലിക്ക് ചെയ്താൽ അത് മറക്കും.</li>
+        <li><span class="ui">Done</span> അമർത്തുക.</li>
+      </ol>
+      <figure class="narrow"><img src="img/midi.webp" width="854" height="965" alt="MIDI വിൻഡോ. പാഡ് ഓൺ/ഓഫ് ആകണോ, അമർത്തിപ്പിടിക്കുമ്പോൾ മാത്രം പ്രവർത്തിക്കണോ എന്ന് Pads എന്നതിൽ തിരഞ്ഞെടുക്കാം." loading="lazy" decoding="async"><figcaption>MIDI വിൻഡോ. പാഡ് ഓൺ/ഓഫ് ആകണോ, അമർത്തിപ്പിടിക്കുമ്പോൾ മാത്രം പ്രവർത്തിക്കണോ എന്ന് <span class="ui">Pads</span> എന്നതിൽ തിരഞ്ഞെടുക്കാം.</figcaption></figure>
+      <figure><img src="img/midi-learn.webp" width="1600" height="817" alt="Live പേജിൽ പഠിപ്പിക്കൽ: പർപ്പിൾ നിറമുള്ളതെല്ലാം പാഡിനോ ഫേഡറിനോ നൽകാം." loading="lazy" decoding="async"><figcaption>Live പേജിൽ പഠിപ്പിക്കൽ: പർപ്പിൾ നിറമുള്ളതെല്ലാം പാഡിനോ ഫേഡറിനോ നൽകാം.</figcaption></figure>
+    </section>
+
+    <section id="files">
+      <h2><span class="n">12</span>സേവ് ചെയ്യൽ, തുറക്കൽ, ക്രമീകരണങ്ങൾ</h2>
+      <p>ഷോ .wlshow ഫയലായി സേവ് ചെയ്യാൻ <kbd>Ctrl+S</kbd> അമർത്തുക. ലൈറ്റുകൾ, playback, ക്യൂ, ടൈംലൈൻ, ആവശ്യമായ പ്രൊഫൈലുകൾ എന്നിവ അതിലുണ്ട്. പാട്ടുകളുടെ ഫയലുകൾ അതിൽ ഇല്ല; മറ്റൊരു PC-യിലേക്ക് മാറുമ്പോൾ അവയും കോപ്പി ചെയ്യുക.</p>
+      <figure class="narrow"><img src="img/file-menu.webp" width="1000" height="560" alt="File മെനു. New show with this rig ലൈറ്റുകൾ നിലനിർത്തി പുതിയ ഷോ തുടങ്ങും." loading="lazy" decoding="async"><figcaption>File മെനു. <span class="ui">New show with this rig</span> ലൈറ്റുകൾ നിലനിർത്തി പുതിയ ഷോ തുടങ്ങും.</figcaption></figure>
+      <div class="tip"><p>ഏതാനും സെക്കൻഡ് കൂടുമ്പോൾ ആപ്പ് തനിയെ നിങ്ങളുടെ വർക്ക് സൂക്ഷിക്കുന്നു. PC ഓഫ് ആയാലും അടുത്ത തവണ തുറക്കുമ്പോൾ ഷോ തിരികെ കിട്ടും.</p></div>
+      <p><span class="ui">Settings…</span> (<kbd>Ctrl+,</kbd>) എന്നതിൽ സ്ക്രീനിലെ എല്ലാറ്റിന്റെയും വലുപ്പം മാറ്റാം. പഴയ PC-യിൽ സ്റ്റേജ് പതുക്കെയാണെങ്കിൽ <span class="ui">Smooth edges in the 3D stage</span> ഓഫ് ചെയ്യുക.</p>
+      <figure class="narrow"><img src="img/settings.webp" width="779" height="820" alt="ഈ PC-യുടെ ക്രമീകരണങ്ങൾ." loading="lazy" decoding="async"><figcaption>ഈ PC-യുടെ ക്രമീകരണങ്ങൾ.</figcaption></figure>
+    </section>
+
+    <section id="keys">
+      <h2><span class="n">13</span>കീബോർഡ് ഷോർട്ട്കട്ടുകൾ</h2>
+      <div class="table-wrap"><table class="table"><tr><th>കീ</th><th>എന്തു ചെയ്യും</th></tr>
+        <tr><td><kbd>Space</kbd></td><td>പാട്ട് പ്ലേ / പോസ്</td></tr>
+        <tr><td><kbd>Ctrl+B</kbd></td><td>Blackout ഓൺ / ഓഫ്</td></tr>
+        <tr><td><kbd>Ctrl+L</kbd></td><td>Live Audio ഓൺ / ഓഫ്</td></tr>
+        <tr><td><kbd>T</kbd></td><td>ടെമ്പോ ടാപ്പ് ചെയ്യാൻ (Live Audio)</td></tr>
+        <tr><td><kbd>G</kbd></td><td>അടുത്ത ക്യൂ (Live പേജ്)</td></tr>
+        <tr><td><kbd>Ctrl+1</kbd> – <kbd>Ctrl+6</kbd></td><td>Patch, Program, Timeline, Live, Channels, Output</td></tr>
+        <tr><td><kbd>Ctrl+K</kbd></td><td>തിരയുക (Search)</td></tr>
+        <tr><td><kbd>Ctrl+S</kbd> / <kbd>Ctrl+O</kbd> / <kbd>Ctrl+N</kbd></td><td>സേവ്, തുറക്കുക, പുതിയ ഷോ</td></tr>
+        <tr><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>പഴയപടിയാക്കുക, വീണ്ടും ചെയ്യുക</td></tr>
+        <tr><td><kbd>S</kbd> / <kbd>M</kbd> / <kbd>L</kbd></td><td>Timeline-ൽ: ബ്ലോക്ക് മുറിക്കുക, മാർക്കർ ഇടുക, ഒരു ഭാഗം ലൂപ്പ് ചെയ്യുക</td></tr>
+        <tr><td><kbd>Ctrl+Shift+P</kbd></td><td>സ്റ്റേജ് കാണിക്കുക / മറയ്ക്കുക</td></tr>
+      </table></div>
+    </section>
+
+    <section id="help">
+      <h2><span class="n">14</span>എന്തെങ്കിലും ശരിയല്ലെങ്കിൽ</h2>
+      <div class="table-wrap"><table class="table"><tr><th>പ്രശ്നം</th><th>ഇത് ചെയ്തു നോക്കുക</th></tr>
+        <tr><td>ലൈറ്റുകൾ ഒന്നും കത്തുന്നില്ല</td><td>ബട്ടണിൽ <span class="ui">DMX ON</span> ആണോ, <span class="ui">Blackout</span> ഓഫ് ആണോ, <span class="ui">MASTER</span> ഉയർത്തിയിട്ടുണ്ടോ എന്ന് നോക്കുക. പിന്നെ Output പേജിലെ ഉപകരണം പരിശോധിക്കുക.</td></tr>
+        <tr><td>ഒരു ലൈറ്റ് തെറ്റായി പ്രവർത്തിക്കുന്നു</td><td>ലൈറ്റിലെ അഡ്രസോ ചാനൽ മോഡോ ആപ്പിലേതുമായി ചേരുന്നില്ല. ലൈറ്റിന്റെ ഡിസ്പ്ലേ Patch പേജുമായും, മാനുവൽ പ്രൊഫൈലുമായും ഒത്തുനോക്കുക.</td></tr>
+        <tr><td>നെറ്റ്‌വർക്കിൽ ഒന്നും കണ്ടെത്തുന്നില്ല</td><td>PC-യും controller-ഉം ഒരേ Wi-Fi-യിലോ നെറ്റ്‌വർക്കിലോ ആയിരിക്കണം; Windows Firewall ആപ്പിന് അനുമതി നൽകണം. സാധിക്കുമെങ്കിൽ USB കേബിൾ ഉപയോഗിച്ച് നോക്കുക.</td></tr>
+        <tr><td>Live Audio ഒന്നും കേൾക്കുന്നില്ല</td><td>പാട്ട് Windows-ന്റെ default ഔട്ട്പുട്ടിലൂടെയാണോ വരുന്നതെന്നും <span class="ui">What to hear</span> ശരിയാണോ എന്നും നോക്കുക.</td></tr>
+        <tr><td>സ്റ്റേജ് പതുക്കെയാണ്</td><td>Settings-ൽ <span class="ui">Smooth edges in the 3D stage</span> ഓഫ് ചെയ്യുക, അല്ലെങ്കിൽ <span class="ui">Plan</span> ഉപയോഗിക്കുക.</td></tr>
+      </table></div>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in">സംശയങ്ങളുണ്ടോ? എഴുതുക: <a href="mailto:pscretn@gmail.com">pscretn@gmail.com</a> &middot; <a href="privacy.html">സ്വകാര്യതാ നയം</a> &middot; &copy; 2026 TrilitLabs</div></footer>
+</body>
+</html>
