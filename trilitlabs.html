@@ -901,7 +901,11 @@
         <h3>Or take over.</h3>
         <p>Set colour and aim by hand, make looks from 83 effects, record them as cues and step through with GO. Pads, faders and MIDI controllers work as on a console. The 3D stage shows every fixture where it really stands, so you can build a show before the lights arrive.</p>
         <div class="cta">
-          <a class="btn btn-hot" id="dl-primary" href="https://github.com/pscretn/wavelink-dmx-lightshow/releases/latest" target="_blank" rel="noopener">
+          <a class="btn btn-hot" href="https://apps.microsoft.com/detail/9N5D0N8562NB" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zm8.5-1.1L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.4z"/></svg>
+            <span>Get it from the Microsoft Store</span>
+          </a>
+          <a class="btn" id="dl-primary" href="https://github.com/pscretn/wavelink-dmx-lightshow/releases/latest" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
             <span id="dl-label">Download</span>
           </a>
@@ -914,9 +918,9 @@
           <a href="WaveLinkDMXLightShow/guide-hi.html" lang="hi" style="text-decoration:underline">हिन्दी</a>.
         </p>
         <p class="dl-note">
-          Free. Windows 10 and 11, 64-bit. <span id="dl-store-note">Coming soon to the Microsoft Store.</span>
-          <b>First run:</b> Windows may say &ldquo;Windows protected your PC&rdquo;
-          because the installer is not code-signed. Click <b>More info</b>, then
+          Free. Windows 10 and 11, 64-bit. Get it from the Microsoft Store, or download the installer directly.
+          <b>Direct download:</b> Windows may say &ldquo;Windows protected your PC&rdquo;
+          because that installer is not code-signed. Click <b>More info</b>, then
           <b>Run anyway</b>.
           <span id="dl-other"></span>
         </p>
@@ -1900,7 +1904,7 @@
 </script>
 
 <script>
-  /* Only a Windows build is published, so hand Windows visitors the installer
+  /* The Microsoft Store button is the main way in. Only a Windows build is published, so hand Windows visitors the installer
      directly and send everyone else to the releases page rather than offering
      them a file they cannot run. */
   (function () {
@@ -1908,29 +1912,18 @@
     /* Deliberately unversioned: the link then survives every release without
        the site needing a change. */
     var installer = 'WaveLink-DMX-LightShow-Setup.exe';
-    /* The app's page in the Microsoft Store. Empty until it is published there:
-       put the address here and a Store button appears beside the download. */
-    var store = '';
 
     var btn = document.getElementById('dl-primary');
     var label = document.getElementById('dl-label');
     var note = document.getElementById('dl-other');
     if (!btn || !label) return;
 
-    if (store) {
-      var s = document.createElement('a');
-      s.className = 'btn'; s.href = store; s.target = '_blank'; s.rel = 'noopener';
-      s.textContent = 'Get it from the Microsoft Store';
-      btn.insertAdjacentElement('afterend', s);
-      document.getElementById('dl-store-note').textContent = 'Also in the Microsoft Store.';
-    }
-
     var ua = navigator.userAgent || '';
     var isWindows = /Windows NT/.test(ua);
 
     if (isWindows) {
       btn.href = base + installer;
-      label.textContent = 'Download for Windows';
+      label.textContent = 'Download the installer';
     } else {
       label.textContent = 'Downloads';
       if (note) note.textContent = 'Windows build only for now.';
