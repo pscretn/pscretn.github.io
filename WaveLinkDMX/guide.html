@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to use WaveLink DMX</title>
+<meta name="description" content="From connecting the controller to playing your own effects, step by step.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="../images/wavelink_icon.webp">
+<link rel="alternate" hreflang="en" href="https://pscretn.com/WaveLinkDMX/guide.html">
+<link rel="alternate" hreflang="ml" href="https://pscretn.com/WaveLinkDMX/guide-ml.html">
+<link rel="alternate" hreflang="hi" href="https://pscretn.com/WaveLinkDMX/guide-hi.html">
+<link rel="alternate" hreflang="te" href="https://pscretn.com/WaveLinkDMX/guide-te.html">
+<link rel="alternate" hreflang="ta" href="https://pscretn.com/WaveLinkDMX/guide-ta.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050608; --raised: #0D1117; --raised-2: #121821;
+    --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
+    --white: #F2F4F6; --muted: #8D97A3; --amber: #F5AA1F; --mint: #1CC6C6; --blue: #1C93DD;
+    --tri: linear-gradient(90deg, #F5AA1F, #1CC6C6 50%, #1C93DD);
+    --sans: "Inter Tight", "Segoe UI", "Nirmala UI", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+  body {
+    margin: 0; color: var(--white); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background:
+      radial-gradient(60rem 30rem at 85% -5%, rgba(245,170,31,.12), transparent 60%),
+      radial-gradient(50rem 28rem at -10% 40%, rgba(28,198,198,.08), transparent 60%),
+      var(--bg);
+  }
+  a { color: var(--mint); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+  ::selection { background: var(--amber); color: var(--bg); }
+
+  .top { border-bottom: 1px solid var(--line); }
+  .top .in { width: min(1240px, 100%); margin: 0 auto; padding: 1rem 16px; display: flex; align-items: center; gap: 1rem; }
+  .top img { width: 40px; height: 40px; border-radius: 10px; }
+  .top b { font-weight: 800; letter-spacing: -.01em; }
+  .top small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+  .top .back { margin-left: auto; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 520px) { .top .back span { display: none; } }
+
+  .layout { width: min(1240px, 100%); margin: 0 auto; padding: 0 16px 5rem; display: grid; grid-template-columns: 1fr; gap: 3rem; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 250px minmax(0, 1fr); } }
+
+  nav.toc { display: none; }
+  @media (min-width: 1000px) {
+    nav.toc { display: block; position: sticky; top: 1.5rem; align-self: start; padding-top: 3rem; max-height: calc(100vh - 3rem); overflow: auto; }
+  }
+  nav.toc p { margin: 0 0 .6rem; color: var(--muted); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  nav.toc a { display: block; color: var(--muted); padding: .28rem 0 .28rem .8rem; border-left: 2px solid var(--line); font-size: .95rem; }
+  nav.toc a:hover { color: var(--white); border-left-color: var(--amber); text-decoration: none; }
+
+  header.hero { padding: 3.5rem 0 1rem; }
+  .kicker { color: var(--amber); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.03em; margin: .4rem 0 1rem; font-weight: 800; }
+  .lede { color: #C9D0D8; font-size: 1.2rem; max-width: 46rem; margin: 0; }
+  .bar { height: 3px; width: 120px; background: var(--tri); border-radius: 3px; margin: 1.6rem 0 0; }
+
+  .mobile-toc { margin: 1.5rem 0 0; padding: 1rem 1.2rem; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; }
+  .mobile-toc summary { cursor: pointer; font-weight: 700; }
+  .mobile-toc a { display: inline-block; margin: .35rem .9rem 0 0; font-size: .95rem; }
+  @media (min-width: 1000px) { .mobile-toc { display: none; } }
+
+  section { padding-top: 3rem; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; margin: 0 0 .8rem; font-weight: 800; display: flex; align-items: baseline; gap: .7rem; }
+  h2 .n { font-size: .9rem; color: var(--amber); font-weight: 700; font-family: var(--mono); }
+  h3 { font-size: 1.15rem; margin: 1.8rem 0 .4rem; font-weight: 700; }
+  p { margin: .6rem 0; color: #D3D9E0; }
+  ul, ol { padding-left: 1.3rem; margin: .5rem 0; color: #D3D9E0; }
+  li { margin: .3rem 0; }
+  b, strong { color: var(--white); font-weight: 700; }
+  .ui { display: inline-block; padding: .05rem .45rem; border-radius: 6px; background: var(--raised-2); border: 1px solid var(--line-2); font-size: .92em; font-weight: 600; color: var(--white); white-space: nowrap; }
+  kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: .05rem .4rem; border-radius: 6px; background: #1A212C; border: 1px solid var(--line-2); border-bottom-width: 2px; font: 600 .85em var(--mono); color: var(--white); }
+
+  figure { margin: 1.4rem 0; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  figcaption { padding: .7rem 1rem; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: .7rem 0 .7rem 3rem; border-bottom: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: .7rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(245,170,31,.14); color: var(--amber); font-weight: 800; font-size: .95rem; }
+
+  .tip { margin: 1.2rem 0; padding: .9rem 1.1rem; border-radius: 12px; background: rgba(28,198,198,.07); border: 1px solid rgba(28,198,198,.28); }
+  .tip.warm { background: rgba(245,170,31,.07); border-color: rgba(245,170,31,.3); }
+  .tip p { margin: .2rem 0; }
+  .tip b:first-child { color: var(--mint); }
+  .tip.warm b:first-child { color: var(--amber); }
+
+  .grid2 { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; }
+  .card h4 { margin: 0 0 .3rem; font-size: 1rem; }
+  .card p { margin: 0; font-size: .97rem; color: #C3CAD3; }
+
+  .table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .97rem; }
+  .table-wrap { overflow-x: auto; }
+  .table th, .table td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table th { color: var(--muted); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .table td:first-child { white-space: nowrap; }
+
+  .cta { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.4rem; padding: .85rem 1.3rem; border-radius: 12px; background: var(--amber); color: #0B0D10; font-weight: 800; }
+  .cta:hover { text-decoration: none; filter: brightness(1.08); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  footer .in { width: min(1240px, 100%); margin: 0 auto; padding: 1.5rem 16px 2.5rem; }
+
+  .langs { display: flex; gap: .4rem; margin-left: auto; }
+  .langs a { padding: .3rem .7rem; border-radius: 99px; border: 1px solid var(--line-2); color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .langs a:hover { color: var(--white); text-decoration: none; }
+  .langs a[aria-current] { background: var(--mint); border-color: var(--mint); color: #06100F; font-weight: 700; }
+  .top .back { margin-left: 0; }
+  @media (max-width: 640px) { .top .in { flex-wrap: wrap; } .langs { order: 3; margin-left: 0; width: 100%; } .top .back { margin-left: auto; } }
+  .layout > * { min-width: 0; }
+  @media (max-width: 999px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui { white-space: normal; } .table td:first-child { white-space: normal; } .table th, .table td { padding: .55rem .5rem; } }
+  figure.narrow { max-width: 760px; }
+  figure.small { max-width: 560px; }
+  :root:not([lang=en]) h1 { line-height: 1.25; letter-spacing: 0; font-size: clamp(1.7rem, 4.2vw, 2.7rem); }
+  :root:not([lang=en]) h2 { letter-spacing: 0; line-height: 1.35; }
+  :root:not([lang=en]) body { line-height: 1.8; }
+  :root:not([lang=en]) .kicker, :root:not([lang=en]) .table th, :root:not([lang=en]) nav.toc p, :root:not([lang=en]) .top small { letter-spacing: 0; text-transform: none; }
+  @media print {
+    :root { --bg: #fff; --raised: #fff; --raised-2: #f2f4f6; --line: #d5dae0; --line-2: #b9c1ca; --white: #10151b; --muted: #55606c; --mint: #0b7f7f; --amber: #a86b00; }
+    body { background: #fff; } p, ul, ol, .lede, .card p { color: #222a33; } kbd { background: #f2f4f6; }
+    .top, nav.toc, .mobile-toc, .cta { display: none; } .layout { display: block; } figure, .steps li, tr, .tip { break-inside: avoid; } h2, h3 { break-after: avoid; }
+  }
+  .figs { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; margin: 1.2rem 0; }
+  .figs figure { margin: 0; width: 100%; }
+  .figs figure.part { width: auto; max-width: 100%; }
+  .figs img { display: block; width: 100%; height: auto; }
+  .figs figure.part img { width: auto; max-width: 100%; max-height: 560px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <img src="../images/wavelink_icon.webp" alt="" width="40" height="40">
+    <div><b>WaveLink DMX</b><small>Guide</small></div>
+    <nav class="langs" aria-label="Language"><a href="guide.html" lang="en" hreflang="en" aria-current="page">English</a><a href="guide-ml.html" lang="ml" hreflang="ml">മലയാളം</a><a href="guide-hi.html" lang="hi" hreflang="hi">हिन्दी</a><a href="guide-te.html" lang="te" hreflang="te">తెలుగు</a><a href="guide-ta.html" lang="ta" hreflang="ta">தமிழ்</a></nav>
+    <a class="back" href="../trilitlabs.html#app" aria-label="Back to TrilitLabs">&larr; <span>Back to TrilitLabs</span></a>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc" aria-label="What is inside">
+    <p>What is inside</p>
+    <a href="#screen">Know the screen</a>
+    <a href="#connect">Connect the controller</a>
+    <a href="#patch">Add your lights</a>
+    <a href="#hand">Control lights by hand</a>
+    <a href="#scenes">Save and play scenes</a>
+    <a href="#stage">Show the app where the lights are</a>
+    <a href="#effects">Make and play effects</a>
+    <a href="#own">Make your own effect</a>
+    <a href="#move">Move the moving heads</a>
+    <a href="#song">A light show for a song</a>
+    <a href="#live">Follow music playing now</a>
+    <a href="#blackout">Switch everything off fast</a>
+    <a href="#setup">Settings</a>
+    <a href="#fix">If something does not work</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="kicker">Guide</div>
+      <h1>How to use WaveLink DMX</h1>
+      <p class="lede">From connecting the controller to playing your own effects, step by step.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.trilitlabs.wavelinkdmx">Get the app on Google Play</a>
+      <p><a href="WaveLink_DMX_Manual_English.pdf">Download as PDF</a></p>
+      <div class="bar"></div>
+      <details class="mobile-toc"><summary>What is inside</summary>
+    <a href="#screen">Know the screen</a>
+    <a href="#connect">Connect the controller</a>
+    <a href="#patch">Add your lights</a>
+    <a href="#hand">Control lights by hand</a>
+    <a href="#scenes">Save and play scenes</a>
+    <a href="#stage">Show the app where the lights are</a>
+    <a href="#effects">Make and play effects</a>
+    <a href="#own">Make your own effect</a>
+    <a href="#move">Move the moving heads</a>
+    <a href="#song">A light show for a song</a>
+    <a href="#live">Follow music playing now</a>
+    <a href="#blackout">Switch everything off fast</a>
+    <a href="#setup">Settings</a>
+    <a href="#fix">If something does not work</a>
+      </details>
+    </header>
+
+    <section id="screen">
+      <h2><span class="n">01</span><span>Know the screen</span></h2>
+      <p>The bar on the left has five pages. Tap a name to open it.</p>
+      <div class="table-wrap"><table class="table"><tr><td><b>FADERS</b></td><td>Sliders for all 512 DMX channels. Save and play scenes.</td></tr><tr><td><b>FIXTURES</b></td><td>Add your lights. Set colour, position and level by hand.</td></tr><tr><td><b>EFFECTS</b></td><td>Make effects and play them.</td></tr><tr><td><b>SHOW</b></td><td>Lights that follow a song, or music playing now.</td></tr><tr><td><b>SETUP</b></td><td>Connection, controller Wi-Fi, updates and theme.</td></tr></table></div>
+      <div class="figs">
+      <figure><a href="img/screen-1.webp"><img src="img/screen-1.webp" width="1280" height="800" alt="Know the screen (1)"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> The dot at the top of the bar is green when the controller is connected. Tap the small blue character at the bottom, Trilit Buddy, to ask for help in English, Hindi or Malayalam.</p></div>
+    </section>
+
+    <section id="connect">
+      <h2><span class="n">02</span><span>Connect the controller</span></h2>
+      <p>Over Wi-Fi:</p>
+      <ol class="steps"><li>Switch the controller on.</li><li>In your phone's Wi-Fi settings, join <span class="ui" lang="en">wavelink_dmx…</span>. The password is on the label.</li><li>Open the app. The first time, choose a theme (<span class="ui" lang="en">Dark</span>, <span class="ui" lang="en">Light</span> or <span class="ui" lang="en">System</span>), then <span class="ui" lang="en">WaveLink controller</span>. It finds the controller by itself, and the dot turns green.</li></ol>
+      <p>WaveLink DMX 2.0 also works with a cable: join the controller and the phone with a USB-C OTG cable. No Wi-Fi is needed.</p>
+      <p>For an Art-Net node or a USB DMX interface, open <span class="ui" lang="en">SETUP</span> and choose <span class="ui" lang="en">Art-Net / USB DMX</span> under <span class="ui" lang="en">DEVICE TYPE</span>.</p>
+      <div class="figs">
+      <figure class="part"><a href="img/connect-1.webp"><img src="img/connect-1.webp" width="620" height="320" alt="Connect the controller (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/connect-2.webp"><img src="img/connect-2.webp" width="620" height="380" alt="Connect the controller (2)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/connect-3.webp"><img src="img/connect-3.webp" width="616" height="80" alt="Connect the controller (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> This Wi-Fi has no internet, so Android may offer to leave it. Choose <span class="ui" lang="en">Keep Wi-Fi connection</span>.</p></div>
+    </section>
+
+    <section id="patch">
+      <h2><span class="n">03</span><span>Add your lights</span></h2>
+      <p>The app must know each light and its DMX address.</p>
+      <ol class="steps"><li>Open <span class="ui" lang="en">FIXTURES</span> and tap <span class="ui" lang="en">PATCH</span>.</li><li>Choose the light under <span class="ui" lang="en">Select Personality</span>. If it is not there, close the box, tap the import button at the top right and pick its file (.json or .r20).</li><li>Type a name, and the <span class="ui" lang="en">Start Address</span>. Use the same address that is set on the light.</li><li>Tap <span class="ui" lang="en">Add</span>. The light now has a button at the bottom.</li></ol>
+      <div class="figs">
+      <figure><a href="img/patch-1.webp"><img src="img/patch-1.webp" width="1280" height="800" alt="Add your lights (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/patch-2.webp"><img src="img/patch-2.webp" width="400" height="440" alt="Add your lights (2)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/patch-3.webp"><img src="img/patch-3.webp" width="400" height="600" alt="Add your lights (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> Select a light and tap <span class="ui" lang="en">LOCATE</span>: it lights up, so you can see which one it is. Hold a light's button to rename it, change its address or reverse its pan and tilt.</p></div>
+    </section>
+
+    <section id="hand">
+      <h2><span class="n">04</span><span>Control lights by hand</span></h2>
+      <p>Open <span class="ui" lang="en">FIXTURES</span>.</p>
+      <ol class="steps"><li>Tap one light, or several, at the bottom. <span class="ui" lang="en">ALL</span> selects every light.</li><li>Tap or drag on the colour wheel to choose a colour.</li><li>Drag the round stick to aim a moving head.</li><li>Use the faders on the right for dimmer, strobe, gobo and the rest.</li></ol>
+      <div class="figs">
+      <figure><a href="img/hand-1.webp"><img src="img/hand-1.webp" width="1280" height="800" alt="Control lights by hand (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/hand-2.webp"><img src="img/hand-2.webp" width="1280" height="800" alt="Control lights by hand (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> No light? Raise <span class="ui" lang="en">DIMMER</span> first. Some moving heads also need <span class="ui" lang="en">SHUTTER</span> open.</p></div>
+    </section>
+
+    <section id="scenes">
+      <h2><span class="n">05</span><span>Save and play scenes</span></h2>
+      <p>A scene is a look you can bring back with one tap.</p>
+      <ol class="steps"><li>Set your lights the way you want them.</li><li>Open <span class="ui" lang="en">FADERS</span> and hold one of the buttons <span class="ui" lang="en">SC 1</span> to <span class="ui" lang="en">SC 10</span> until it is saved.</li><li>Tap that button to bring the look back.</li><li>Tap <span class="ui" lang="en">PLAY</span> to run the saved scenes of this bank one after another. <span class="ui" lang="en">CHASE ms</span> sets the speed.</li></ol>
+      <div class="figs">
+      <figure><a href="img/scenes-1.webp"><img src="img/scenes-1.webp" width="1280" height="480" alt="Save and play scenes (1)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> Each bank has its own scenes. Change the bank with the arrows beside <span class="ui" lang="en">BANK</span>.</p></div>
+    </section>
+
+    <section id="stage">
+      <h2><span class="n">06</span><span>Show the app where the lights are</span></h2>
+      <p>Effects travel across the stage in the right order when the app knows where each light hangs.</p>
+      <ol class="steps"><li>Open <span class="ui" lang="en">FIXTURES</span> and tap <span class="ui" lang="en">STAGE</span>.</li><li>Drag each light to its place. Or tap <span class="ui" lang="en">Arrange</span> to place them all at once.</li><li>To make a group, select its lights and tap <span class="ui" lang="en">New group</span>.</li></ol>
+      <div class="figs">
+      <figure><a href="img/stage-1.webp"><img src="img/stage-1.webp" width="1280" height="200" alt="Show the app where the lights are (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/stage-2.webp"><img src="img/stage-2.webp" width="1280" height="800" alt="Show the app where the lights are (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section id="effects">
+      <h2><span class="n">07</span><span>Make and play effects</span></h2>
+      <ol class="steps"><li>Open <span class="ui" lang="en">EFFECTS</span> and tap <span class="ui" lang="en">ADD</span>.</li><li>Choose a type: <span class="ui" lang="en">Light Effect</span> for colours, chases, rainbow, <span class="ui" lang="en">Colour Wash</span> and strobe, or <span class="ui" lang="en">Shape Generator</span> for moving heads.</li><li>Choose the lights. <span class="ui" lang="en">Add recommended</span> picks the ones that suit the effect.</li><li>Set the colours and the speed, then tap <span class="ui" lang="en">Save</span>. <span class="ui" lang="en">Colour Wash</span> works with 2 colours or more: tap + to add one.</li><li>Tap the effect to select it, then tap <span class="ui" lang="en">PLAY</span>. You can select more than one.</li></ol>
+      <div class="figs">
+      <figure class="part"><a href="img/effects-1.webp"><img src="img/effects-1.webp" width="508" height="752" alt="Make and play effects (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/effects-2.webp"><img src="img/effects-2.webp" width="508" height="752" alt="Make and play effects (2)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/effects-3.webp"><img src="img/effects-3.webp" width="1280" height="260" alt="Make and play effects (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> In a hurry? The star button at the top makes a full set of effects for your lights. Strobe light can harm people with photosensitive epilepsy, so warn your audience.</p></div>
+    </section>
+
+    <section id="own">
+      <h2><span class="n">08</span><span>Make your own effect</span></h2>
+      <p>Give every light its own colour and position, step by step.</p>
+      <ol class="steps"><li>Open <span class="ui" lang="en">FIXTURES</span> and tap <span class="ui" lang="en">MAKE EFFECT</span>.</li><li>Tap a light and set it. Tap it again to let it go, then tap the next light and set that one.</li><li>Tap <span class="ui" lang="en">Add step</span>. This saves the look of all the lights.</li><li>Set the next look and tap <span class="ui" lang="en">Add step</span> again. Add as many steps as you like.</li><li>Tap ▶ to try it.</li><li>Tap <span class="ui" lang="en">Save</span>, give it a name, and choose how long each step lasts.</li></ol>
+      <div class="figs">
+      <figure><a href="img/own-1.webp"><img src="img/own-1.webp" width="1280" height="200" alt="Make your own effect (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/own-2.webp"><img src="img/own-2.webp" width="1280" height="800" alt="Make your own effect (2)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/own-3.webp"><img src="img/own-3.webp" width="1280" height="300" alt="Make your own effect (3)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/own-4.webp"><img src="img/own-4.webp" width="508" height="460" alt="Make your own effect (4)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> Your effect is now on the <span class="ui" lang="en">EFFECTS</span> page. To change a step, tap its number, change the lights and tap <span class="ui" lang="en">Update</span>. Switch on <span class="ui" lang="en">Fade between steps</span> for a smooth change.</p></div>
+    </section>
+
+    <section id="move">
+      <h2><span class="n">09</span><span>Move the moving heads</span></h2>
+      <ol class="steps"><li>Open <span class="ui" lang="en">EFFECTS</span>, tap <span class="ui" lang="en">ADD</span> and choose <span class="ui" lang="en">Shape Generator</span>.</li><li>Choose your moving heads.</li><li>Choose a shape, such as a circle or a figure of eight.</li><li>Set the size, the spread between the heads and the speed.</li><li>Tap <span class="ui" lang="en">Save</span>, select the effect and tap <span class="ui" lang="en">PLAY</span>.</li></ol>
+      <div class="figs">
+      <figure class="part"><a href="img/move-1.webp"><img src="img/move-1.webp" width="508" height="752" alt="Move the moving heads (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/move-2.webp"><img src="img/move-2.webp" width="508" height="752" alt="Move the moving heads (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> Start small and slow, and check that no head hits anything or points at people's eyes.</p></div>
+    </section>
+
+    <section id="song">
+      <h2><span class="n">10</span><span>A light show for a song</span></h2>
+      <ol class="steps"><li>Open <span class="ui" lang="en">SHOW</span> and tap <span class="ui" lang="en">Load track</span>. Choose a song from your device.</li><li>Wait while the app finds the beat and makes the show.</li><li>Press play. The lights follow the song. If you add or change lights later, tap <span class="ui" lang="en">Regenerate</span>.</li></ol>
+      <div class="figs">
+      <figure><a href="img/song-1.webp"><img src="img/song-1.webp" width="1280" height="160" alt="A light show for a song (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/song-2.webp"><img src="img/song-2.webp" width="1280" height="800" alt="A light show for a song (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> <span class="ui" lang="en">New variation</span> gives you a different show for the same song. Tap a part of the song first to keep it as it is.</p></div>
+    </section>
+
+    <section id="live">
+      <h2><span class="n">11</span><span>Follow music playing now</span></h2>
+      <ol class="steps"><li>Open <span class="ui" lang="en">SHOW</span> and tap <span class="ui" lang="en">Live</span>.</li><li>Choose <span class="ui" lang="en">Device</span> for music playing on this phone, or <span class="ui" lang="en">Mic</span> for music in the room.</li><li>Tap <span class="ui" lang="en">Live Audio</span>. Allow it when Android asks.</li></ol>
+      <p>To choose the lights for each sound, such as bass or high notes, tap <span class="ui" lang="en">Effects</span>, then <span class="ui" lang="en">Sound</span>, then <span class="ui" lang="en">Sound response</span>. <span class="ui" lang="en">Suggest for my rig</span> fills it in for you.</p>
+      <div class="figs">
+      <figure><a href="img/live-1.webp"><img src="img/live-1.webp" width="1280" height="160" alt="Follow music playing now (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/live-2.webp"><img src="img/live-2.webp" width="1280" height="800" alt="Follow music playing now (2)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/live-3.webp"><img src="img/live-3.webp" width="608" height="752" alt="Follow music playing now (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> Some music apps do not let other apps hear them. Use <span class="ui" lang="en">Mic</span> then.</p></div>
+    </section>
+
+    <section id="blackout">
+      <h2><span class="n">12</span><span>Switch everything off fast</span></h2>
+      <ul><li>Tap <span class="ui" lang="en">BLACKOUT</span>: effects stop and all channels go to zero.</li><li>Hold <span class="ui" lang="en">BLACKOUT</span>: the lights go dark but the effects wait. Tap again and the look comes back.</li><li>The button is red while any light is on, and black when everything is at zero.</li></ul>
+      <div class="figs">
+      <figure><a href="img/blackout-1.webp"><img src="img/blackout-1.webp" width="1280" height="300" alt="Switch everything off fast (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/blackout-2.webp"><img src="img/blackout-2.webp" width="1280" height="300" alt="Switch everything off fast (2)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/blackout-3.webp"><img src="img/blackout-3.webp" width="1280" height="300" alt="Switch everything off fast (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2><span class="n">13</span><span>Settings</span></h2>
+      <p>Open <span class="ui" lang="en">SETUP</span>.</p>
+      <ul><li><span class="ui" lang="en">Theme</span>: <span class="ui" lang="en">Dark</span> for a dark room, <span class="ui" lang="en">Light</span> for daylight, <span class="ui" lang="en">System</span> for the same as your phone.</li><li><span class="ui" lang="en">Controller Wi-Fi</span>: change the controller's Wi-Fi name and password, or join it to your own network.</li><li><span class="ui" lang="en">Firmware</span>: tap <span class="ui" lang="en">Check for updates</span> with internet on. Then connect to the controller and tap <span class="ui" lang="en">Install</span>. Do not switch the controller off while it updates.</li></ul>
+      <div class="figs">
+      <figure><a href="img/setup-1.webp"><img src="img/setup-1.webp" width="1280" height="800" alt="Settings (1)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>Tip:</b> Forgot the Wi-Fi password? Switch the controller off and on three times, each time within 5 seconds. It goes back to its first Wi-Fi name and password.</p></div>
+    </section>
+
+    <section id="fix">
+      <h2><span class="n">14</span><span>If something does not work</span></h2>
+      <div class="table-wrap"><table class="table"><tr><td><b>The dot is red</b></td><td>Check that the controller is on and the phone is on its Wi-Fi. Then tap <span class="ui" lang="en">Reconnect</span> in <span class="ui" lang="en">SETUP</span>.</td></tr><tr><td><b>One light does not respond</b></td><td>Check that the address in the app is the same as on the light. Check the DMX cable, and that the light is in DMX mode.</td></tr><tr><td><b>The light is on the right address but dark</b></td><td>Raise <span class="ui" lang="en">DIMMER</span>, and open <span class="ui" lang="en">SHUTTER</span> if it has one.</td></tr><tr><td><b>Colours are wrong</b></td><td>The wrong personality was chosen. Delete the light and add it again with the right one.</td></tr><tr><td><b>A head moves the wrong way</b></td><td>Hold its button on <span class="ui" lang="en">FIXTURES</span> and switch on <span class="ui" lang="en">Invert pan</span> or <span class="ui" lang="en">Invert tilt</span>.</td></tr><tr><td><b>Effects stop when the screen is off</b></td><td>Allow the app to run in the background when Android asks.</td></tr></table></div>
+      <div class="figs">
+      <figure class="part"><a href="img/fix-1.webp"><img src="img/fix-1.webp" width="616" height="80" alt="If something does not work (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/fix-2.webp"><img src="img/fix-2.webp" width="400" height="600" alt="If something does not work (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section id="help">
+      <h2><span>Need more help?</span></h2>
+      <p><a href="https://www.instagram.com/trilitlabs/">Message us on Instagram: @trilitlabs</a></p>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in">WaveLink DMX by TrilitLabs</div></footer>
+</body>
+</html>

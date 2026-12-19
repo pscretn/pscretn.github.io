@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WaveLink DMX ఎలా వాడాలి</title>
+<meta name="description" content="కంట్రోలర్ కనెక్ట్ చేయడం నుండి మీ సొంత ఎఫెక్టులు ప్లే చేయడం వరకు, ఒక్కో దశగా.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="../images/wavelink_icon.webp">
+<link rel="alternate" hreflang="en" href="https://pscretn.com/WaveLinkDMX/guide.html">
+<link rel="alternate" hreflang="ml" href="https://pscretn.com/WaveLinkDMX/guide-ml.html">
+<link rel="alternate" hreflang="hi" href="https://pscretn.com/WaveLinkDMX/guide-hi.html">
+<link rel="alternate" hreflang="te" href="https://pscretn.com/WaveLinkDMX/guide-te.html">
+<link rel="alternate" hreflang="ta" href="https://pscretn.com/WaveLinkDMX/guide-ta.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050608; --raised: #0D1117; --raised-2: #121821;
+    --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
+    --white: #F2F4F6; --muted: #8D97A3; --amber: #F5AA1F; --mint: #1CC6C6; --blue: #1C93DD;
+    --tri: linear-gradient(90deg, #F5AA1F, #1CC6C6 50%, #1C93DD);
+    --sans: "Inter Tight", "Noto Sans Telugu", "Nirmala UI", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+  body {
+    margin: 0; color: var(--white); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background:
+      radial-gradient(60rem 30rem at 85% -5%, rgba(245,170,31,.12), transparent 60%),
+      radial-gradient(50rem 28rem at -10% 40%, rgba(28,198,198,.08), transparent 60%),
+      var(--bg);
+  }
+  a { color: var(--mint); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+  ::selection { background: var(--amber); color: var(--bg); }
+
+  .top { border-bottom: 1px solid var(--line); }
+  .top .in { width: min(1240px, 100%); margin: 0 auto; padding: 1rem 16px; display: flex; align-items: center; gap: 1rem; }
+  .top img { width: 40px; height: 40px; border-radius: 10px; }
+  .top b { font-weight: 800; letter-spacing: -.01em; }
+  .top small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+  .top .back { margin-left: auto; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 520px) { .top .back span { display: none; } }
+
+  .layout { width: min(1240px, 100%); margin: 0 auto; padding: 0 16px 5rem; display: grid; grid-template-columns: 1fr; gap: 3rem; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 250px minmax(0, 1fr); } }
+
+  nav.toc { display: none; }
+  @media (min-width: 1000px) {
+    nav.toc { display: block; position: sticky; top: 1.5rem; align-self: start; padding-top: 3rem; max-height: calc(100vh - 3rem); overflow: auto; }
+  }
+  nav.toc p { margin: 0 0 .6rem; color: var(--muted); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  nav.toc a { display: block; color: var(--muted); padding: .28rem 0 .28rem .8rem; border-left: 2px solid var(--line); font-size: .95rem; }
+  nav.toc a:hover { color: var(--white); border-left-color: var(--amber); text-decoration: none; }
+
+  header.hero { padding: 3.5rem 0 1rem; }
+  .kicker { color: var(--amber); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.03em; margin: .4rem 0 1rem; font-weight: 800; }
+  .lede { color: #C9D0D8; font-size: 1.2rem; max-width: 46rem; margin: 0; }
+  .bar { height: 3px; width: 120px; background: var(--tri); border-radius: 3px; margin: 1.6rem 0 0; }
+
+  .mobile-toc { margin: 1.5rem 0 0; padding: 1rem 1.2rem; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; }
+  .mobile-toc summary { cursor: pointer; font-weight: 700; }
+  .mobile-toc a { display: inline-block; margin: .35rem .9rem 0 0; font-size: .95rem; }
+  @media (min-width: 1000px) { .mobile-toc { display: none; } }
+
+  section { padding-top: 3rem; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; margin: 0 0 .8rem; font-weight: 800; display: flex; align-items: baseline; gap: .7rem; }
+  h2 .n { font-size: .9rem; color: var(--amber); font-weight: 700; font-family: var(--mono); }
+  h3 { font-size: 1.15rem; margin: 1.8rem 0 .4rem; font-weight: 700; }
+  p { margin: .6rem 0; color: #D3D9E0; }
+  ul, ol { padding-left: 1.3rem; margin: .5rem 0; color: #D3D9E0; }
+  li { margin: .3rem 0; }
+  b, strong { color: var(--white); font-weight: 700; }
+  .ui { display: inline-block; padding: .05rem .45rem; border-radius: 6px; background: var(--raised-2); border: 1px solid var(--line-2); font-size: .92em; font-weight: 600; color: var(--white); white-space: nowrap; }
+  kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: .05rem .4rem; border-radius: 6px; background: #1A212C; border: 1px solid var(--line-2); border-bottom-width: 2px; font: 600 .85em var(--mono); color: var(--white); }
+
+  figure { margin: 1.4rem 0; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  figcaption { padding: .7rem 1rem; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: .7rem 0 .7rem 3rem; border-bottom: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: .7rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(245,170,31,.14); color: var(--amber); font-weight: 800; font-size: .95rem; }
+
+  .tip { margin: 1.2rem 0; padding: .9rem 1.1rem; border-radius: 12px; background: rgba(28,198,198,.07); border: 1px solid rgba(28,198,198,.28); }
+  .tip.warm { background: rgba(245,170,31,.07); border-color: rgba(245,170,31,.3); }
+  .tip p { margin: .2rem 0; }
+  .tip b:first-child { color: var(--mint); }
+  .tip.warm b:first-child { color: var(--amber); }
+
+  .grid2 { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; }
+  .card h4 { margin: 0 0 .3rem; font-size: 1rem; }
+  .card p { margin: 0; font-size: .97rem; color: #C3CAD3; }
+
+  .table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .97rem; }
+  .table-wrap { overflow-x: auto; }
+  .table th, .table td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table th { color: var(--muted); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .table td:first-child { white-space: nowrap; }
+
+  .cta { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.4rem; padding: .85rem 1.3rem; border-radius: 12px; background: var(--amber); color: #0B0D10; font-weight: 800; }
+  .cta:hover { text-decoration: none; filter: brightness(1.08); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  footer .in { width: min(1240px, 100%); margin: 0 auto; padding: 1.5rem 16px 2.5rem; }
+
+  .langs { display: flex; gap: .4rem; margin-left: auto; }
+  .langs a { padding: .3rem .7rem; border-radius: 99px; border: 1px solid var(--line-2); color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .langs a:hover { color: var(--white); text-decoration: none; }
+  .langs a[aria-current] { background: var(--mint); border-color: var(--mint); color: #06100F; font-weight: 700; }
+  .top .back { margin-left: 0; }
+  @media (max-width: 640px) { .top .in { flex-wrap: wrap; } .langs { order: 3; margin-left: 0; width: 100%; } .top .back { margin-left: auto; } }
+  .layout > * { min-width: 0; }
+  @media (max-width: 999px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui { white-space: normal; } .table td:first-child { white-space: normal; } .table th, .table td { padding: .55rem .5rem; } }
+  figure.narrow { max-width: 760px; }
+  figure.small { max-width: 560px; }
+  :root:not([lang=en]) h1 { line-height: 1.25; letter-spacing: 0; font-size: clamp(1.7rem, 4.2vw, 2.7rem); }
+  :root:not([lang=en]) h2 { letter-spacing: 0; line-height: 1.35; }
+  :root:not([lang=en]) body { line-height: 1.8; }
+  :root:not([lang=en]) .kicker, :root:not([lang=en]) .table th, :root:not([lang=en]) nav.toc p, :root:not([lang=en]) .top small { letter-spacing: 0; text-transform: none; }
+  @media print {
+    :root { --bg: #fff; --raised: #fff; --raised-2: #f2f4f6; --line: #d5dae0; --line-2: #b9c1ca; --white: #10151b; --muted: #55606c; --mint: #0b7f7f; --amber: #a86b00; }
+    body { background: #fff; } p, ul, ol, .lede, .card p { color: #222a33; } kbd { background: #f2f4f6; }
+    .top, nav.toc, .mobile-toc, .cta { display: none; } .layout { display: block; } figure, .steps li, tr, .tip { break-inside: avoid; } h2, h3 { break-after: avoid; }
+  }
+  .figs { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; margin: 1.2rem 0; }
+  .figs figure { margin: 0; width: 100%; }
+  .figs figure.part { width: auto; max-width: 100%; }
+  .figs img { display: block; width: 100%; height: auto; }
+  .figs figure.part img { width: auto; max-width: 100%; max-height: 560px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <img src="../images/wavelink_icon.webp" alt="" width="40" height="40">
+    <div><b>WaveLink DMX</b><small>గైడ్</small></div>
+    <nav class="langs" aria-label="Language"><a href="guide.html" lang="en" hreflang="en">English</a><a href="guide-ml.html" lang="ml" hreflang="ml">മലയാളം</a><a href="guide-hi.html" lang="hi" hreflang="hi">हिन्दी</a><a href="guide-te.html" lang="te" hreflang="te" aria-current="page">తెలుగు</a><a href="guide-ta.html" lang="ta" hreflang="ta">தமிழ்</a></nav>
+    <a class="back" href="../trilitlabs.html#app" aria-label="TrilitLabs కు తిరిగి వెళ్ళండి">&larr; <span>TrilitLabs కు తిరిగి వెళ్ళండి</span></a>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc" aria-label="ఇందులో ఏముంది">
+    <p>ఇందులో ఏముంది</p>
+    <a href="#screen">స్క్రీన్ గురించి తెలుసుకోండి</a>
+    <a href="#connect">కంట్రోలర్‌ను కనెక్ట్ చేయండి</a>
+    <a href="#patch">మీ లైట్లను చేర్చండి</a>
+    <a href="#hand">లైట్లను చేతితో నియంత్రించండి</a>
+    <a href="#scenes">సీన్లను సేవ్ చేసి ప్లే చేయండి</a>
+    <a href="#stage">లైట్లు ఎక్కడ ఉన్నాయో యాప్‌కు చూపించండి</a>
+    <a href="#effects">ఎఫెక్టులను తయారు చేసి ప్లే చేయండి</a>
+    <a href="#own">మీ సొంత ఎఫెక్ట్ తయారు చేయండి</a>
+    <a href="#move">మూవింగ్ హెడ్‌లను కదిలించండి</a>
+    <a href="#song">పాటకు లైట్ షో</a>
+    <a href="#live">ఇప్పుడు వినిపిస్తున్న సంగీతంతో నడపండి</a>
+    <a href="#blackout">అన్నిటినీ వెంటనే ఆపండి</a>
+    <a href="#setup">సెట్టింగ్స్</a>
+    <a href="#fix">ఏదైనా పనిచేయకపోతే</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="kicker">గైడ్</div>
+      <h1>WaveLink DMX ఎలా వాడాలి</h1>
+      <p class="lede">కంట్రోలర్ కనెక్ట్ చేయడం నుండి మీ సొంత ఎఫెక్టులు ప్లే చేయడం వరకు, ఒక్కో దశగా.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.trilitlabs.wavelinkdmx">Google Play నుండి యాప్ పొందండి</a>
+      <p><a href="WaveLink_DMX_Manual_Telugu.pdf">PDF డౌన్‌లోడ్ చేయండి</a></p>
+      <div class="bar"></div>
+      <div class="tip"><p>యాప్‌లోని బటన్లు ఇంగ్లీష్‌లో ఉంటాయి. అందుకే ఇక్కడ కూడా వాటి పేర్లను ఇంగ్లీష్‌లోనే ఉంచాము.</p></div>
+      <details class="mobile-toc"><summary>ఇందులో ఏముంది</summary>
+    <a href="#screen">స్క్రీన్ గురించి తెలుసుకోండి</a>
+    <a href="#connect">కంట్రోలర్‌ను కనెక్ట్ చేయండి</a>
+    <a href="#patch">మీ లైట్లను చేర్చండి</a>
+    <a href="#hand">లైట్లను చేతితో నియంత్రించండి</a>
+    <a href="#scenes">సీన్లను సేవ్ చేసి ప్లే చేయండి</a>
+    <a href="#stage">లైట్లు ఎక్కడ ఉన్నాయో యాప్‌కు చూపించండి</a>
+    <a href="#effects">ఎఫెక్టులను తయారు చేసి ప్లే చేయండి</a>
+    <a href="#own">మీ సొంత ఎఫెక్ట్ తయారు చేయండి</a>
+    <a href="#move">మూవింగ్ హెడ్‌లను కదిలించండి</a>
+    <a href="#song">పాటకు లైట్ షో</a>
+    <a href="#live">ఇప్పుడు వినిపిస్తున్న సంగీతంతో నడపండి</a>
+    <a href="#blackout">అన్నిటినీ వెంటనే ఆపండి</a>
+    <a href="#setup">సెట్టింగ్స్</a>
+    <a href="#fix">ఏదైనా పనిచేయకపోతే</a>
+      </details>
+    </header>
+
+    <section id="screen">
+      <h2><span class="n">01</span><span>స్క్రీన్ గురించి తెలుసుకోండి</span></h2>
+      <p>ఎడమ వైపు పట్టీలో ఐదు పేజీలు ఉన్నాయి. తెరవడానికి పేరు మీద నొక్కండి.</p>
+      <div class="table-wrap"><table class="table"><tr><td><b>FADERS</b></td><td>మొత్తం 512 DMX ఛానెళ్ల స్లైడర్లు. సీన్లను సేవ్ చేసి ప్లే చేయవచ్చు.</td></tr><tr><td><b>FIXTURES</b></td><td>మీ లైట్లను చేర్చండి. రంగు, దిశ, వెలుగును చేతితో సెట్ చేయండి.</td></tr><tr><td><b>EFFECTS</b></td><td>ఎఫెక్టులను తయారు చేసి ప్లే చేయండి.</td></tr><tr><td><b>SHOW</b></td><td>పాటతో లేదా ఇప్పుడు వినిపిస్తున్న సంగీతంతో కదిలే లైట్లు.</td></tr><tr><td><b>SETUP</b></td><td>కనెక్షన్, కంట్రోలర్ వైఫై, అప్‌డేట్లు, థీమ్.</td></tr></table></div>
+      <div class="figs">
+      <figure><a href="img/screen-1.webp"><img src="img/screen-1.webp" width="1280" height="800" alt="స్క్రీన్ గురించి తెలుసుకోండి (1)"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> కంట్రోలర్ కనెక్ట్ అయి ఉంటే పట్టీ పైన ఉన్న చుక్క ఆకుపచ్చగా ఉంటుంది. సహాయం కోసం కింద ఉన్న చిన్న నీలి బొమ్మ (Trilit Buddy) మీద నొక్కండి. ఇంగ్లీష్, హిందీ, మలయాళంలో అడగవచ్చు.</p></div>
+    </section>
+
+    <section id="connect">
+      <h2><span class="n">02</span><span>కంట్రోలర్‌ను కనెక్ట్ చేయండి</span></h2>
+      <p>వైఫై ద్వారా:</p>
+      <ol class="steps"><li>కంట్రోలర్‌ను ఆన్ చేయండి.</li><li>మీ ఫోన్ వైఫై సెట్టింగ్స్‌లో <span class="ui" lang="en">wavelink_dmx…</span> ఎంచుకోండి. పాస్‌వర్డ్ లేబుల్ మీద ఉంటుంది.</li><li>యాప్ తెరవండి. మొదటిసారి ఒక థీమ్ (<span class="ui" lang="en">Dark</span>, <span class="ui" lang="en">Light</span> లేదా <span class="ui" lang="en">System</span>), తర్వాత <span class="ui" lang="en">WaveLink controller</span> ఎంచుకోండి. యాప్ కంట్రోలర్‌ను తనంతట తానే కనుగొంటుంది, చుక్క ఆకుపచ్చగా మారుతుంది.</li></ol>
+      <p>WaveLink DMX 2.0 కేబుల్‌తో కూడా పనిచేస్తుంది: కంట్రోలర్‌ను, ఫోన్‌ను USB-C OTG కేబుల్‌తో కలపండి. వైఫై అవసరం లేదు.</p>
+      <p>Art-Net నోడ్ లేదా USB DMX ఇంటర్‌ఫేస్ అయితే, <span class="ui" lang="en">SETUP</span> తెరిచి <span class="ui" lang="en">DEVICE TYPE</span> లో <span class="ui" lang="en">Art-Net / USB DMX</span> ఎంచుకోండి.</p>
+      <div class="figs">
+      <figure class="part"><a href="img/connect-1.webp"><img src="img/connect-1.webp" width="620" height="320" alt="కంట్రోలర్‌ను కనెక్ట్ చేయండి (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/connect-2.webp"><img src="img/connect-2.webp" width="620" height="380" alt="కంట్రోలర్‌ను కనెక్ట్ చేయండి (2)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/connect-3.webp"><img src="img/connect-3.webp" width="616" height="80" alt="కంట్రోలర్‌ను కనెక్ట్ చేయండి (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> ఈ వైఫైలో ఇంటర్నెట్ ఉండదు, కాబట్టి దాన్ని వదిలేయాలా అని Android అడగవచ్చు. <span class="ui" lang="en">Keep Wi-Fi connection</span> ఎంచుకోండి.</p></div>
+    </section>
+
+    <section id="patch">
+      <h2><span class="n">03</span><span>మీ లైట్లను చేర్చండి</span></h2>
+      <p>ప్రతి లైట్, దాని DMX అడ్రస్ యాప్‌కు తెలియాలి.</p>
+      <ol class="steps"><li><span class="ui" lang="en">FIXTURES</span> తెరిచి <span class="ui" lang="en">PATCH</span> నొక్కండి.</li><li><span class="ui" lang="en">Select Personality</span> లో మీ లైట్‌ను ఎంచుకోండి. అక్కడ లేకపోతే, బాక్స్ మూసి, పైన కుడి వైపు ఉన్న ఇంపోర్ట్ బటన్ నొక్కి దాని ఫైల్ (.json లేదా .r20) ఎంచుకోండి.</li><li>పేరు, <span class="ui" lang="en">Start Address</span> ఇవ్వండి. లైట్ మీద సెట్ చేసిన అదే అడ్రస్ ఇవ్వాలి.</li><li><span class="ui" lang="en">Add</span> నొక్కండి. ఇప్పుడు ఆ లైట్ బటన్ కింద కనిపిస్తుంది.</li></ol>
+      <div class="figs">
+      <figure><a href="img/patch-1.webp"><img src="img/patch-1.webp" width="1280" height="800" alt="మీ లైట్లను చేర్చండి (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/patch-2.webp"><img src="img/patch-2.webp" width="400" height="440" alt="మీ లైట్లను చేర్చండి (2)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/patch-3.webp"><img src="img/patch-3.webp" width="400" height="600" alt="మీ లైట్లను చేర్చండి (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> ఒక లైట్‌ను ఎంచుకుని <span class="ui" lang="en">LOCATE</span> నొక్కితే అది వెలుగుతుంది; అది ఏ లైటో తెలుస్తుంది. పేరు లేదా అడ్రస్ మార్చడానికి, పాన్ లేదా టిల్ట్ దిశ తిప్పడానికి లైట్ బటన్‌ను నొక్కి పట్టుకోండి.</p></div>
+    </section>
+
+    <section id="hand">
+      <h2><span class="n">04</span><span>లైట్లను చేతితో నియంత్రించండి</span></h2>
+      <p><span class="ui" lang="en">FIXTURES</span> తెరవండి.</p>
+      <ol class="steps"><li>కింద ఒకటి లేదా అంతకంటే ఎక్కువ లైట్ల మీద నొక్కండి. <span class="ui" lang="en">ALL</span> అన్ని లైట్లను ఎంచుకుంటుంది.</li><li>రంగు ఎంచుకోవడానికి కలర్ వీల్ మీద నొక్కండి లేదా వేలిని జరపండి.</li><li>మూవింగ్ హెడ్‌ను తిప్పడానికి గుండ్రటి స్టిక్‌ను లాగండి.</li><li>డిమ్మర్, స్ట్రోబ్, గోబో వంటి వాటికి కుడి వైపు ఫేడర్లను వాడండి.</li></ol>
+      <div class="figs">
+      <figure><a href="img/hand-1.webp"><img src="img/hand-1.webp" width="1280" height="800" alt="లైట్లను చేతితో నియంత్రించండి (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/hand-2.webp"><img src="img/hand-2.webp" width="1280" height="800" alt="లైట్లను చేతితో నియంత్రించండి (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> వెలుగు రావడం లేదా? ముందు <span class="ui" lang="en">DIMMER</span> పెంచండి. కొన్ని మూవింగ్ హెడ్‌లకు <span class="ui" lang="en">SHUTTER</span> కూడా తెరవాలి.</p></div>
+    </section>
+
+    <section id="scenes">
+      <h2><span class="n">05</span><span>సీన్లను సేవ్ చేసి ప్లే చేయండి</span></h2>
+      <p>ఒక్క నొక్కుతో తిరిగి తెచ్చుకోగల లైట్ల సెట్టింగే సీన్.</p>
+      <ol class="steps"><li>లైట్లను మీకు నచ్చినట్టు సెట్ చేయండి.</li><li><span class="ui" lang="en">FADERS</span> తెరిచి <span class="ui" lang="en">SC 1</span> నుండి <span class="ui" lang="en">SC 10</span> వరకు ఉన్న ఒక బటన్‌ను సేవ్ అయ్యే వరకు నొక్కి పట్టుకోండి.</li><li>ఆ సెట్టింగ్‌ను తిరిగి తేవడానికి అదే బటన్ నొక్కండి.</li><li>ఈ బ్యాంక్‌లో సేవ్ చేసిన సీన్లను ఒకదాని తర్వాత ఒకటి నడపడానికి <span class="ui" lang="en">PLAY</span> నొక్కండి. వేగాన్ని <span class="ui" lang="en">CHASE ms</span> తో మార్చండి.</li></ol>
+      <div class="figs">
+      <figure><a href="img/scenes-1.webp"><img src="img/scenes-1.webp" width="1280" height="480" alt="సీన్లను సేవ్ చేసి ప్లే చేయండి (1)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> ప్రతి బ్యాంక్‌కు సొంత సీన్లు ఉంటాయి. <span class="ui" lang="en">BANK</span> పక్కన ఉన్న బాణాలతో బ్యాంక్ మార్చండి.</p></div>
+    </section>
+
+    <section id="stage">
+      <h2><span class="n">06</span><span>లైట్లు ఎక్కడ ఉన్నాయో యాప్‌కు చూపించండి</span></h2>
+      <p>ప్రతి లైట్ ఎక్కడ ఉందో యాప్‌కు తెలిస్తే, ఎఫెక్టులు స్టేజ్ మీద సరైన వరుసలో కదులుతాయి.</p>
+      <ol class="steps"><li><span class="ui" lang="en">FIXTURES</span> తెరిచి <span class="ui" lang="en">STAGE</span> నొక్కండి.</li><li>ప్రతి లైట్‌ను దాని స్థానానికి లాగండి. లేదా అన్నిటినీ ఒకేసారి అమర్చడానికి <span class="ui" lang="en">Arrange</span> నొక్కండి.</li><li>గ్రూప్ చేయడానికి లైట్లను ఎంచుకుని <span class="ui" lang="en">New group</span> నొక్కండి.</li></ol>
+      <div class="figs">
+      <figure><a href="img/stage-1.webp"><img src="img/stage-1.webp" width="1280" height="200" alt="లైట్లు ఎక్కడ ఉన్నాయో యాప్‌కు చూపించండి (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/stage-2.webp"><img src="img/stage-2.webp" width="1280" height="800" alt="లైట్లు ఎక్కడ ఉన్నాయో యాప్‌కు చూపించండి (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section id="effects">
+      <h2><span class="n">07</span><span>ఎఫెక్టులను తయారు చేసి ప్లే చేయండి</span></h2>
+      <ol class="steps"><li><span class="ui" lang="en">EFFECTS</span> తెరిచి <span class="ui" lang="en">ADD</span> నొక్కండి.</li><li>రకం ఎంచుకోండి: రంగులు, చేజ్, రెయిన్‌బో, <span class="ui" lang="en">Colour Wash</span>, స్ట్రోబ్ కోసం <span class="ui" lang="en">Light Effect</span>; మూవింగ్ హెడ్‌ల కోసం <span class="ui" lang="en">Shape Generator</span>.</li><li>లైట్లను ఎంచుకోండి. <span class="ui" lang="en">Add recommended</span> ఈ ఎఫెక్ట్‌కు సరిపోయే లైట్లను చేరుస్తుంది.</li><li>రంగులు, వేగం సెట్ చేసి <span class="ui" lang="en">Save</span> నొక్కండి. <span class="ui" lang="en">Colour Wash</span> కు 2 లేదా అంతకంటే ఎక్కువ రంగులు కావాలి: రంగు జోడించడానికి + నొక్కండి.</li><li>ఎఫెక్ట్ మీద నొక్కి ఎంచుకోండి, తర్వాత <span class="ui" lang="en">PLAY</span> నొక్కండి. ఒకటి కంటే ఎక్కువ ఎంచుకోవచ్చు.</li></ol>
+      <div class="figs">
+      <figure class="part"><a href="img/effects-1.webp"><img src="img/effects-1.webp" width="508" height="752" alt="ఎఫెక్టులను తయారు చేసి ప్లే చేయండి (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/effects-2.webp"><img src="img/effects-2.webp" width="508" height="752" alt="ఎఫెక్టులను తయారు చేసి ప్లే చేయండి (2)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/effects-3.webp"><img src="img/effects-3.webp" width="1280" height="260" alt="ఎఫెక్టులను తయారు చేసి ప్లే చేయండి (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> సమయం తక్కువగా ఉందా? పైన ఉన్న నక్షత్రం బటన్ మీ లైట్ల కోసం ఎఫెక్టుల సెట్‌ను తయారు చేస్తుంది. స్ట్రోబ్ వెలుగు మూర్ఛ వ్యాధి ఉన్న కొందరికి ప్రమాదకరం, కాబట్టి ప్రేక్షకులను ముందే హెచ్చరించండి.</p></div>
+    </section>
+
+    <section id="own">
+      <h2><span class="n">08</span><span>మీ సొంత ఎఫెక్ట్ తయారు చేయండి</span></h2>
+      <p>ప్రతి లైట్‌కు సొంత రంగు, సొంత దిశ, ఒక్కో స్టెప్‌గా ఇవ్వండి.</p>
+      <ol class="steps"><li><span class="ui" lang="en">FIXTURES</span> తెరిచి <span class="ui" lang="en">MAKE EFFECT</span> నొక్కండి.</li><li>ఒక లైట్ మీద నొక్కి దాన్ని సెట్ చేయండి. దాన్ని వదిలేయడానికి మళ్ళీ నొక్కండి, తర్వాత ఇంకో లైట్ మీద నొక్కి దాన్ని సెట్ చేయండి.</li><li><span class="ui" lang="en">Add step</span> నొక్కండి. అన్ని లైట్ల ప్రస్తుత సెట్టింగ్ సేవ్ అవుతుంది.</li><li>తర్వాతి సెట్టింగ్ సిద్ధం చేసి మళ్ళీ <span class="ui" lang="en">Add step</span> నొక్కండి. ఎన్ని స్టెప్పులైనా చేర్చవచ్చు.</li><li>ప్రయత్నించి చూడటానికి ▶ నొక్కండి.</li><li><span class="ui" lang="en">Save</span> నొక్కి, పేరు ఇచ్చి, ఒక్కో స్టెప్ ఎంతసేపు ఉండాలో ఎంచుకోండి.</li></ol>
+      <div class="figs">
+      <figure><a href="img/own-1.webp"><img src="img/own-1.webp" width="1280" height="200" alt="మీ సొంత ఎఫెక్ట్ తయారు చేయండి (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/own-2.webp"><img src="img/own-2.webp" width="1280" height="800" alt="మీ సొంత ఎఫెక్ట్ తయారు చేయండి (2)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/own-3.webp"><img src="img/own-3.webp" width="1280" height="300" alt="మీ సొంత ఎఫెక్ట్ తయారు చేయండి (3)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/own-4.webp"><img src="img/own-4.webp" width="508" height="460" alt="మీ సొంత ఎఫెక్ట్ తయారు చేయండి (4)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> మీ ఎఫెక్ట్ ఇప్పుడు <span class="ui" lang="en">EFFECTS</span> పేజీలో ఉంది. ఒక స్టెప్‌ను మార్చడానికి దాని నంబర్ మీద నొక్కి, లైట్లను మార్చి, <span class="ui" lang="en">Update</span> నొక్కండి. మెల్లగా మారాలంటే <span class="ui" lang="en">Fade between steps</span> ఆన్ చేయండి.</p></div>
+    </section>
+
+    <section id="move">
+      <h2><span class="n">09</span><span>మూవింగ్ హెడ్‌లను కదిలించండి</span></h2>
+      <ol class="steps"><li><span class="ui" lang="en">EFFECTS</span> తెరిచి, <span class="ui" lang="en">ADD</span> నొక్కి, <span class="ui" lang="en">Shape Generator</span> ఎంచుకోండి.</li><li>మీ మూవింగ్ హెడ్‌లను ఎంచుకోండి.</li><li>వృత్తం లేదా ఎనిమిది ఆకారం వంటి ఒక షేప్ ఎంచుకోండి.</li><li>పరిమాణం, హెడ్‌ల మధ్య తేడా, వేగం సెట్ చేయండి.</li><li><span class="ui" lang="en">Save</span> నొక్కి, ఎఫెక్ట్‌ను ఎంచుకుని, <span class="ui" lang="en">PLAY</span> నొక్కండి.</li></ol>
+      <div class="figs">
+      <figure class="part"><a href="img/move-1.webp"><img src="img/move-1.webp" width="508" height="752" alt="మూవింగ్ హెడ్‌లను కదిలించండి (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/move-2.webp"><img src="img/move-2.webp" width="508" height="752" alt="మూవింగ్ హెడ్‌లను కదిలించండి (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> చిన్నగా, నెమ్మదిగా మొదలుపెట్టండి. హెడ్ దేనికీ తగలకుండా, వెలుగు ఎవరి కళ్ళలోనూ పడకుండా చూసుకోండి.</p></div>
+    </section>
+
+    <section id="song">
+      <h2><span class="n">10</span><span>పాటకు లైట్ షో</span></h2>
+      <ol class="steps"><li><span class="ui" lang="en">SHOW</span> తెరిచి <span class="ui" lang="en">Load track</span> నొక్కండి. మీ ఫోన్ నుండి ఒక పాటను ఎంచుకోండి.</li><li>యాప్ పాట తాళాన్ని కనుగొని షో తయారు చేసే వరకు ఆగండి.</li><li>ప్లే నొక్కండి. లైట్లు పాటతో పాటు నడుస్తాయి. తర్వాత లైట్లను జోడించినా మార్చినా <span class="ui" lang="en">Regenerate</span> నొక్కండి.</li></ol>
+      <div class="figs">
+      <figure><a href="img/song-1.webp"><img src="img/song-1.webp" width="1280" height="160" alt="పాటకు లైట్ షో (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/song-2.webp"><img src="img/song-2.webp" width="1280" height="800" alt="పాటకు లైట్ షో (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> <span class="ui" lang="en">New variation</span> అదే పాటకు వేరే షో ఇస్తుంది. పాటలో ఒక భాగాన్ని అలాగే ఉంచాలంటే ముందు దాని మీద నొక్కండి.</p></div>
+    </section>
+
+    <section id="live">
+      <h2><span class="n">11</span><span>ఇప్పుడు వినిపిస్తున్న సంగీతంతో నడపండి</span></h2>
+      <ol class="steps"><li><span class="ui" lang="en">SHOW</span> తెరిచి <span class="ui" lang="en">Live</span> నొక్కండి.</li><li>ఈ ఫోన్‌లో ప్లే అవుతున్న సంగీతానికి <span class="ui" lang="en">Device</span>, గదిలోని సంగీతానికి <span class="ui" lang="en">Mic</span> ఎంచుకోండి.</li><li><span class="ui" lang="en">Live Audio</span> నొక్కండి. Android అడిగినప్పుడు అనుమతించండి.</li></ol>
+      <p>బేస్, హై నోట్స్ వంటి ఒక్కో శబ్దానికి లైట్లను ఎంచుకోవాలంటే <span class="ui" lang="en">Effects</span>, తర్వాత <span class="ui" lang="en">Sound</span>, తర్వాత <span class="ui" lang="en">Sound response</span> నొక్కండి. <span class="ui" lang="en">Suggest for my rig</span> దాన్ని మీ కోసం నింపుతుంది.</p>
+      <div class="figs">
+      <figure><a href="img/live-1.webp"><img src="img/live-1.webp" width="1280" height="160" alt="ఇప్పుడు వినిపిస్తున్న సంగీతంతో నడపండి (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/live-2.webp"><img src="img/live-2.webp" width="1280" height="800" alt="ఇప్పుడు వినిపిస్తున్న సంగీతంతో నడపండి (2)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/live-3.webp"><img src="img/live-3.webp" width="608" height="752" alt="ఇప్పుడు వినిపిస్తున్న సంగీతంతో నడపండి (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> కొన్ని మ్యూజిక్ యాప్‌లు తమ శబ్దాన్ని ఇతర యాప్‌లకు వినిపించవు. అప్పుడు <span class="ui" lang="en">Mic</span> వాడండి.</p></div>
+    </section>
+
+    <section id="blackout">
+      <h2><span class="n">12</span><span>అన్నిటినీ వెంటనే ఆపండి</span></h2>
+      <ul><li><span class="ui" lang="en">BLACKOUT</span> నొక్కితే: ఎఫెక్టులు ఆగిపోతాయి, అన్ని ఛానెళ్లు సున్నా అవుతాయి.</li><li><span class="ui" lang="en">BLACKOUT</span> నొక్కి పట్టుకుంటే: లైట్లు ఆరిపోతాయి, ఎఫెక్టులు వేచి ఉంటాయి. మళ్ళీ నొక్కితే అంతా ముందులాగే తిరిగి వస్తుంది.</li><li>ఏ లైట్ వెలుగుతున్నా బటన్ ఎర్రగా ఉంటుంది; అంతా సున్నా అయితే నల్లగా ఉంటుంది.</li></ul>
+      <div class="figs">
+      <figure><a href="img/blackout-1.webp"><img src="img/blackout-1.webp" width="1280" height="300" alt="అన్నిటినీ వెంటనే ఆపండి (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/blackout-2.webp"><img src="img/blackout-2.webp" width="1280" height="300" alt="అన్నిటినీ వెంటనే ఆపండి (2)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/blackout-3.webp"><img src="img/blackout-3.webp" width="1280" height="300" alt="అన్నిటినీ వెంటనే ఆపండి (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2><span class="n">13</span><span>సెట్టింగ్స్</span></h2>
+      <p><span class="ui" lang="en">SETUP</span> తెరవండి.</p>
+      <ul><li><span class="ui" lang="en">Theme</span>: చీకటి గదికి <span class="ui" lang="en">Dark</span>, పగటి వెలుగుకు <span class="ui" lang="en">Light</span>, మీ ఫోన్ థీమ్ లాగే ఉండటానికి <span class="ui" lang="en">System</span>.</li><li><span class="ui" lang="en">Controller Wi-Fi</span>: కంట్రోలర్ వైఫై పేరు, పాస్‌వర్డ్ మార్చండి, లేదా దాన్ని మీ సొంత నెట్‌వర్క్‌కు కలపండి.</li><li><span class="ui" lang="en">Firmware</span>: ఇంటర్నెట్ ఉన్నప్పుడు <span class="ui" lang="en">Check for updates</span> నొక్కండి. తర్వాత కంట్రోలర్‌కు కనెక్ట్ అయి <span class="ui" lang="en">Install</span> నొక్కండి. అప్‌డేట్ పూర్తయ్యే వరకు కంట్రోలర్‌ను ఆపకండి.</li></ul>
+      <div class="figs">
+      <figure><a href="img/setup-1.webp"><img src="img/setup-1.webp" width="1280" height="800" alt="సెట్టింగ్స్ (1)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>గమనిక:</b> వైఫై పాస్‌వర్డ్ మర్చిపోయారా? కంట్రోలర్‌ను మూడు సార్లు ఆఫ్ చేసి ఆన్ చేయండి, ప్రతిసారీ 5 సెకన్లలోపు. మొదటి వైఫై పేరు, పాస్‌వర్డ్ తిరిగి వస్తాయి.</p></div>
+    </section>
+
+    <section id="fix">
+      <h2><span class="n">14</span><span>ఏదైనా పనిచేయకపోతే</span></h2>
+      <div class="table-wrap"><table class="table"><tr><td><b>చుక్క ఎర్రగా ఉంది</b></td><td>కంట్రోలర్ ఆన్‌లో ఉందో, ఫోన్ దాని వైఫైలో ఉందో చూడండి. తర్వాత <span class="ui" lang="en">SETUP</span> లో <span class="ui" lang="en">Reconnect</span> నొక్కండి.</td></tr><tr><td><b>ఒక లైట్ స్పందించడం లేదు</b></td><td>యాప్‌లోని అడ్రస్, లైట్ మీద ఉన్న అడ్రస్ ఒకటేనా చూడండి. DMX కేబుల్‌ను, లైట్ DMX మోడ్‌లో ఉందో లేదో తనిఖీ చేయండి.</td></tr><tr><td><b>అడ్రస్ సరిగ్గానే ఉంది, కానీ వెలుగు లేదు</b></td><td><span class="ui" lang="en">DIMMER</span> పెంచండి, <span class="ui" lang="en">SHUTTER</span> ఉంటే దాన్ని తెరవండి.</td></tr><tr><td><b>రంగులు తప్పుగా వస్తున్నాయి</b></td><td>తప్పు పర్సనాలిటీ ఎంచుకున్నారు. లైట్‌ను తొలగించి, సరైన దానితో మళ్ళీ చేర్చండి.</td></tr><tr><td><b>హెడ్ తప్పు దిశలో కదులుతోంది</b></td><td><span class="ui" lang="en">FIXTURES</span> లో దాని బటన్‌ను నొక్కి పట్టుకుని <span class="ui" lang="en">Invert pan</span> లేదా <span class="ui" lang="en">Invert tilt</span> ఆన్ చేయండి.</td></tr><tr><td><b>స్క్రీన్ ఆఫ్ అయితే ఎఫెక్టులు ఆగిపోతున్నాయి</b></td><td>Android అడిగినప్పుడు యాప్‌ను బ్యాక్‌గ్రౌండ్‌లో నడవడానికి అనుమతించండి.</td></tr></table></div>
+      <div class="figs">
+      <figure class="part"><a href="img/fix-1.webp"><img src="img/fix-1.webp" width="616" height="80" alt="ఏదైనా పనిచేయకపోతే (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/fix-2.webp"><img src="img/fix-2.webp" width="400" height="600" alt="ఏదైనా పనిచేయకపోతే (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section id="help">
+      <h2><span>ఇంకా సహాయం కావాలా?</span></h2>
+      <p><a href="https://www.instagram.com/trilitlabs/">Instagram లో మెసేజ్ చేయండి: @trilitlabs</a></p>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in">WaveLink DMX by TrilitLabs</div></footer>
+</body>
+</html>

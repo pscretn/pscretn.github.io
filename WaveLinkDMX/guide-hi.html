@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WaveLink DMX का उपयोग कैसे करें</title>
+<meta name="description" content="कंट्रोलर जोड़ने से लेकर अपने इफ़ेक्ट चलाने तक, एक-एक कदम।">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="../images/wavelink_icon.webp">
+<link rel="alternate" hreflang="en" href="https://pscretn.com/WaveLinkDMX/guide.html">
+<link rel="alternate" hreflang="ml" href="https://pscretn.com/WaveLinkDMX/guide-ml.html">
+<link rel="alternate" hreflang="hi" href="https://pscretn.com/WaveLinkDMX/guide-hi.html">
+<link rel="alternate" hreflang="te" href="https://pscretn.com/WaveLinkDMX/guide-te.html">
+<link rel="alternate" hreflang="ta" href="https://pscretn.com/WaveLinkDMX/guide-ta.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050608; --raised: #0D1117; --raised-2: #121821;
+    --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
+    --white: #F2F4F6; --muted: #8D97A3; --amber: #F5AA1F; --mint: #1CC6C6; --blue: #1C93DD;
+    --tri: linear-gradient(90deg, #F5AA1F, #1CC6C6 50%, #1C93DD);
+    --sans: "Inter Tight", "Noto Sans Devanagari", "Nirmala UI", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+  body {
+    margin: 0; color: var(--white); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background:
+      radial-gradient(60rem 30rem at 85% -5%, rgba(245,170,31,.12), transparent 60%),
+      radial-gradient(50rem 28rem at -10% 40%, rgba(28,198,198,.08), transparent 60%),
+      var(--bg);
+  }
+  a { color: var(--mint); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+  ::selection { background: var(--amber); color: var(--bg); }
+
+  .top { border-bottom: 1px solid var(--line); }
+  .top .in { width: min(1240px, 100%); margin: 0 auto; padding: 1rem 16px; display: flex; align-items: center; gap: 1rem; }
+  .top img { width: 40px; height: 40px; border-radius: 10px; }
+  .top b { font-weight: 800; letter-spacing: -.01em; }
+  .top small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+  .top .back { margin-left: auto; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 520px) { .top .back span { display: none; } }
+
+  .layout { width: min(1240px, 100%); margin: 0 auto; padding: 0 16px 5rem; display: grid; grid-template-columns: 1fr; gap: 3rem; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 250px minmax(0, 1fr); } }
+
+  nav.toc { display: none; }
+  @media (min-width: 1000px) {
+    nav.toc { display: block; position: sticky; top: 1.5rem; align-self: start; padding-top: 3rem; max-height: calc(100vh - 3rem); overflow: auto; }
+  }
+  nav.toc p { margin: 0 0 .6rem; color: var(--muted); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  nav.toc a { display: block; color: var(--muted); padding: .28rem 0 .28rem .8rem; border-left: 2px solid var(--line); font-size: .95rem; }
+  nav.toc a:hover { color: var(--white); border-left-color: var(--amber); text-decoration: none; }
+
+  header.hero { padding: 3.5rem 0 1rem; }
+  .kicker { color: var(--amber); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.03em; margin: .4rem 0 1rem; font-weight: 800; }
+  .lede { color: #C9D0D8; font-size: 1.2rem; max-width: 46rem; margin: 0; }
+  .bar { height: 3px; width: 120px; background: var(--tri); border-radius: 3px; margin: 1.6rem 0 0; }
+
+  .mobile-toc { margin: 1.5rem 0 0; padding: 1rem 1.2rem; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; }
+  .mobile-toc summary { cursor: pointer; font-weight: 700; }
+  .mobile-toc a { display: inline-block; margin: .35rem .9rem 0 0; font-size: .95rem; }
+  @media (min-width: 1000px) { .mobile-toc { display: none; } }
+
+  section { padding-top: 3rem; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; margin: 0 0 .8rem; font-weight: 800; display: flex; align-items: baseline; gap: .7rem; }
+  h2 .n { font-size: .9rem; color: var(--amber); font-weight: 700; font-family: var(--mono); }
+  h3 { font-size: 1.15rem; margin: 1.8rem 0 .4rem; font-weight: 700; }
+  p { margin: .6rem 0; color: #D3D9E0; }
+  ul, ol { padding-left: 1.3rem; margin: .5rem 0; color: #D3D9E0; }
+  li { margin: .3rem 0; }
+  b, strong { color: var(--white); font-weight: 700; }
+  .ui { display: inline-block; padding: .05rem .45rem; border-radius: 6px; background: var(--raised-2); border: 1px solid var(--line-2); font-size: .92em; font-weight: 600; color: var(--white); white-space: nowrap; }
+  kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: .05rem .4rem; border-radius: 6px; background: #1A212C; border: 1px solid var(--line-2); border-bottom-width: 2px; font: 600 .85em var(--mono); color: var(--white); }
+
+  figure { margin: 1.4rem 0; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  figcaption { padding: .7rem 1rem; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: .7rem 0 .7rem 3rem; border-bottom: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: .7rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(245,170,31,.14); color: var(--amber); font-weight: 800; font-size: .95rem; }
+
+  .tip { margin: 1.2rem 0; padding: .9rem 1.1rem; border-radius: 12px; background: rgba(28,198,198,.07); border: 1px solid rgba(28,198,198,.28); }
+  .tip.warm { background: rgba(245,170,31,.07); border-color: rgba(245,170,31,.3); }
+  .tip p { margin: .2rem 0; }
+  .tip b:first-child { color: var(--mint); }
+  .tip.warm b:first-child { color: var(--amber); }
+
+  .grid2 { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; }
+  .card h4 { margin: 0 0 .3rem; font-size: 1rem; }
+  .card p { margin: 0; font-size: .97rem; color: #C3CAD3; }
+
+  .table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .97rem; }
+  .table-wrap { overflow-x: auto; }
+  .table th, .table td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table th { color: var(--muted); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .table td:first-child { white-space: nowrap; }
+
+  .cta { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.4rem; padding: .85rem 1.3rem; border-radius: 12px; background: var(--amber); color: #0B0D10; font-weight: 800; }
+  .cta:hover { text-decoration: none; filter: brightness(1.08); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  footer .in { width: min(1240px, 100%); margin: 0 auto; padding: 1.5rem 16px 2.5rem; }
+
+  .langs { display: flex; gap: .4rem; margin-left: auto; }
+  .langs a { padding: .3rem .7rem; border-radius: 99px; border: 1px solid var(--line-2); color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .langs a:hover { color: var(--white); text-decoration: none; }
+  .langs a[aria-current] { background: var(--mint); border-color: var(--mint); color: #06100F; font-weight: 700; }
+  .top .back { margin-left: 0; }
+  @media (max-width: 640px) { .top .in { flex-wrap: wrap; } .langs { order: 3; margin-left: 0; width: 100%; } .top .back { margin-left: auto; } }
+  .layout > * { min-width: 0; }
+  @media (max-width: 999px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .ui { white-space: normal; } .table td:first-child { white-space: normal; } .table th, .table td { padding: .55rem .5rem; } }
+  figure.narrow { max-width: 760px; }
+  figure.small { max-width: 560px; }
+  :root:not([lang=en]) h1 { line-height: 1.25; letter-spacing: 0; font-size: clamp(1.7rem, 4.2vw, 2.7rem); }
+  :root:not([lang=en]) h2 { letter-spacing: 0; line-height: 1.35; }
+  :root:not([lang=en]) body { line-height: 1.8; }
+  :root:not([lang=en]) .kicker, :root:not([lang=en]) .table th, :root:not([lang=en]) nav.toc p, :root:not([lang=en]) .top small { letter-spacing: 0; text-transform: none; }
+  @media print {
+    :root { --bg: #fff; --raised: #fff; --raised-2: #f2f4f6; --line: #d5dae0; --line-2: #b9c1ca; --white: #10151b; --muted: #55606c; --mint: #0b7f7f; --amber: #a86b00; }
+    body { background: #fff; } p, ul, ol, .lede, .card p { color: #222a33; } kbd { background: #f2f4f6; }
+    .top, nav.toc, .mobile-toc, .cta { display: none; } .layout { display: block; } figure, .steps li, tr, .tip { break-inside: avoid; } h2, h3 { break-after: avoid; }
+  }
+  .figs { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; margin: 1.2rem 0; }
+  .figs figure { margin: 0; width: 100%; }
+  .figs figure.part { width: auto; max-width: 100%; }
+  .figs img { display: block; width: 100%; height: auto; }
+  .figs figure.part img { width: auto; max-width: 100%; max-height: 560px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <img src="../images/wavelink_icon.webp" alt="" width="40" height="40">
+    <div><b>WaveLink DMX</b><small>गाइड</small></div>
+    <nav class="langs" aria-label="Language"><a href="guide.html" lang="en" hreflang="en">English</a><a href="guide-ml.html" lang="ml" hreflang="ml">മലയാളം</a><a href="guide-hi.html" lang="hi" hreflang="hi" aria-current="page">हिन्दी</a><a href="guide-te.html" lang="te" hreflang="te">తెలుగు</a><a href="guide-ta.html" lang="ta" hreflang="ta">தமிழ்</a></nav>
+    <a class="back" href="../trilitlabs.html#app" aria-label="TrilitLabs पर वापस">&larr; <span>TrilitLabs पर वापस</span></a>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc" aria-label="इस पुस्तिका में">
+    <p>इस पुस्तिका में</p>
+    <a href="#screen">स्क्रीन को जानें</a>
+    <a href="#connect">कंट्रोलर जोड़ें</a>
+    <a href="#patch">अपनी लाइटें जोड़ें</a>
+    <a href="#hand">लाइटें हाथ से चलाएँ</a>
+    <a href="#scenes">सीन सेव करें और चलाएँ</a>
+    <a href="#stage">ऐप को बताएँ कि लाइटें कहाँ हैं</a>
+    <a href="#effects">इफ़ेक्ट बनाएँ और चलाएँ</a>
+    <a href="#own">अपना इफ़ेक्ट बनाएँ</a>
+    <a href="#move">मूविंग हेड घुमाएँ</a>
+    <a href="#song">गाने के लिए लाइट शो</a>
+    <a href="#live">अभी बज रहे संगीत के साथ चलाएँ</a>
+    <a href="#blackout">सब कुछ तुरंत बंद करें</a>
+    <a href="#setup">सेटिंग</a>
+    <a href="#fix">कुछ काम न करे तो</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="kicker">गाइड</div>
+      <h1>WaveLink DMX का उपयोग कैसे करें</h1>
+      <p class="lede">कंट्रोलर जोड़ने से लेकर अपने इफ़ेक्ट चलाने तक, एक-एक कदम।</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.trilitlabs.wavelinkdmx">Google Play से ऐप पाएँ</a>
+      <p><a href="WaveLink_DMX_Manual_Hindi.pdf">PDF डाउनलोड करें</a></p>
+      <div class="bar"></div>
+      <div class="tip"><p>ऐप के बटन अंग्रेज़ी में हैं, इसलिए यहाँ भी उनके नाम अंग्रेज़ी में ही रखे गए हैं।</p></div>
+      <details class="mobile-toc"><summary>इस पुस्तिका में</summary>
+    <a href="#screen">स्क्रीन को जानें</a>
+    <a href="#connect">कंट्रोलर जोड़ें</a>
+    <a href="#patch">अपनी लाइटें जोड़ें</a>
+    <a href="#hand">लाइटें हाथ से चलाएँ</a>
+    <a href="#scenes">सीन सेव करें और चलाएँ</a>
+    <a href="#stage">ऐप को बताएँ कि लाइटें कहाँ हैं</a>
+    <a href="#effects">इफ़ेक्ट बनाएँ और चलाएँ</a>
+    <a href="#own">अपना इफ़ेक्ट बनाएँ</a>
+    <a href="#move">मूविंग हेड घुमाएँ</a>
+    <a href="#song">गाने के लिए लाइट शो</a>
+    <a href="#live">अभी बज रहे संगीत के साथ चलाएँ</a>
+    <a href="#blackout">सब कुछ तुरंत बंद करें</a>
+    <a href="#setup">सेटिंग</a>
+    <a href="#fix">कुछ काम न करे तो</a>
+      </details>
+    </header>
+
+    <section id="screen">
+      <h2><span class="n">01</span><span>स्क्रीन को जानें</span></h2>
+      <p>बाईं ओर की पट्टी में पाँच पेज हैं। खोलने के लिए नाम पर टैप करें।</p>
+      <div class="table-wrap"><table class="table"><tr><td><b>FADERS</b></td><td>सभी 512 DMX चैनल के स्लाइडर। सीन सेव करें और चलाएँ।</td></tr><tr><td><b>FIXTURES</b></td><td>लाइटें जोड़ें। रंग, दिशा और रोशनी हाथ से सेट करें।</td></tr><tr><td><b>EFFECTS</b></td><td>इफ़ेक्ट बनाएँ और चलाएँ।</td></tr><tr><td><b>SHOW</b></td><td>गाने के साथ, या अभी बज रहे संगीत के साथ चलने वाली लाइटें।</td></tr><tr><td><b>SETUP</b></td><td>कनेक्शन, कंट्रोलर का वाई-फ़ाई, अपडेट और थीम।</td></tr></table></div>
+      <div class="figs">
+      <figure><a href="img/screen-1.webp"><img src="img/screen-1.webp" width="1280" height="800" alt="स्क्रीन को जानें (1)"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> कंट्रोलर जुड़ा हो तो पट्टी के ऊपर का बिंदु हरा रहता है। मदद चाहिए तो नीचे के छोटे नीले किरदार (Trilit Buddy) पर टैप करें। अंग्रेज़ी, हिन्दी या मलयालम में पूछ सकते हैं।</p></div>
+    </section>
+
+    <section id="connect">
+      <h2><span class="n">02</span><span>कंट्रोलर जोड़ें</span></h2>
+      <p>वाई-फ़ाई से:</p>
+      <ol class="steps"><li>कंट्रोलर चालू करें।</li><li>फ़ोन की वाई-फ़ाई सेटिंग में <span class="ui" lang="en">wavelink_dmx…</span> चुनें। पासवर्ड लेबल पर लिखा है।</li><li>ऐप खोलें। पहली बार थीम (<span class="ui" lang="en">Dark</span>, <span class="ui" lang="en">Light</span> या <span class="ui" lang="en">System</span>) चुनें, फिर <span class="ui" lang="en">WaveLink controller</span> चुनें। ऐप कंट्रोलर को अपने-आप ढूँढ लेता है और बिंदु हरा हो जाता है।</li></ol>
+      <p>WaveLink DMX 2.0 केबल से भी चलता है: कंट्रोलर और फ़ोन को USB-C OTG केबल से जोड़ें। वाई-फ़ाई की ज़रूरत नहीं।</p>
+      <p>Art-Net नोड या USB DMX इंटरफ़ेस हो, तो <span class="ui" lang="en">SETUP</span> खोलें और <span class="ui" lang="en">DEVICE TYPE</span> में <span class="ui" lang="en">Art-Net / USB DMX</span> चुनें।</p>
+      <div class="figs">
+      <figure class="part"><a href="img/connect-1.webp"><img src="img/connect-1.webp" width="620" height="320" alt="कंट्रोलर जोड़ें (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/connect-2.webp"><img src="img/connect-2.webp" width="620" height="380" alt="कंट्रोलर जोड़ें (2)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/connect-3.webp"><img src="img/connect-3.webp" width="616" height="80" alt="कंट्रोलर जोड़ें (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> इस वाई-फ़ाई में इंटरनेट नहीं होता, इसलिए Android इसे छोड़ने के लिए पूछ सकता है। <span class="ui" lang="en">Keep Wi-Fi connection</span> चुनें।</p></div>
+    </section>
+
+    <section id="patch">
+      <h2><span class="n">03</span><span>अपनी लाइटें जोड़ें</span></h2>
+      <p>ऐप को हर लाइट और उसका DMX एड्रेस पता होना चाहिए।</p>
+      <ol class="steps"><li><span class="ui" lang="en">FIXTURES</span> खोलें और <span class="ui" lang="en">PATCH</span> पर टैप करें।</li><li><span class="ui" lang="en">Select Personality</span> में अपनी लाइट चुनें। वहाँ न मिले तो बॉक्स बंद करें, ऊपर दाईं ओर के इम्पोर्ट बटन पर टैप करें और उसकी फ़ाइल (.json या .r20) चुनें।</li><li>नाम और <span class="ui" lang="en">Start Address</span> भरें। वही एड्रेस डालें जो लाइट पर सेट है।</li><li><span class="ui" lang="en">Add</span> पर टैप करें। अब लाइट का बटन नीचे दिखेगा।</li></ol>
+      <div class="figs">
+      <figure><a href="img/patch-1.webp"><img src="img/patch-1.webp" width="1280" height="800" alt="अपनी लाइटें जोड़ें (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/patch-2.webp"><img src="img/patch-2.webp" width="400" height="440" alt="अपनी लाइटें जोड़ें (2)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/patch-3.webp"><img src="img/patch-3.webp" width="400" height="600" alt="अपनी लाइटें जोड़ें (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> कोई लाइट चुनकर <span class="ui" lang="en">LOCATE</span> पर टैप करें: वह जल उठेगी और पता चल जाएगा कि कौन-सी है। नाम या एड्रेस बदलने, या पैन और टिल्ट की दिशा उलटने के लिए लाइट के बटन को दबाए रखें।</p></div>
+    </section>
+
+    <section id="hand">
+      <h2><span class="n">04</span><span>लाइटें हाथ से चलाएँ</span></h2>
+      <p><span class="ui" lang="en">FIXTURES</span> खोलें।</p>
+      <ol class="steps"><li>नीचे एक या ज़्यादा लाइटों पर टैप करें। <span class="ui" lang="en">ALL</span> सारी लाइटें चुन लेता है।</li><li>रंग चुनने के लिए कलर व्हील पर टैप करें या उँगली घुमाएँ।</li><li>मूविंग हेड की दिशा बदलने के लिए गोल स्टिक को खींचें।</li><li>डिमर, स्ट्रोब, गोबो और बाक़ी चीज़ों के लिए दाईं ओर के फ़ेडर इस्तेमाल करें।</li></ol>
+      <div class="figs">
+      <figure><a href="img/hand-1.webp"><img src="img/hand-1.webp" width="1280" height="800" alt="लाइटें हाथ से चलाएँ (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/hand-2.webp"><img src="img/hand-2.webp" width="1280" height="800" alt="लाइटें हाथ से चलाएँ (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> रोशनी नहीं आ रही? पहले <span class="ui" lang="en">DIMMER</span> ऊपर करें। कुछ मूविंग हेड में <span class="ui" lang="en">SHUTTER</span> भी खोलना पड़ता है।</p></div>
+    </section>
+
+    <section id="scenes">
+      <h2><span class="n">05</span><span>सीन सेव करें और चलाएँ</span></h2>
+      <p>सीन यानी लाइटों की ऐसी सेटिंग जो एक टैप में वापस आ जाए।</p>
+      <ol class="steps"><li>लाइटों को अपनी पसंद से सेट करें।</li><li><span class="ui" lang="en">FADERS</span> खोलें और <span class="ui" lang="en">SC 1</span> से <span class="ui" lang="en">SC 10</span> तक के किसी बटन को सेव होने तक दबाए रखें।</li><li>वह सेटिंग वापस लाने के लिए उसी बटन पर टैप करें।</li><li>इस बैंक के सेव किए सीन एक के बाद एक चलाने के लिए <span class="ui" lang="en">PLAY</span> पर टैप करें। रफ़्तार <span class="ui" lang="en">CHASE ms</span> से बदलें।</li></ol>
+      <div class="figs">
+      <figure><a href="img/scenes-1.webp"><img src="img/scenes-1.webp" width="1280" height="480" alt="सीन सेव करें और चलाएँ (1)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> हर बैंक के अपने सीन होते हैं। <span class="ui" lang="en">BANK</span> के पास के तीरों से बैंक बदलें।</p></div>
+    </section>
+
+    <section id="stage">
+      <h2><span class="n">06</span><span>ऐप को बताएँ कि लाइटें कहाँ हैं</span></h2>
+      <p>ऐप को पता हो कि कौन-सी लाइट कहाँ लगी है, तो इफ़ेक्ट स्टेज पर सही क्रम में चलते हैं।</p>
+      <ol class="steps"><li><span class="ui" lang="en">FIXTURES</span> खोलें और <span class="ui" lang="en">STAGE</span> पर टैप करें।</li><li>हर लाइट को खींचकर उसकी जगह पर रखें। या सबको एक साथ रखने के लिए <span class="ui" lang="en">Arrange</span> पर टैप करें।</li><li>ग्रुप बनाने के लिए लाइटें चुनें और <span class="ui" lang="en">New group</span> पर टैप करें।</li></ol>
+      <div class="figs">
+      <figure><a href="img/stage-1.webp"><img src="img/stage-1.webp" width="1280" height="200" alt="ऐप को बताएँ कि लाइटें कहाँ हैं (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/stage-2.webp"><img src="img/stage-2.webp" width="1280" height="800" alt="ऐप को बताएँ कि लाइटें कहाँ हैं (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section id="effects">
+      <h2><span class="n">07</span><span>इफ़ेक्ट बनाएँ और चलाएँ</span></h2>
+      <ol class="steps"><li><span class="ui" lang="en">EFFECTS</span> खोलें और <span class="ui" lang="en">ADD</span> पर टैप करें।</li><li>टाइप चुनें: रंग, चेस, रेनबो, <span class="ui" lang="en">Colour Wash</span> और स्ट्रोब के लिए <span class="ui" lang="en">Light Effect</span>, या मूविंग हेड के लिए <span class="ui" lang="en">Shape Generator</span>।</li><li>लाइटें चुनें। <span class="ui" lang="en">Add recommended</span> इस इफ़ेक्ट के लिए सही लाइटें जोड़ देता है।</li><li>रंग और रफ़्तार सेट करें, फिर <span class="ui" lang="en">Save</span> पर टैप करें। <span class="ui" lang="en">Colour Wash</span> में 2 या ज़्यादा रंग चाहिए: रंग जोड़ने के लिए + पर टैप करें।</li><li>इफ़ेक्ट पर टैप करके उसे चुनें, फिर <span class="ui" lang="en">PLAY</span> पर टैप करें। एक से ज़्यादा इफ़ेक्ट चुन सकते हैं।</li></ol>
+      <div class="figs">
+      <figure class="part"><a href="img/effects-1.webp"><img src="img/effects-1.webp" width="508" height="752" alt="इफ़ेक्ट बनाएँ और चलाएँ (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/effects-2.webp"><img src="img/effects-2.webp" width="508" height="752" alt="इफ़ेक्ट बनाएँ और चलाएँ (2)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/effects-3.webp"><img src="img/effects-3.webp" width="1280" height="260" alt="इफ़ेक्ट बनाएँ और चलाएँ (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> जल्दी में हैं? ऊपर का तारे वाला बटन आपकी लाइटों के लिए पूरा सेट बना देता है। स्ट्रोब की रोशनी मिर्गी वाले कुछ लोगों के लिए ख़तरनाक हो सकती है, इसलिए दर्शकों को पहले बता दें।</p></div>
+    </section>
+
+    <section id="own">
+      <h2><span class="n">08</span><span>अपना इफ़ेक्ट बनाएँ</span></h2>
+      <p>हर लाइट को अपना रंग और अपनी दिशा दें, एक-एक स्टेप करके।</p>
+      <ol class="steps"><li><span class="ui" lang="en">FIXTURES</span> खोलें और <span class="ui" lang="en">MAKE EFFECT</span> पर टैप करें।</li><li>किसी लाइट पर टैप करके उसे सेट करें। उसे छोड़ने के लिए फिर टैप करें, फिर अगली लाइट पर टैप करके उसे सेट करें।</li><li><span class="ui" lang="en">Add step</span> पर टैप करें। सारी लाइटों की मौजूदा सेटिंग सेव हो जाएगी।</li><li>अगली सेटिंग बनाएँ और फिर <span class="ui" lang="en">Add step</span> पर टैप करें। जितने चाहें उतने स्टेप जोड़ें।</li><li>आज़माने के लिए ▶ पर टैप करें।</li><li><span class="ui" lang="en">Save</span> पर टैप करें, नाम दें, और चुनें कि हर स्टेप कितनी देर रहे।</li></ol>
+      <div class="figs">
+      <figure><a href="img/own-1.webp"><img src="img/own-1.webp" width="1280" height="200" alt="अपना इफ़ेक्ट बनाएँ (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/own-2.webp"><img src="img/own-2.webp" width="1280" height="800" alt="अपना इफ़ेक्ट बनाएँ (2)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/own-3.webp"><img src="img/own-3.webp" width="1280" height="300" alt="अपना इफ़ेक्ट बनाएँ (3)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/own-4.webp"><img src="img/own-4.webp" width="508" height="460" alt="अपना इफ़ेक्ट बनाएँ (4)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> आपका इफ़ेक्ट अब <span class="ui" lang="en">EFFECTS</span> पेज पर है। कोई स्टेप बदलने के लिए उसके नंबर पर टैप करें, लाइटें बदलें और <span class="ui" lang="en">Update</span> पर टैप करें। धीरे-धीरे बदलाव के लिए <span class="ui" lang="en">Fade between steps</span> चालू करें।</p></div>
+    </section>
+
+    <section id="move">
+      <h2><span class="n">09</span><span>मूविंग हेड घुमाएँ</span></h2>
+      <ol class="steps"><li><span class="ui" lang="en">EFFECTS</span> खोलें, <span class="ui" lang="en">ADD</span> पर टैप करें और <span class="ui" lang="en">Shape Generator</span> चुनें।</li><li>अपने मूविंग हेड चुनें।</li><li>कोई शेप चुनें, जैसे गोला या आठ का आकार।</li><li>आकार कितना बड़ा हो, हेड के बीच कितना फ़र्क़ हो और रफ़्तार कितनी हो, यह सेट करें।</li><li><span class="ui" lang="en">Save</span> पर टैप करें, इफ़ेक्ट चुनें और <span class="ui" lang="en">PLAY</span> पर टैप करें।</li></ol>
+      <div class="figs">
+      <figure class="part"><a href="img/move-1.webp"><img src="img/move-1.webp" width="508" height="752" alt="मूविंग हेड घुमाएँ (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/move-2.webp"><img src="img/move-2.webp" width="508" height="752" alt="मूविंग हेड घुमाएँ (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> छोटे आकार और धीमी रफ़्तार से शुरू करें। देख लें कि हेड कहीं टकराए नहीं और रोशनी किसी की आँखों में न जाए।</p></div>
+    </section>
+
+    <section id="song">
+      <h2><span class="n">10</span><span>गाने के लिए लाइट शो</span></h2>
+      <ol class="steps"><li><span class="ui" lang="en">SHOW</span> खोलें और <span class="ui" lang="en">Load track</span> पर टैप करें। अपने फ़ोन से गाना चुनें।</li><li>ऐप को गाने की ताल ढूँढकर शो बनाने दें।</li><li>प्ले दबाएँ। लाइटें गाने के साथ चलेंगी। बाद में लाइटें जोड़ें या बदलें, तो <span class="ui" lang="en">Regenerate</span> पर टैप करें।</li></ol>
+      <div class="figs">
+      <figure><a href="img/song-1.webp"><img src="img/song-1.webp" width="1280" height="160" alt="गाने के लिए लाइट शो (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/song-2.webp"><img src="img/song-2.webp" width="1280" height="800" alt="गाने के लिए लाइट शो (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> <span class="ui" lang="en">New variation</span> उसी गाने के लिए दूसरा शो बनाता है। गाने का कोई हिस्सा वैसा ही रखना हो तो पहले उस पर टैप करें।</p></div>
+    </section>
+
+    <section id="live">
+      <h2><span class="n">11</span><span>अभी बज रहे संगीत के साथ चलाएँ</span></h2>
+      <ol class="steps"><li><span class="ui" lang="en">SHOW</span> खोलें और <span class="ui" lang="en">Live</span> पर टैप करें।</li><li>इसी फ़ोन पर बज रहे संगीत के लिए <span class="ui" lang="en">Device</span>, कमरे के संगीत के लिए <span class="ui" lang="en">Mic</span> चुनें।</li><li><span class="ui" lang="en">Live Audio</span> पर टैप करें। Android पूछे तो अनुमति दें।</li></ol>
+      <p>बेस या ऊँचे सुर जैसी हर आवाज़ के लिए लाइटें चुननी हों, तो <span class="ui" lang="en">Effects</span>, फिर <span class="ui" lang="en">Sound</span>, फिर <span class="ui" lang="en">Sound response</span> पर टैप करें। <span class="ui" lang="en">Suggest for my rig</span> यह सब अपने-आप भर देता है।</p>
+      <div class="figs">
+      <figure><a href="img/live-1.webp"><img src="img/live-1.webp" width="1280" height="160" alt="अभी बज रहे संगीत के साथ चलाएँ (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/live-2.webp"><img src="img/live-2.webp" width="1280" height="800" alt="अभी बज रहे संगीत के साथ चलाएँ (2)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/live-3.webp"><img src="img/live-3.webp" width="608" height="752" alt="अभी बज रहे संगीत के साथ चलाएँ (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> कुछ म्यूज़िक ऐप दूसरे ऐप को अपनी आवाज़ नहीं सुनने देते। तब <span class="ui" lang="en">Mic</span> इस्तेमाल करें।</p></div>
+    </section>
+
+    <section id="blackout">
+      <h2><span class="n">12</span><span>सब कुछ तुरंत बंद करें</span></h2>
+      <ul><li><span class="ui" lang="en">BLACKOUT</span> पर टैप करें: इफ़ेक्ट रुक जाते हैं और सारे चैनल शून्य हो जाते हैं।</li><li><span class="ui" lang="en">BLACKOUT</span> को दबाए रखें: लाइटें बुझ जाती हैं पर इफ़ेक्ट रुके रहते हैं। फिर टैप करें तो सब पहले जैसा लौट आता है।</li><li>कोई भी लाइट जली हो तो बटन लाल रहता है, और सब कुछ शून्य पर हो तो काला।</li></ul>
+      <div class="figs">
+      <figure><a href="img/blackout-1.webp"><img src="img/blackout-1.webp" width="1280" height="300" alt="सब कुछ तुरंत बंद करें (1)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/blackout-2.webp"><img src="img/blackout-2.webp" width="1280" height="300" alt="सब कुछ तुरंत बंद करें (2)" loading="lazy" decoding="async"></a></figure>
+      <figure><a href="img/blackout-3.webp"><img src="img/blackout-3.webp" width="1280" height="300" alt="सब कुछ तुरंत बंद करें (3)" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2><span class="n">13</span><span>सेटिंग</span></h2>
+      <p><span class="ui" lang="en">SETUP</span> खोलें।</p>
+      <ul><li><span class="ui" lang="en">Theme</span>: अँधेरे कमरे के लिए <span class="ui" lang="en">Dark</span>, दिन की रोशनी के लिए <span class="ui" lang="en">Light</span>, फ़ोन जैसी ही थीम के लिए <span class="ui" lang="en">System</span>।</li><li><span class="ui" lang="en">Controller Wi-Fi</span>: कंट्रोलर के वाई-फ़ाई का नाम और पासवर्ड बदलें, या उसे अपने नेटवर्क से जोड़ें।</li><li><span class="ui" lang="en">Firmware</span>: इंटरनेट चालू रखकर <span class="ui" lang="en">Check for updates</span> पर टैप करें। फिर कंट्रोलर से जुड़कर <span class="ui" lang="en">Install</span> पर टैप करें। अपडेट पूरा होने तक कंट्रोलर बंद न करें।</li></ul>
+      <div class="figs">
+      <figure><a href="img/setup-1.webp"><img src="img/setup-1.webp" width="1280" height="800" alt="सेटिंग (1)" loading="lazy" decoding="async"></a></figure>
+      </div>
+      <div class="tip"><p><b>ध्यान दें:</b> वाई-फ़ाई पासवर्ड भूल गए? कंट्रोलर को तीन बार बंद करके चालू करें, हर बार 5 सेकंड के अंदर। शुरू वाला वाई-फ़ाई नाम और पासवर्ड लौट आएगा।</p></div>
+    </section>
+
+    <section id="fix">
+      <h2><span class="n">14</span><span>कुछ काम न करे तो</span></h2>
+      <div class="table-wrap"><table class="table"><tr><td><b>बिंदु लाल है</b></td><td>देखें कि कंट्रोलर चालू है और फ़ोन उसके वाई-फ़ाई पर है। फिर <span class="ui" lang="en">SETUP</span> में <span class="ui" lang="en">Reconnect</span> पर टैप करें।</td></tr><tr><td><b>एक लाइट जवाब नहीं देती</b></td><td>देखें कि ऐप का एड्रेस और लाइट का एड्रेस एक ही है। DMX केबल जाँचें, और यह भी कि लाइट DMX मोड में है।</td></tr><tr><td><b>एड्रेस सही है पर रोशनी नहीं</b></td><td><span class="ui" lang="en">DIMMER</span> ऊपर करें, और <span class="ui" lang="en">SHUTTER</span> हो तो उसे खोलें।</td></tr><tr><td><b>रंग ग़लत आ रहे हैं</b></td><td>ग़लत पर्सनैलिटी चुनी गई है। लाइट हटाएँ और सही पर्सनैलिटी के साथ फिर जोड़ें।</td></tr><tr><td><b>हेड उलटी दिशा में जाता है</b></td><td><span class="ui" lang="en">FIXTURES</span> पर उसके बटन को दबाए रखें और <span class="ui" lang="en">Invert pan</span> या <span class="ui" lang="en">Invert tilt</span> चालू करें।</td></tr><tr><td><b>स्क्रीन बंद होते ही इफ़ेक्ट रुक जाते हैं</b></td><td>Android पूछे तो ऐप को बैकग्राउंड में चलने की अनुमति दें।</td></tr></table></div>
+      <div class="figs">
+      <figure class="part"><a href="img/fix-1.webp"><img src="img/fix-1.webp" width="616" height="80" alt="कुछ काम न करे तो (1)" loading="lazy" decoding="async"></a></figure>
+      <figure class="part"><a href="img/fix-2.webp"><img src="img/fix-2.webp" width="400" height="600" alt="कुछ काम न करे तो (2)" loading="lazy" decoding="async"></a></figure>
+      </div>
+    </section>
+
+    <section id="help">
+      <h2><span>और मदद चाहिए?</span></h2>
+      <p><a href="https://www.instagram.com/trilitlabs/">Instagram पर मैसेज करें: @trilitlabs</a></p>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in">WaveLink DMX by TrilitLabs</div></footer>
+</body>
+</html>
