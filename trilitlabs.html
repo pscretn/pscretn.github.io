@@ -355,6 +355,8 @@
   .app-id span { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
   .app-id b { display: block; font-size: 1.05rem; letter-spacing: -.01em; text-transform: none; color: var(--white); font-weight: 600; }
   .stack { display: grid; gap: 1rem; }
+  .app-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .app-shots .cover figcaption { font-size: .76rem; padding: .6rem .8rem; }
   .dl-note { font-size: .82rem; }
   .body p.dl-note { color: var(--muted); }
   .dl-note b { color: #C9D0D8; }
@@ -774,7 +776,7 @@
         <span class="app-top"><img src="images/wavelink_icon.webp" alt="" width="56" height="56"></span>
         <span class="plat">Android &middot; Google Play</span>
         <b>WaveLink DMX</b>
-        <p>A professional DMX lighting controller in your pocket: moving heads, PARs and lasers, live faders and scene recall.</p>
+        <p>A professional DMX lighting controller in your pocket: light shows built from your songs, effects you make yourself, and live faders for every channel.</p>
         <span class="go">See it &rarr;</span>
       </a>
       <a class="app" href="#software" style="--c:var(--blue)">
@@ -814,16 +816,43 @@
     <div class="split r">
       <div class="stack rv">
         <figure class="cover">
-          <img src="images/wavelink_app_fixtures.webp"
-               alt="WaveLink DMX on a tablet: colour wheel, attribute faders, pan and tilt joystick, and the patched fixture list"
-               width="1200" height="716" loading="lazy" decoding="async">
+          <img src="images/wavelink_app_show.webp?v=221"
+               alt="The Light Show page: a song playing with its sound bands, the looks running now, and a timeline of coloured cues"
+               width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption>Light Show: load a song, and the show is built from its beats, builds and drops.</figcaption>
         </figure>
         <figure class="cover">
-          <img src="images/wavelink_app_faders.webp"
-               alt="WaveLink DMX fader bank: 512 channels across 64 pages, with scene and bank recall"
-               width="1200" height="716" loading="lazy" decoding="async">
-          <figcaption>512 channels across 64 pages, with scene store and recall, and a chase engine that runs on the controller itself.</figcaption>
+          <img src="images/wavelink_app_effects.webp?v=221"
+               alt="The Effects page: a circle chase on the moving heads and a colour chase on the PARs, both playing"
+               width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption>Effects made for your own lights: movement, colour and strobe, playing together.</figcaption>
         </figure>
+        <div class="app-shots">
+        <figure class="cover">
+          <img src="images/wavelink_app_record.webp?v=221"
+               alt="Making an effect on the Fixtures page: two recorded steps at the top, with Add step and Save"
+               width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption>Make your own effect</figcaption>
+        </figure>
+        <figure class="cover">
+          <img src="images/wavelink_app_fixtures.webp?v=221"
+               alt="The Fixtures page: colour wheel, pan and tilt joystick, and faders for the selected lights"
+               width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption>Colour, position and beam</figcaption>
+        </figure>
+        <figure class="cover">
+          <img src="images/wavelink_app_faders.webp?v=221"
+               alt="The Faders page: eight channel faders, with scene buttons above"
+               width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption>512 faders and scenes</figcaption>
+        </figure>
+        <figure class="cover">
+          <img src="images/wavelink_app_stage.webp?v=221"
+               alt="The Stage page: two moving heads at the back and six PARs along the front"
+               width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption>Lights where they stand</figcaption>
+        </figure>
+        </div>
       </div>
 
       <div class="body rv">
@@ -833,11 +862,23 @@
         </div>
         <p class="lede">Run the rig from your phone.</p>
         <p>Connect to <a class="inl" href="#dmx2">WaveLink DMX 2.0</a> over Wi-Fi or USB-C, and take command of the whole rig — no console, no laptop.</p>
+        <h3>Give it a song.</h3>
+        <p>It finds the tempo, the beats and the drops, then builds a show for the lights you have. Or go live, and the lights follow the music playing on your device, or what the microphone hears.</p>
+        <h3>Make your own effects.</h3>
+        <p>Set each light its own colour, position and level, tap <b>Add step</b>, and set the next look. Save it, and it plays like any other effect.</p>
         <ul class="feat">
-          <li>Control moving heads, PARs and lasers</li>
-          <li>Live faders and scene recall</li>
-          <li>No analytics, no ads, no tracking SDKs</li>
-          <li>Free to download</li>
+          <li>Control moving heads, PARs and lasers, each light on its own or in groups</li>
+          <li>Automatic effects, made for the lights you have patched</li>
+          <li>Colour Wash: share two or more colours across your RGB and RGBW lights</li>
+          <li>Moving head shapes: circle, figure of eight, fan, ballyhoo and more</li>
+          <li>Sound response: choose effects for each of seven sound bands, from sub to brilliance</li>
+          <li>Live faders for all 512 channels, with scenes and chases</li>
+          <li>A stage layout, so effects run across the lights as they really stand</li>
+          <li>BLACKOUT: one tap stops everything, or hold it to go dark for a moment</li>
+          <li>Dark or light theme, or the same as your device</li>
+          <li>Also works with Art-Net nodes and USB DMX interfaces (Enttec DMX USB Pro type)</li>
+          <li>Trilit Buddy, the built-in helper, in English, Hindi and Malayalam</li>
+          <li>Free, with no ads, no analytics and no tracking SDKs</li>
         </ul>
         <div class="cta">
           <a class="btn btn-hot" href="https://play.google.com/store/apps/details?id=com.trilitlabs.wavelinkdmx" target="_blank" rel="noopener">
