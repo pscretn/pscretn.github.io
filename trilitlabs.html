@@ -116,6 +116,7 @@
   @media (max-width: 70rem) {
     .menu, .nav .next { display: none; }
     .burger { display: block; }
+    .pillar { scroll-margin-top: 1rem; }   /* keeps the section number clear of the bar */
   }
 
   /* ---------- hero ---------- */
@@ -1774,26 +1775,51 @@
     document.body.style.overflow = open ? 'hidden' : '';
   }
   burger.addEventListener('click', function () { setMenu(!drawer.classList.contains('open')); });
-  /* a link in the menu closes it first, then scrolls, so the page is unlocked
-     before it moves (some phones ignore the jump while scrolling is locked) */
-  drawer.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    var target = href.charAt(0) === '#' && href.length > 1 ? document.getElementById(href.slice(1)) : null;
-    setMenu(false);
-    if (!target) return;
-    e.preventDefault();
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    if (history.pushState) history.pushState(null, '', href);
-  });
+  drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   /* never leave the page locked: close the menu when the screen turns or widens
-     past the phone layout, and when the page comes back from the back button */
+     past the phone layout, and when the page comes back from the back button
+     (persisted). Not on the first load: that shut the menu under the visitor's
+     finger, and the tap went to the page behind it */
   var wideMq = window.matchMedia('(min-width: 70.01rem)');
   var onWide = function () { if (wideMq.matches) setMenu(false); };
   if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else wideMq.addListener(onWide);
-  window.addEventListener('pageshow', function () { setMenu(false); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) setMenu(false); });
+
+  /* phone layout: links within the page jump straight to their section. The page is
+     very tall there, so a smooth scroll is slow. While the page is still settling
+     the section is kept in place, until the visitor touches the screen. The menu has closed by now, so the page is unlocked. */
+  var release = null;
+  function goTo(target) {
+    if (release) release();
+    var root = document.documentElement;
+    function jump() {
+      root.style.scrollBehavior = 'auto';
+      target.scrollIntoView({ block: 'start' });
+      root.style.scrollBehavior = '';
+    }
+    jump();
+    if (!window.ResizeObserver) return;
+    var ro = new ResizeObserver(jump), ends = ['touchstart', 'pointerdown', 'wheel', 'keydown'];
+    var timer = setTimeout(stop, 8000);
+    function stop() {
+      ro.disconnect(); clearTimeout(timer); release = null;
+      ends.forEach(function (t) { window.removeEventListener(t, stop, true); });
+    }
+    ends.forEach(function (t) { window.addEventListener(t, stop, { capture: true, passive: true }); });
+    release = stop;
+    ro.observe(document.body);
+  }
+  document.addEventListener('click', function (e) {
+    if (wideMq.matches || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    var href = a ? a.getAttribute('href') : '';
+    var target = href.length > 1 ? document.getElementById(href.slice(1)) : null;
+    if (!target) return;
+    e.preventDefault();
+    if (history.pushState && location.hash !== href) history.pushState(null, '', href);
+    goTo(target);
+  });
 
   /* the pillar index under the hero */
   var it = document.getElementById('index-t'), il = document.getElementById('index-l');
